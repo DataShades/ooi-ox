@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Being Channel</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:80px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; } .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Being Channel</h1>
+    <span class="sub">oxexp-channel &middot; capacity = signal &minus; noise</span>
+  </header>
+
+  <div class="card">
+    <h2>The capacity band &mdash; C = signal &minus; noise</h2>
+    <p class="cap">The being read as an information <b>channel</b>: input = the rate (which sets the <b>being</b> = the
+      signal); the confinement resolves it toward the <b>'1'</b>; read within an <b>observation budget</b> (laps).
+      <b>C = signal &minus; noise</b>, every term measured: <b style="color:#6ee7b7">signal</b> = <code>log&#8322;(being)</code>;
+      <b>reliability</b> = <code>fold/4.23</code> (the <b style="color:#f0997b">foam</b> term &mdash; measured fold decay);
+      <b>settled</b> gate = <code>horizon &le; budget</code> (the <b style="color:#f0997b">indifference</b> term). C(r) is a
+      <b>band</b>: zero at indifference (too slow) and foam (too fast), peaked at the reliable edge
+      <code>&asymp; 274/budget</code>. <i>First sweep builds the being grid (~60s), then instant.</i></p>
+    <canvas id="band" width="1600" height="520"
+      aria-label="Channel capacity C versus rate (log axis): zero at the indifference edge (slow) and the foam edge (fast), peaked between; the dyadic quarters 0.25/0.5/0.75 marked."></canvas>
+    <div class="controls">
+      <label class="f">budget 2^ <input class="num" id="bexp" value="10"></label>
+      <button class="primary" id="sweepb">sweep the band</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>budget 2^</b> &mdash; the observation window (laps), as a power of 2. The capacity peak sits at
+        the reliable edge <code>&asymp; 2&#8319; / budget</code>, so it <b>slides with the window</b> (see panel 2).
+        <i>Try 9, 10, 11.</i></span>
+      <span class="fld look"><b>What to look for:</b> a <b>band</b> &mdash; C is 0 at both ends (indifference / foam) and
+        peaks in between. At <code>2&#185;&#8304;</code> the peak is <b>~0.25</b> (100% of peak); <b>0.5</b> (~88%) and
+        <b>0.75</b> (~81%) sit inside the band but are <i>not</i> separate peaks &mdash; one peak, not a triplet.</span>
+    </div>
+    <div id="bandnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The observation-window relativity &mdash; the optimum slides as 2&#8319;/budget</h2>
+    <p class="cap">The optimum (peak) rate is <b>budget-dependent</b>: it <b>halves as the window doubles</b>
+      (<code>256&rarr;1.0 &middot; 512&rarr;0.5 &middot; 1024&rarr;0.25 &middot; 2048&rarr;0.125</code>) &mdash; so
+      <code>peak-rate &times; budget &asymp; 256 = 2&#8312;</code>, the fundamental octave over the window. The
+      <b>'0.25' optimum is the value for the pinned 2&#185;&#8304; baseline</b>, not an absolute. A relativity of the
+      observer's window hiding inside the channel.</p>
+    <div class="controls">
+      <button class="primary" id="budgetb">sweep the window</button>
+    </div>
+    <canvas id="budget" width="1600" height="360"
+      aria-label="Optimum rate versus observation budget on log-log axes: a straight line of slope -1 (peak-rate x budget constant), the 2^8/budget law."></canvas>
+    <div id="budgetnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Phase 2 &mdash; co-construction: orthogonality &rarr; capacity (time saved within space)</h2>
+    <p class="cap">Each <b>instrument</b> is a quad-slip (its y-projection flip-signal over loops). Two instruments
+      can be <b style="color:#f0997b">redundant</b> (congruent → corr +1, or 180° mirror → corr &minus;1, both carry
+      one channel) or <b style="color:#6ee7b7">orthogonal</b> (independent → corr ≈ 0, additive capacity). The
+      decorrelation is driven by the <b>detune</b> (the time-rate), <i>not</i> placement &mdash; orthogonality is a
+      <b>dynamic</b> property (&ldquo;time saved within space&rdquo;). <b>Max-surprise is the attractor</b>: it pulls the
+      system to decorrelate &mdash; the effective independent channels (participation ratio) rise toward N.</p>
+    <canvas id="ortho" width="1600" height="360"
+      aria-label="Orthogonality sweep: as the 2nd instrument's detune grows, the correlation drops toward 0 and the effective independent channels rise toward 2."></canvas>
+    <div class="controls">
+      <button class="primary" id="orthob">sweep orthogonality</button>
+      <button id="coco">co-construct 3</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> at small detune the two instruments are <b>redundant</b>
+        (corr ≈ 1, ~1 effective channel); past the transition (~detune 0.01) they <b>decorrelate</b> (corr → 0) and
+        the effective channels → <b>2</b>. "co-construct 3" runs three instruments (baseline / detuned / detuned) and
+        reports the correlation matrix + effective independent channels (→ 3 when orthogonal).</span>
+    </div>
+    <div id="cconote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Phase 2b &mdash; the epistemic grid: time &times; orthogonality (the lattice)</h2>
+    <p class="cap">Each instrument is a <b>clock</b> (its flip-signal is periodic &mdash; measured period-4, so a single
+      stream is predictable: capacity does <i>not</i> live in one clock's alternation, it lives in the <b>orthogonal
+      relationships between clocks</b>). The grid tiles a run into <b>K ticks</b> (moments) and reads, per tick, the
+      effective <b style="color:#6ee7b7">independent channels</b> (PR) over that window. A
+      <b style="color:#f0997b">locked</b> tick (PR drops toward N&minus;1: two clocks phase-align) is a
+      <b>blind moment</b> &mdash; a cell mid-flip. Capacity is a <b>band</b> in the resolution K: too coarse &rarr; few
+      moments; too fine &rarr; the window is too short to settle a relationship, so orthogonality is <b>noise</b> (the
+      grid's foam, discounted by a measured split-half reliability). The peak <b>K*</b> is the grid's optimal resolution
+      &mdash; the observation-window relativity, one level up from the phase-1 rate&times;budget law.</p>
+    <canvas id="gridlat" width="1600" height="380"
+      aria-label="Per-tick lattice: the effective independent channels (PR) at each tick/moment as bars; open moments teal, blind (locked) moments coral, the blind threshold marked."></canvas>
+    <div class="controls">
+      <label class="f">ticks K <input class="num" id="gticks" value="8"></label>
+      <button class="primary" id="gridb">read the grid</button>
+      <button id="gridsweepb">sweep resolution</button>
+    </div>
+    <canvas id="gridband" width="1600" height="320"
+      aria-label="Capacity versus grid resolution K: a band rising to a peak K* then decaying as over-resolution turns orthogonality into noise."></canvas>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> the lattice <b>closes</b> at the optimal K (nearly every moment
+        open, PR &asymp; N) except the <b>origin</b> (tick 0, pre-differentiation); a congruent (redundant) trio is
+        <b>all blind</b> (capacity 0). The capacity band peaks at <b>K*</b> (~a few clock-beats per tick) then decays
+        &mdash; over-resolving manufactures <b>blind moments</b> (foam).</span>
+    </div>
+    <div id="gridnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Phase 2b &middot; scaling &mdash; does the grid lock or grow?</h2>
+    <p class="cap">Set the run length (laps) to different observation windows and re-find the peak resolution:
+      does the open-slot count <b>lock</b> to a fixed epoch count (intensive), or <b>grow</b> with the run
+      (extensive)? <b>Measured:</b> the slots scale <b>~linearly with the run</b> (slope &asymp; 1 &mdash; an
+      <b style="color:#6ee7b7">extensive register</b> that lengthens with observation time), <i>not</i> locked to
+      8/9. The intensive invariant is the <b style="color:#f0997b">moment width</b> &mdash; a fixed <b>~5
+      clock-beats</b> (the 5-beat), the coherence length of one settled relationship. More time &rarr; more
+      moments, same moment-size.</p>
+    <canvas id="scale" width="1600" height="360"
+      aria-label="Open slots versus run length on log-log axes: a straight rising line of slope ~1 (extensive register); the moment width overlaid roughly flat (intensive ~5 clock-beats)."></canvas>
+    <div class="controls">
+      <button class="primary" id="scaleb">measure the scaling</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> the open slots (teal) rise with a <b>slope &asymp; 1</b> in
+        log-log (extensive &mdash; double the run, double the moments); the moment width (coral) stays <b>flat</b>
+        (~5 clock-beats). The grid is a register that grows with time, built from fixed-width moments &mdash; not a
+        fixed epoch cap. This fixed moment-cell is the confinement scale a follow-on can build on.</span>
+    </div>
+    <div id="scalenote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Phase 2b &middot; confinement &mdash; space &times; time (the uncertainty relation)</h2>
+    <p class="cap"><b>Space</b> = N mutually-independent channels (instruments greedily selected orthogonal);
+      <b>time</b> = the moments K. Resolving N channels <b>demands</b> a coherence window that grows
+      <b>super-linearly</b> with N, so at a fixed signal budget L the moments <b>K = L/window shrink</b>:
+      <b style="color:#d9b36a">window &times; K &asymp; L</b> &mdash; a conservation law / <b>uncertainty
+      relation</b>. Capacity favours the <b style="color:#6ee7b7">time-rich</b> corner (few channels, many
+      moments) &mdash; "time saved within space". The substrate supports <b>~7&ndash;8</b> independent channels.</p>
+    <canvas id="confine" width="1600" height="380"
+      aria-label="Confinement: moments K (teal, falling) and coherence window (coral, rising) versus the channel count N; their product stays ~L (conserved). The max-capacity channel count is marked."></canvas>
+    <div class="controls">
+      <button class="primary" id="confineb">measure the confinement</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> as channels (space) rise, the <b style="color:#6ee7b7">moments</b>
+        (time) fall and the <b style="color:#f0997b">window</b> (coherence) rises &mdash; their product stays
+        <b>~L</b> (you cannot buy both). Max capacity sits at <b>low N</b> (time-rich); the optimal
+        <b>time:space ratio</b> is the confinement a follow-on gates on.</span>
+    </div>
+    <div id="confinenote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded band sweep (oxexp-channel &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th>budget</th><th title="rate of max capacity">peak-rate</th><th title="bits">peak C</th>
+        <th>being</th><th title="90% band">band</th><th title="slow edge">indiff.</th><th title="fast edge">foam</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-channel &middot; physics_engine <code>causal_set</code>). Capacity =
+    signal (being resolution) &minus; noise (indifference: horizon &gt; budget; foam: the measured fold decay). The
+    optimum rate = <code>2&#8312;/budget</code> &mdash; the fundamental octave over the observation window.
+    <b>Phase 2</b> (co-construction: orthogonality &rarr; capacity) and <b>phase 2b</b> (the epistemic grid: time &times;
+    orthogonality, the window-relative lattice) are <b>built</b>. <b>Next (not built):</b> the 2&times;/3&times; orthogonal
+    0.25-bands as an <b>x,y,z spatial</b> emergence; the tennis-racket flip / spin. Model-internal; no physics claimed.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', ACC='#8ab4d8', MUTE='#9a8f80', DIM='rgba(154,143,128,0.4)';
+  var bcv=document.getElementById('band'), bx=bcv.getContext('2d'); bx.scale(2,2);
+  var ucv=document.getElementById('budget'), ux=ucv.getContext('2d'); ux.scale(2,2);
+
+  function drawBand(s){
+    var W=800,H=260,padL=52,padB=34,padT=16,padR=16; bx.clearRect(0,0,W,H);
+    if(!s){ bx.fillStyle=MUTE; bx.font='12px sans-serif'; bx.fillText('sweep to see the capacity band (first call ~60s).', padL, H/2); return; }
+    var P=s.points, n=P.length;
+    var lr=P.map(function(p){return Math.log2(p.rate);}); var lrmin=Math.min.apply(null,lr), lrmax=Math.max.apply(null,lr);
+    var Cmax=Math.max.apply(null,P.map(function(p){return p.C;}))||1;
+    function X(rate){ return padL+(Math.log2(rate)-lrmin)/(lrmax-lrmin)*(W-padL-padR); }
+    function Y(C){ return H-padB-(C/Cmax)*(H-padB-padT); }
+    // axes
+    bx.strokeStyle=DIM; bx.lineWidth=1; bx.beginPath(); bx.moveTo(padL,padT); bx.lineTo(padL,H-padB); bx.lineTo(W-padR,H-padB); bx.stroke();
+    bx.fillStyle=MUTE; bx.font='10px sans-serif'; bx.fillText('C (bits)',padL-44,padT+8); bx.fillText(Cmax.toFixed(1),padL-30,padT+4); bx.fillText('0',padL-12,H-padB+3);
+    bx.fillText('rate-eps (log) →',W-140,H-8);
+    // band shading
+    if(s.band_lo&&s.band_hi){ bx.fillStyle='rgba(110,231,183,0.10)'; bx.fillRect(X(s.band_lo),padT,X(s.band_hi)-X(s.band_lo),H-padB-padT); }
+    // curve
+    bx.strokeStyle=TEAL; bx.lineWidth=1.6; bx.beginPath();
+    P.forEach(function(p,i){ var x=X(p.rate),y=Y(p.C); if(i===0)bx.moveTo(x,y); else bx.lineTo(x,y); });
+    bx.stroke();
+    P.forEach(function(p){ bx.fillStyle=p.C>0?TEAL:DIM; bx.beginPath(); bx.arc(X(p.rate),Y(p.C),1.8,0,6.29); bx.fill(); });
+    // edges (dashed verticals)
+    function vline(rate,col,label){ if(!rate)return; var x=X(rate); bx.strokeStyle=col; bx.setLineDash([3,3]); bx.beginPath(); bx.moveTo(x,padT); bx.lineTo(x,H-padB); bx.stroke(); bx.setLineDash([]);
+      bx.fillStyle=col; bx.font='9px sans-serif'; bx.save(); bx.translate(x+3,padT+40); bx.fillText(label,0,0); bx.restore(); }
+    vline(s.indifference_edge,CORAL,'indifference');
+    vline(s.foam_edge,CORAL,'foam');
+    // peak
+    var px=X(s.peak_rate), py=Y(s.peak_C);
+    bx.fillStyle=GOLD; bx.beginPath(); bx.arc(px,py,4,0,6.29); bx.fill();
+    bx.fillStyle=GOLD; bx.font='10px sans-serif'; bx.fillText('peak '+s.peak_rate+' ('+s.peak_C+' bits)', px+6, py-4);
+    // dyadic quarters
+    [0.25,0.5,0.75].forEach(function(q){ if(q>=Math.pow(2,lrmin)&&q<=Math.pow(2,lrmax)){ var x=X(q);
+      bx.strokeStyle=ACC; bx.setLineDash([1,2]); bx.beginPath(); bx.moveTo(x,H-padB); bx.lineTo(x,H-padB-6); bx.stroke(); bx.setLineDash([]);
+      bx.fillStyle=ACC; bx.font='9px sans-serif'; bx.textAlign='center'; bx.fillText(q, x, H-padB+13); bx.textAlign='left'; } });
+  }
+
+  function drawBudget(bs){
+    var W=800,H=180,padL=60,padB=30,padT=14,padR=16; ux.clearRect(0,0,W,H);
+    if(!bs||!bs.points){ ux.fillStyle=MUTE; ux.font='12px sans-serif'; ux.fillText('sweep the window to see the optimum slide.', padL, H/2); return; }
+    var P=bs.points;
+    var lb=P.map(function(p){return Math.log2(p.budget);}), lbmin=Math.min.apply(null,lb),lbmax=Math.max.apply(null,lb);
+    var lp=P.map(function(p){return Math.log2(p.peak_rate);}), lpmin=Math.min.apply(null,lp),lpmax=Math.max.apply(null,lp);
+    function X(b){ return padL+(Math.log2(b)-lbmin)/(lbmax-lbmin)*(W-padL-padR); }
+    function Y(r){ return H-padB-(Math.log2(r)-lpmin)/(lpmax-lpmin)*(H-padB-padT); }
+    ux.strokeStyle=DIM; ux.lineWidth=1; ux.beginPath(); ux.moveTo(padL,padT); ux.lineTo(padL,H-padB); ux.lineTo(W-padR,H-padB); ux.stroke();
+    ux.fillStyle=MUTE; ux.font='10px sans-serif'; ux.fillText('optimum rate (log)',padL-52,padT+8); ux.fillText('budget (log) →',W-120,H-8);
+    // measured
+    ux.strokeStyle=GOLD; ux.lineWidth=1.6; ux.beginPath();
+    P.forEach(function(p,i){ var x=X(p.budget),y=Y(p.peak_rate); if(i===0)ux.moveTo(x,y); else ux.lineTo(x,y); }); ux.stroke();
+    P.forEach(function(p){ ux.fillStyle=GOLD; ux.beginPath(); ux.arc(X(p.budget),Y(p.peak_rate),3,0,6.29); ux.fill();
+      ux.fillStyle=MUTE; ux.font='9px sans-serif'; ux.textAlign='center'; ux.fillText(p.peak_rate, X(p.budget), Y(p.peak_rate)-6); ux.textAlign='left'; });
+    ux.fillStyle=GOLD; ux.font='10px sans-serif'; ux.fillText('optimum ≈ 2⁸ / budget (slope −1: halves as the window doubles)', padL+6, padT+10);
+  }
+
+  var sweepBtn=document.getElementById('sweepb'), bandnote=document.getElementById('bandnote');
+  sweepBtn.onclick=function(){
+    var e=parseInt(document.getElementById('bexp').value,10); if(isNaN(e)||e<8)e=8; if(e>18)e=18;
+    sweepBtn.disabled=true; bandnote.textContent='sweeping the band (first call builds the grid, ~60s)…';
+    fetch('/channel/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({budget:Math.pow(2,e)})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ bandnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var s=res.j.run; drawBand(s);
+          var q=s.quarters||{};
+          bandnote.innerHTML='budget <b>'+s.budget+'</b> · peak <b style="color:'+GOLD+'">'+s.peak_rate+'</b> ('+s.peak_C+' bits, being '+s.peak_being+
+            ') · band <b>'+s.band_lo+'–'+s.band_hi+'</b> · edges indiff <b>'+s.indifference_edge+'</b> / foam <b>'+s.foam_edge+
+            '</b> · quarters 0.25=<b>'+(q['0.25']?q['0.25'].pct_of_peak:'—')+'%</b> 0.5=<b>'+(q['0.5']?q['0.5'].pct_of_peak:'—')+'%</b> 0.75=<b>'+(q['0.75']?q['0.75'].pct_of_peak:'—')+'%</b>.';
+          load(); } })
+      .catch(function(){ bandnote.textContent='backend unavailable'; })
+      .then(function(){ sweepBtn.disabled=false; });
+  };
+
+  var budgetBtn=document.getElementById('budgetb'), budgetnote=document.getElementById('budgetnote');
+  budgetBtn.onclick=function(){
+    budgetBtn.disabled=true; budgetnote.textContent='sweeping the window…';
+    fetch('/channel/budget-sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ budgetnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var bs=res.j.budget_sweep; drawBudget(bs);
+          budgetnote.innerHTML='the optimum rate <b>halves as the window doubles</b> — <code>peak-rate × budget ≈ 2⁸</code>. The 0.25 optimum is the value for the pinned 2¹⁰ baseline.'; } })
+      .catch(function(){ budgetnote.textContent='backend unavailable'; })
+      .then(function(){ budgetBtn.disabled=false; });
+  };
+
+  // ---- phase 2: the co-construction (orthogonality sweep + N-instrument matrix) ----
+  var ocv=document.getElementById('ortho'), ox=ocv.getContext('2d'); ox.scale(2,2);
+  function drawOrtho(s){
+    var W=800,H=180,padL=52,padB=30,padT=14,padR=44; ox.clearRect(0,0,W,H);
+    if(!s||!s.points){ ox.fillStyle=MUTE; ox.font='12px sans-serif'; ox.fillText('sweep to see decorrelation → orthogonality (the attractor).', padL, H/2); return; }
+    var P=s.points; var ld=P.map(function(p){return Math.log10(p.detune);}); var lmin=Math.min.apply(null,ld),lmax=Math.max.apply(null,ld);
+    function X(d){ return padL+(Math.log10(d)-lmin)/(lmax-lmin)*(W-padL-padR); }
+    function Yc(c){ return H-padB-((c+1)/2)*(H-padB-padT); }        // corr -1..1 (left)
+    function Ye(e){ return H-padB-((e-1)/1)*(H-padB-padT); }        // eff-channels 1..2 (right)
+    ox.strokeStyle=DIM; ox.lineWidth=1; ox.beginPath(); ox.moveTo(padL,padT); ox.lineTo(padL,H-padB); ox.lineTo(W-padR,H-padB); ox.stroke();
+    // zero-corr line
+    ox.strokeStyle='rgba(154,143,128,0.25)'; ox.setLineDash([3,3]); ox.beginPath(); ox.moveTo(padL,Yc(0)); ox.lineTo(W-padR,Yc(0)); ox.stroke(); ox.setLineDash([]);
+    ox.fillStyle=MUTE; ox.font='9px sans-serif'; ox.fillText('corr',padL-40,padT+8); ox.fillText('0',padL-12,Yc(0)+3); ox.fillText('+1',padL-16,padT+4); ox.fillText('−1',padL-16,H-padB+3);
+    ox.fillStyle=TEAL; ox.fillText('eff-ch 2',W-padR+3,padT+8); ox.fillText('1',W-padR+3,H-padB+3);
+    ox.fillStyle=MUTE; ox.fillText('detune (log) →',W-150,H-8);
+    // corr curve (coral)
+    ox.strokeStyle=CORAL; ox.lineWidth=1.6; ox.beginPath(); P.forEach(function(p,i){ var x=X(p.detune),y=Yc(p.corr); if(i===0)ox.moveTo(x,y); else ox.lineTo(x,y); }); ox.stroke();
+    // eff-channels curve (teal)
+    ox.strokeStyle=TEAL; ox.lineWidth=1.6; ox.beginPath(); P.forEach(function(p,i){ var x=X(p.detune),y=Ye(p.effective_channels); if(i===0)ox.moveTo(x,y); else ox.lineTo(x,y); }); ox.stroke();
+    P.forEach(function(p){ ox.fillStyle=CORAL; ox.beginPath(); ox.arc(X(p.detune),Yc(p.corr),2,0,6.29); ox.fill(); ox.fillStyle=TEAL; ox.beginPath(); ox.arc(X(p.detune),Ye(p.effective_channels),2,0,6.29); ox.fill(); });
+    ox.fillStyle=MUTE; ox.font='10px sans-serif'; ox.fillText('corr → 0 (coral) and effective channels → 2 (teal) as the time-rate decorrelates — the capacity attractor', padL+4, padT+2);
+  }
+  var orthoBtn=document.getElementById('orthob'), cconote=document.getElementById('cconote');
+  orthoBtn.onclick=function(){
+    orthoBtn.disabled=true; cconote.textContent='sweeping orthogonality (runs the instruments)…';
+    fetch('/channel/orthogonality-sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:12})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cconote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { drawOrtho(res.j.orthogonality_sweep);
+          cconote.innerHTML='decorrelation via the <b>detune (time-rate)</b>: corr <b style="color:#f0997b">→ 0</b>, effective channels <b style="color:#6ee7b7">→ 2</b>. Placement alone does not decorrelate — orthogonality is dynamic ("time saved within space").'; } })
+      .catch(function(){ cconote.textContent='backend unavailable'; })
+      .then(function(){ orthoBtn.disabled=false; });
+  };
+  document.getElementById('coco').onclick=function(){
+    var btn=this; btn.disabled=true; cconote.textContent='co-constructing 3 instruments…';
+    fetch('/channel/co-construct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({detunes:[1.1e-7,0.5,0.9]})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cconote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var c=res.j.co_construct; var m=c.corr_matrix.map(function(row){return '['+row.join(', ')+']';}).join('  ');
+          cconote.innerHTML='3 instruments (detunes '+c.detunes.join(', ')+') · corr matrix '+m+' · <b style="color:#6ee7b7">effective channels '+c.effective_channels+'</b> / '+c.N+' · orthogonality '+c.orthogonality+'. Orthogonal → capacity ∝ effective channels (the attractor drives → '+c.N+').'; } })
+      .catch(function(){ cconote.textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  };
+
+  // ---- phase 2b: the epistemic grid (per-tick lattice + resolution band) ----
+  var glcv=document.getElementById('gridlat'), gl=glcv.getContext('2d'); gl.scale(2,2);
+  var gbcv=document.getElementById('gridband'), gb=gbcv.getContext('2d'); gb.scale(2,2);
+
+  function drawLattice(g){
+    var W=800,H=190,padL=52,padB=34,padT=18,padR=16; gl.clearRect(0,0,W,H);
+    if(!g||!g.per_tick){ gl.fillStyle=MUTE; gl.font='12px sans-serif'; gl.fillText('read the grid to see the per-tick lattice (first call builds the clocks, ~5s).', padL, H/2); return; }
+    var P=g.per_tick, n=P.length, N=g.N;
+    var x0=padL, x1=W-padR, plotW=x1-x0, bw=plotW/n;
+    function Y(pr){ return H-padB-(Math.min(pr,N)/N)*(H-padB-padT); }
+    gl.strokeStyle=DIM; gl.lineWidth=1; gl.beginPath(); gl.moveTo(padL,padT); gl.lineTo(padL,H-padB); gl.lineTo(W-padR,H-padB); gl.stroke();
+    gl.fillStyle=MUTE; gl.font='9px sans-serif'; gl.fillText('PR (indep. channels)',padL-46,padT+9); gl.fillText(N,padL-12,padT+4); gl.fillText('0',padL-12,H-padB+3); gl.fillText('tick (moment) →',W-120,H-8);
+    // blind threshold
+    var yt=Y(g.blind_pr); gl.strokeStyle='rgba(240,153,123,0.5)'; gl.setLineDash([3,3]); gl.beginPath(); gl.moveTo(padL,yt); gl.lineTo(W-padR,yt); gl.stroke(); gl.setLineDash([]);
+    gl.fillStyle=CORAL; gl.font='9px sans-serif'; gl.fillText('blind ‹ '+g.blind_pr, W-padR-72, yt-3);
+    // bars
+    P.forEach(function(p,i){ var x=x0+i*bw+2, w=Math.max(2,bw-4), y=Y(p.PR), h=(H-padB)-y;
+      gl.fillStyle = p.blind ? CORAL : (p.resolved ? TEAL : DIM); gl.fillRect(x,y,w,h);
+      gl.fillStyle=MUTE; gl.font='8px sans-serif'; gl.textAlign='center'; gl.fillText(p.tick, x+w/2, H-padB+12); gl.textAlign='left'; });
+    gl.fillStyle=MUTE; gl.font='10px sans-serif'; gl.fillText('per-tick independent channels — teal open, coral blind (locked); every moment addressable except the origin', padL+4, padT+2);
+  }
+
+  function drawGridBand(s){
+    var W=800,H=160,padL=52,padB=32,padT=14,padR=16; gb.clearRect(0,0,W,H);
+    if(!s||!s.points){ gb.fillStyle=MUTE; gb.font='12px sans-serif'; gb.fillText('sweep resolution to see the capacity band over K (the peak = the grid’s optimal resolution).', padL, H/2); return; }
+    var P=s.points; var Ks=P.map(function(p){return p.ticks;}); var kmin=Math.min.apply(null,Ks),kmax=Math.max.apply(null,Ks);
+    var Cmax=Math.max.apply(null,P.map(function(p){return p.capacity_bits;}))||1;
+    function X(k){ return padL+(k-kmin)/(kmax-kmin||1)*(W-padL-padR); }
+    function Y(c){ return H-padB-(c/Cmax)*(H-padB-padT); }
+    gb.strokeStyle=DIM; gb.lineWidth=1; gb.beginPath(); gb.moveTo(padL,padT); gb.lineTo(padL,H-padB); gb.lineTo(W-padR,H-padB); gb.stroke();
+    gb.fillStyle=MUTE; gb.font='9px sans-serif'; gb.fillText('capacity (bits)',padL-46,padT+9); gb.fillText(Cmax.toFixed(0),padL-16,padT+4); gb.fillText('0',padL-12,H-padB+3); gb.fillText('resolution K (ticks) →',W-150,H-8);
+    gb.strokeStyle=TEAL; gb.lineWidth=1.6; gb.beginPath(); P.forEach(function(p,i){ var x=X(p.ticks),y=Y(p.capacity_bits); if(i===0)gb.moveTo(x,y); else gb.lineTo(x,y); }); gb.stroke();
+    P.forEach(function(p){ gb.fillStyle=TEAL; gb.beginPath(); gb.arc(X(p.ticks),Y(p.capacity_bits),2.4,0,6.29); gb.fill();
+      gb.fillStyle=MUTE; gb.font='8px sans-serif'; gb.textAlign='center'; gb.fillText('K'+p.ticks, X(p.ticks), H-padB+12); gb.textAlign='left'; });
+    if(s.peak){ var px=X(s.peak.ticks),py=Y(s.peak.capacity_bits); gb.fillStyle=GOLD; gb.beginPath(); gb.arc(px,py,4,0,6.29); gb.fill();
+      gb.fillStyle=GOLD; gb.font='10px sans-serif'; gb.fillText('K* '+s.peak.ticks+' (window '+s.peak.window+', '+s.peak.capacity_bits+' bits)', px+6, py-4); }
+  }
+
+  var gridBtn=document.getElementById('gridb'), gridnote=document.getElementById('gridnote');
+  gridBtn.onclick=function(){
+    var k=parseInt(document.getElementById('gticks').value,10); if(isNaN(k)||k<2)k=2; if(k>40)k=40;
+    gridBtn.disabled=true; gridnote.textContent='reading the grid (first call builds the clocks, ~5s)…';
+    fetch('/channel/grid',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticks:k})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ gridnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var g=res.j.grid; drawLattice(g);
+          gridnote.innerHTML='K=<b>'+g.ticks+'</b> · window <b>'+g.window+'</b> · mean PR <b style="color:#6ee7b7">'+g.mean_PR+'</b> / '+g.N+
+            ' · blind moments <b style="color:#f0997b">'+g.n_blind+'</b> (ticks '+(g.blind_ticks.join(',')||'—')+') · capacity <b>'+g.capacity_bits+'</b> bits.'; } })
+      .catch(function(){ gridnote.textContent='backend unavailable'; })
+      .then(function(){ gridBtn.disabled=false; });
+  };
+  document.getElementById('gridsweepb').onclick=function(){
+    var btn=this; btn.disabled=true; gridnote.textContent='sweeping the resolution band…';
+    fetch('/channel/grid-sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ gridnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var s=res.j.grid_sweep; drawGridBand(s);
+          gridnote.innerHTML='capacity is a <b>band</b> in K: peak <b style="color:'+GOLD+'">K* '+s.peak.ticks+'</b> (window '+s.peak.window+', '+
+            s.peak.capacity_bits+' bits). Too coarse → few moments; too fine → orthogonality is noise (foam). The optimal tick ≈ a few clock-beats wide.'; } })
+      .catch(function(){ gridnote.textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  };
+
+  // ---- phase 2b: register-vs-lock scaling (extensive slots + intensive moment-width) ----
+  var scv=document.getElementById('scale'), sx=scv.getContext('2d'); sx.scale(2,2);
+  function drawScaling(r){
+    var W=800,H=180,padL=52,padB=32,padT=18,padR=48; sx.clearRect(0,0,W,H);
+    if(!r||!r.points){ sx.fillStyle=MUTE; sx.font='12px sans-serif'; sx.fillText('measure the scaling — register-vs-lock (builds clocks at several run lengths, ~40s).', padL, H/2); return; }
+    var P=r.points;
+    var lx=P.map(function(p){return Math.log2(p.laps);}), lxmin=Math.min.apply(null,lx), lxmax=Math.max.apply(null,lx);
+    var ly=P.map(function(p){return Math.log2(Math.max(1,p.open_slots));}), lymin=Math.min.apply(null,ly), lymax=Math.max.apply(null,ly);
+    var wmax=Math.max.apply(null,P.map(function(p){return p.moment_width;}))||1;
+    function X(laps){ return padL+(Math.log2(laps)-lxmin)/((lxmax-lxmin)||1)*(W-padL-padR); }
+    function Ys(sl){ return H-padB-(Math.log2(Math.max(1,sl))-lymin)/((lymax-lymin)||1)*(H-padB-padT); }
+    function Yw(w){ return H-padB-(w/(wmax*1.35))*(H-padB-padT); }
+    sx.strokeStyle=DIM; sx.lineWidth=1; sx.beginPath(); sx.moveTo(padL,padT); sx.lineTo(padL,H-padB); sx.lineTo(W-padR,H-padB); sx.stroke();
+    sx.fillStyle=TEAL; sx.font='9px sans-serif'; sx.fillText('slots (log)',padL-46,padT+9); sx.fillStyle=CORAL; sx.fillText('width',W-padR+3,padT+8);
+    sx.fillStyle=MUTE; sx.fillText('run length laps (log) →',W-160,H-8);
+    // slots (teal, log-log)
+    sx.strokeStyle=TEAL; sx.lineWidth=1.8; sx.beginPath(); P.forEach(function(p,i){ var x=X(p.laps),y=Ys(p.open_slots); if(i===0)sx.moveTo(x,y); else sx.lineTo(x,y); }); sx.stroke();
+    P.forEach(function(p){ sx.fillStyle=TEAL; sx.beginPath(); sx.arc(X(p.laps),Ys(p.open_slots),2.6,0,6.29); sx.fill();
+      sx.fillStyle=MUTE; sx.font='8px sans-serif'; sx.textAlign='center'; sx.fillText(p.open_slots, X(p.laps), Ys(p.open_slots)-6); sx.textAlign='left'; });
+    // moment width (coral, ~flat, dashed)
+    sx.strokeStyle=CORAL; sx.lineWidth=1.4; sx.setLineDash([4,3]); sx.beginPath(); P.forEach(function(p,i){ var x=X(p.laps),y=Yw(p.moment_width); if(i===0)sx.moveTo(x,y); else sx.lineTo(x,y); }); sx.stroke(); sx.setLineDash([]);
+    P.forEach(function(p){ sx.fillStyle=CORAL; sx.beginPath(); sx.arc(X(p.laps),Yw(p.moment_width),2,0,6.29); sx.fill(); });
+    sx.fillStyle=MUTE; sx.font='10px sans-serif'; sx.fillText('slots ∝ run (slope '+(r.slope!=null?r.slope:'—')+', extensive) · moment width flat ('+(r.mean_moment_beats||'—')+' beats, intensive)', padL+4, padT+2);
+  }
+  var scaleBtn=document.getElementById('scaleb'), scalenote=document.getElementById('scalenote');
+  scaleBtn.onclick=function(){
+    scaleBtn.disabled=true; scalenote.textContent='measuring the scaling (builds clocks at several run lengths, ~40s)…';
+    fetch('/channel/slot-scaling',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ scalenote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var r=res.j.slot_scaling; drawScaling(r);
+          var tbl=r.points.map(function(p){return 'laps '+p.laps+'→'+p.open_slots+' ('+p.moment_width+'w)';}).join(' · ');
+          scalenote.innerHTML='<b>extensive</b>: slots ∝ run, slope <b style="color:#6ee7b7">'+r.slope+'</b> (not locked). Intensive <b style="color:#f0997b">moment width ≈ '+r.mean_moment_width+'</b> catches ('+r.mean_moment_beats+' clock-beats). '+tbl+'.'; } })
+      .catch(function(){ scalenote.textContent='backend unavailable'; })
+      .then(function(){ scaleBtn.disabled=false; });
+  };
+
+  // ---- phase 2b: the confinement surface (space × time uncertainty relation) ----
+  var ccv=document.getElementById('confine'), cx=ccv.getContext('2d'); cx.scale(2,2);
+  function drawConfine(r){
+    var W=800,H=190,padL=44,padB=32,padT=20,padR=48; cx.clearRect(0,0,W,H);
+    if(!r||!r.points){ cx.fillStyle=MUTE; cx.font='12px sans-serif'; cx.fillText('measure the confinement — space × time (builds the orthogonal-channel pool, ~40s).', padL, H/2); return; }
+    var P=r.points;
+    var Ns=P.map(function(p){return p.N;}), nmin=Math.min.apply(null,Ns), nmax=Math.max.apply(null,Ns);
+    var kmax=Math.max.apply(null,P.map(function(p){return p.peak_ticks;}))||1;
+    var wmax=Math.max.apply(null,P.map(function(p){return p.window;}))||1;
+    function X(n){ return padL+(n-nmin)/((nmax-nmin)||1)*(W-padL-padR); }
+    function Yk(k){ return H-padB-(k/(kmax*1.1))*(H-padB-padT); }
+    function Yw(w){ return H-padB-(w/(wmax*1.1))*(H-padB-padT); }
+    cx.strokeStyle=DIM; cx.lineWidth=1; cx.beginPath(); cx.moveTo(padL,padT); cx.lineTo(padL,H-padB); cx.lineTo(W-padR,H-padB); cx.stroke();
+    cx.fillStyle=TEAL; cx.font='9px sans-serif'; cx.fillText('moments K',padL-38,padT+9); cx.fillStyle=CORAL; cx.fillText('window',W-padR+3,padT+8);
+    cx.fillStyle=MUTE; cx.fillText('channels N (space) →',W-150,H-8);
+    if(r.peak){ var xp=X(r.peak.N); cx.strokeStyle='rgba(217,179,106,0.5)'; cx.setLineDash([3,3]); cx.beginPath(); cx.moveTo(xp,padT); cx.lineTo(xp,H-padB); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle=GOLD; cx.font='9px sans-serif'; cx.fillText('max cap (ratio '+r.peak.ratio_time_space+')', xp+3, padT+18); }
+    // K* (teal, falling)
+    cx.strokeStyle=TEAL; cx.lineWidth=1.8; cx.beginPath(); P.forEach(function(p,i){ var x=X(p.N),y=Yk(p.peak_ticks); if(i===0)cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke();
+    P.forEach(function(p){ cx.fillStyle=TEAL; cx.beginPath(); cx.arc(X(p.N),Yk(p.peak_ticks),2.6,0,6.29); cx.fill(); });
+    // window (coral, rising)
+    cx.strokeStyle=CORAL; cx.lineWidth=1.8; cx.beginPath(); P.forEach(function(p,i){ var x=X(p.N),y=Yw(p.window); if(i===0)cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke();
+    P.forEach(function(p){ cx.fillStyle=CORAL; cx.beginPath(); cx.arc(X(p.N),Yw(p.window),2.6,0,6.29); cx.fill(); });
+    P.forEach(function(p){ cx.fillStyle=MUTE; cx.font='8px sans-serif'; cx.textAlign='center'; cx.fillText('N'+p.N, X(p.N), H-padB+12); cx.textAlign='left'; });
+    cx.fillStyle=MUTE; cx.font='10px sans-serif'; cx.fillText('K (teal) falls · window (coral) rises · window×K ≈ '+(r.signal_len||'L')+' (conserved) — you cannot buy both space and time', padL+4, padT+2);
+  }
+  var confineBtn=document.getElementById('confineb'), confinenote=document.getElementById('confinenote');
+  confineBtn.onclick=function(){
+    confineBtn.disabled=true; confinenote.textContent='measuring the confinement (builds the orthogonal-channel pool, ~40s)…';
+    fetch('/channel/confinement',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ confinenote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var r=res.j.confinement; drawConfine(r);
+          var tbl=r.points.map(function(p){return 'N'+p.N+':K'+p.peak_ticks+'/w'+p.window;}).join(' · ');
+          confinenote.innerHTML='<b style="color:#d9b36a">window × K ≈ '+r.signal_len+'</b> (conserved — the uncertainty relation). Max capacity at <b>N='+r.peak.N+'</b> (time:space ratio <b>'+r.optimal_ratio+'</b>, time-rich). Substrate supports ~'+r.points[r.points.length-1].achieved_channels+' independent channels. '+tbl+'.'; } })
+      .catch(function(){ confinenote.textContent='backend unavailable'; })
+      .then(function(){ confineBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/channel/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' sweep(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      (d.runs||[]).slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.budget); td(r.peak_rate); td(r.peak_C); td(r.peak_being); td((r.band_lo||'—')+'–'+(r.band_hi||'—')); td(r.indifference_edge); td(r.foam_edge);
+        tb.appendChild(tr); });
+    }).catch(function(){});
+  }
+  drawBand(null); drawBudget(null); drawOrtho(null); drawLattice(null); drawGridBand(null); drawScaling(null); drawConfine(null); load();
+})();
+</script>
+</body>
+</html>

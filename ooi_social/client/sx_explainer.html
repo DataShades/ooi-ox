@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The OOI, explained without the vocabulary | opendata.ly</title>
+<meta name="description" content="Experiment #1 of the SX understanding experiments (sxexp-curious-skeptic): the OOI explained without its technical vocabulary — an experiment held in the open; nothing you do here is recorded.">
+<style>
+:root { --bg:#0f1115; --card:#171a21; --ink:#e8e8e8; --dim:#9aa3ad; --line:#2a2f3a; --acc:#5ec8b7; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.7 Georgia,'Times New Roman',serif; padding:0 16px 64px; }
+header { display:flex; align-items:baseline; gap:12px; max-width:980px; margin:24px auto 8px; font-family:'Courier New',monospace; }
+header .sx { color:var(--acc); font-weight:bold; letter-spacing:2px; }
+header .exp { color:var(--dim); font-size:13px; }
+header nav { margin-left:auto; font-size:14px; }
+header nav a { color:var(--dim); text-decoration:none; margin-left:14px; }
+header nav a.here { color:var(--acc); }
+main { max-width:980px; margin:0 auto; }
+h1 { font-size:30px; margin:18px 0 6px; }
+.tag { color:var(--dim); margin-bottom:18px; }
+.tag code { font-family:'Courier New',monospace; color:var(--acc); font-size:14px; }
+.note { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--acc); padding:12px 14px; margin:16px 0; font-size:14.5px; color:var(--dim); }
+.note b { color:var(--ink); }
+.note a { color:var(--acc); }
+.card { background:var(--card); border:1px solid var(--line); padding:18px 20px; margin:16px 0; }
+.card h2 { font-family:'Courier New',monospace; font-size:18px; color:var(--acc); margin-bottom:10px; }
+.card p { margin:10px 0; color:#c9cfd6; }
+.card p b { color:var(--ink); }
+details.reveal { background:var(--card); border:1px dashed var(--acc); padding:14px 20px; margin:18px 0; }
+details.reveal summary { font-family:'Courier New',monospace; font-size:15px; color:var(--acc); cursor:pointer; }
+details.reveal summary .hint { color:var(--dim); font-size:12.5px; }
+details.reveal p { margin:12px 0 8px; color:#c9cfd6; }
+table.mapback { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:14.5px; }
+table.mapback td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; color:#c9cfd6; }
+table.mapback td.plain { color:var(--dim); width:44%; }
+table.mapback code { font-family:'Courier New',monospace; color:var(--acc); }
+a.button { display:inline-block; font-family:'Courier New',monospace; font-size:14px; color:var(--bg); background:var(--acc); padding:7px 14px; text-decoration:none; margin-top:6px; }
+footer { max-width:980px; margin:36px auto 0; color:var(--dim); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+footer a { color:var(--acc); }
+footer code { font-family:'Courier New',monospace; }
+</style>
+</head>
+<body>
+<header><span class="sx">OOI · SX</span><span class="exp">Experiment #1 &middot; Observer: &ldquo;The Curious Skeptic&rdquo;</span>
+<nav><a href="/sx">SX</a><a class="here" href="/sx/explainer">Explainer</a><a href="/sx/outline">Outline</a><a href="/sx/atlas">Atlas</a><a href="/sx/observatory">Observatory</a><a href="/sx/domicile">Domicile</a></nav></header>
+<main>
+  <h1>The OOI, explained without the vocabulary</h1>
+  <p class="tag">Experiment #1 of the SX understanding experiments (<code>sxexp-curious-skeptic</code>)
+  &middot; Observer: &ldquo;The Curious Skeptic&rdquo; — an intelligent generalist with no background in
+  cryptography, distributed systems, or philosophy, and about four minutes of patience.</p>
+
+  <div class="note"><b>You are inside an experiment — openly.</b> This page is itself the thing
+  under test: does an explanation with the vocabulary stripped out bring a curious visitor into
+  understanding? The experiment declares itself, its cards are sealed in advance, and a failed
+  explanation is rewritten, never excused — kills are discoveries. <b>In this build nothing you
+  do here is recorded</b> — the reveal below happens entirely in your browser.</div>
+
+  <div class="card">
+    <h2>Start with a problem you already have</h2>
+    <p>Almost everything we do together runs on records and agreements we can't fully check for
+    ourselves. Did that transaction really happen the way the statement says? Did this person
+    actually agree to these terms, or was a line added later? When there's a dispute about what's
+    true, who gets to decide — and what stops them from quietly rewriting it?</p>
+    <p>Usually the answer is: we trust someone. A bank, a platform, a government office, a
+    company's database. That mostly works, right up until it doesn't — the record changes, the
+    authority turns out to have its own interests, or it simply disappears.</p>
+    <p>The Objective Observer Initiative (OOI) is one attempt to build shared record-keeping that
+    doesn't ask you to trust a central authority. It rests on three ideas. None of them is
+    complicated on its own.</p>
+  </div>
+
+  <div class="card">
+    <h2>Idea 1 — Records that can't be quietly changed</h2>
+    <p>Imagine pressing your handprint into wet cement. While it's wet you can smooth it over and
+    try again. Once it sets, it's set — anyone can come and look, and no one can alter it without
+    it being obvious.</p>
+    <p>The OOI keeps its core records like set cement. Once something is written into that core,
+    it's frozen. It can be read by anyone, forever, but not edited, not deleted, not backdated.
+    There's no "undo" — and, importantly, no privileged person who has an undo button the rest of
+    us don't.</p>
+    <p>That permanence is the whole point. It means the record of what happened no longer depends
+    on the honesty of whoever is holding it.</p>
+  </div>
+
+  <div class="card">
+    <h2>Idea 2 — Nothing counts until a real person acts</h2>
+    <p>Here's the part that makes the OOI unusual.</p>
+    <p>The system spends most of its time asleep. The servers are running, but nothing becomes
+    real — nothing gets written into that permanent core — until an actual person does something
+    deliberate: scans a code, confirms, participates. The human act is the one ingredient the
+    machinery can't produce on its own. Software can copy data and pass messages around all day,
+    but it cannot manufacture the fact that a person chose to show up and act.</p>
+    <p>So every permanent record in the OOI has a real human choice sitting at the bottom of it.
+    The system can't fake participation into existence, and it can't record something as "agreed"
+    that no one actually agreed to. What's frozen into the core is always the trace of somebody
+    genuinely doing something.</p>
+  </div>
+
+  <div class="card">
+    <h2>Idea 3 — Authority that's built to fade</h2>
+    <p>Most systems concentrate power over time. Whoever set it up keeps the master keys.</p>
+    <p>The OOI is deliberately built the other way around. It starts with a founder-like root
+    that holds a lot of authority — because someone has to switch the lights on — but that
+    authority is designed to recede on a schedule. Control drains away from the center and out
+    into the wider network of participants. In the project's own words, the root "exists solely
+    to be dissipated."</p>
+    <p>A participant — a person, a server, a dataset — starts out being vouched for by the
+    center, and as it proves itself over time it becomes self-standing. The founder's grip is
+    meant to loosen, permanently, by design rather than by good intentions.</p>
+    <p>One more thing worth knowing: your standing in this system isn't permanent the way the
+    records are. Trust has to be actively maintained. If a participant stops holding up their
+    end, the network doesn't punish or erase them — it simply stops treating their output as
+    verified. <b>Permanent accountability; earned standing.</b></p>
+  </div>
+
+  <div class="card">
+    <h2>Putting it together: one person, one action</h2>
+    <p>Say you're handed a code to scan. Up to that moment, the relevant part of the system is
+    dormant. You scan it — that's your deliberate act, the ingredient nothing else could supply.
+    Something on the network witnesses it and holds the moment still. What you did gets sealed
+    into the frozen core: readable by anyone from now on, changeable by no one, with your real
+    choice underneath it. Your standing as a participant grows from having genuinely shown up —
+    and it keeps growing only as long as you keep showing up.</p>
+    <p>That's the whole shape of it: records that can't be forged or quietly changed, that only
+    ever record things a real person chose to do, inside a system deliberately built so that no
+    one stays permanently in charge.</p>
+  </div>
+
+  <details class="reveal">
+    <summary>If you want the real vocabulary — reveal the map back
+    <span class="hint">(a deliberate act; not recorded in this build)</span></summary>
+    <p>Everything above is the OOI with its technical vocabulary stripped out. When you're ready
+    for the actual terms, here's the map back:</p>
+    <table class="mapback">
+      <tr><td class="plain">the frozen core — set cement</td>
+          <td>the <code>[ENDO]</code> layer — "the physics." The living, governed outer layer,
+          where standing can decay, is the <code>[EXO]</code> membrane.</td></tr>
+      <tr><td class="plain">the three sides of the system</td>
+          <td>its pillars: <b>Being (SX)</b> — the human and social side; <b>Knowing (OX)</b> —
+          observing and witnessing; <b>Computing (CX)</b> — the code and the seals.</td></tr>
+      <tr><td class="plain">"nothing counts until a person acts"</td>
+          <td>the 2-bit bus: <code>1 = O + C + E</code>, where the human act is the Effectual
+          (E) term that no technical part can generate on its own.</td></tr>
+      <tr><td class="plain">"authority built to fade"</td>
+          <td>RACI trust dissipation and root recession (<code>RAC → I</code>).</td></tr>
+    </table>
+  </details>
+
+  <div class="card">
+    <h2>The next read</h2>
+    <p>From here, the Figurative Explainer deck is the natural next read — the whole shape in
+    seven figures, with the real vocabulary in place.</p>
+    <a class="button" href="/sx/outline">Open the Figurative Outline</a>
+  </div>
+</main>
+<footer>
+  OOI — the Objective Observer Initiative &middot; the SX understanding experiments &middot;
+  <code>sxexp-curious-skeptic</code> &middot; this experiment declares itself — the design +
+  the sealed probe cards:
+  <a href="/atlas/doc?path=ooi_network/docs/sx-understanding-experiments-design.md"><code>sx-understanding-experiments-design.md</code></a>
+  (renders as the raw design record) &middot; back to <a href="/sx">the SX landing</a>
+</footer>
+</body>
+</html>

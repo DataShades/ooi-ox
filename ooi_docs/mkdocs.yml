@@ -1,0 +1,40 @@
+site_name: Objective Observer Initiative
+site_url: https://docs.opendata.ai
+site_description: >-
+  Documentation for the Objective Observer Initiative — a digital public infrastructure
+  applying Linked Digital Dynamics (LDD) Complex Theory.
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep orange      # exact brand tokens via docs/assets/brand.css
+      accent: amber
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+extra_css:
+  - assets/brand.css
+
+nav:
+  - Home: index.md
+  - Concepts:
+      - Overview: concepts/index.md
+      - Responsibility & trust (RACI): concepts/responsibility-and-trust.md
+  - Guides:
+      - SysAdmin: guides/sysadmin.md
+      - End User: guides/user.md
+      - Maintainer: guides/maintainer.md
+      - Contributor: guides/contributor.md
+  - Reference: reference/index.md
+  - Theming & Branding: theming/index.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences

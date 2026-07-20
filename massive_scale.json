@@ -1,0 +1,6 @@
+{
+  "phases": [
+    {"name": "Big Bang", "type": "warm", "count": 100, "rate": 5.0, "duration": 60},
+    {"name": "Mass Freeze", "type": "cold_shuffle", "count": 400, "rate": 10.0, "duration": 300}
+  ]
+}

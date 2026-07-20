@@ -1,0 +1,54 @@
+# Bitbucket Pipelines — OOI-OX CI (alpha)
+#
+# Enable once in: Repository settings -> Pipelines -> Settings -> "Enable Pipelines".
+#
+# Path-filtered (the monorepo discipline): the Python suite runs only when code changes;
+# the MkDocs build runs only when ooi_docs changes. The suite is the FREEZE-INVARIANT
+# backstop — it runs test_physics_conformance.py (ratchet symmetry, H_D_SATURATION=1.5,
+# density ~0.25, stride coverage) and test_holographic_ca.py (bit-exact) alongside every
+# other file, so a regression in the [ENDO] physics fails the build loudly.
+
+image: python:3.11
+
+definitions:
+  caches:
+    pip: ~/.cache/pip
+  steps:
+    - step: &test-suite
+        name: Test suite (incl. physics-conformance backstop)
+        caches:
+          - pip
+        condition:
+          changesets:
+            includePaths:
+              - "ooi_network/**"
+              - "*.py"            # dashboard.py + the simulators at the repo root
+              - "pyproject.toml"
+        script:
+          # base deps are pure-python wheels; gmpy2 (the `fast` extra) is NOT installed —
+          # crypto_core falls back to deterministic Miller-Rabin, so no build toolchain is needed.
+          - python -m pip install --upgrade pip
+          - pip install -e .[ingress]
+          - python ooi_network/tests/run_all_tests.py     # one file per subprocess; exit != 0 on any failure
+    - step: &docs-build
+        name: Docs build (MkDocs)
+        caches:
+          - pip
+        condition:
+          changesets:
+            includePaths:
+              - "ooi_docs/**"
+        script:
+          - pip install mkdocs-material
+          - cd ooi_docs && mkdocs build      # validates nav + page structure (add --strict once the site is fuller)
+
+pipelines:
+  # Steven commits straight to master (solo alpha repo); future contributors open PRs.
+  branches:
+    master:
+      - step: *test-suite
+      - step: *docs-build
+  pull-requests:
+    "**":
+      - step: *test-suite
+      - step: *docs-build

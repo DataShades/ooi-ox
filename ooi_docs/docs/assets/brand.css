@@ -1,0 +1,28 @@
+/* OOI brand tokens — distilled from ooi_brand (source of truth: the brand guidelines).
+   These are the canonical values; ratifying them against client/shared/ooi.css
+   ("Earthen-Night") is the first task of the Theming guide. */
+:root {
+  /* monochrome observer ramp (the observer glyph: ink -> paper) */
+  --ooi-ink:      #00030e;
+  --ooi-graphite: #2c2e37;
+  --ooi-slate:    #6b6d73;
+  --ooi-mist:     #a0a1a5;
+  --ooi-fog:      #c9c9cc;
+  --ooi-cloud:    #e6e6e8;
+  --ooi-paper:    #f8f8f8;
+
+  /* warm earthen accents */
+  --ooi-burnt:    #cc5500;   /* primary */
+  --ooi-amber:    #fabb75;
+  --ooi-amber-2:  #f8b363;
+  --ooi-gold:     #daa520;
+  --ooi-rust:     #892b0c;
+  --ooi-espresso: #3e2723;
+}
+
+/* Map the brand onto Material's theme variables. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--ooi-burnt);
+  --md-primary-fg-color--dark:  var(--ooi-rust);
+  --md-accent-fg-color:         var(--ooi-gold);
+}

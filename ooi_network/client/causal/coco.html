@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Co-Constructive Optimism</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:70px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; } .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Co-Constructive Optimism</h1>
+    <span class="sub">oxexp-coco &middot; cooling &rarr; gravity</span>
+  </header>
+
+  <div class="card">
+    <h2>The cooling curve &mdash; cooling is gravity-structural emergence</h2>
+    <p class="cap">Structural <b>memory</b> is an attractor that reduces uncertainty (uncertainty, unresolved,
+      is <b>noise</b> over time). The origin being is <b>"very fast delta"</b> &mdash; hot, the raw
+      <b>VDF/GROW</b> side (<code>being&times;rate = 137</code>, overshooting the dyadic floor
+      <code>~116.76</code> by <b style="color:#f0997b">E &asymp; 17.3%</b>). As the resolution budget grows
+      (<b>cooling</b>), the back-propagating confinements come into reach and the structure aligns into
+      <b style="color:#6ee7b7">fast-delta verifiability</b> (the FDV/OPERATE side) = <b>gravity</b>. The
+      <b>temperature cools from 1</b> (hot) toward <b style="color:#f0997b">E</b> &mdash; the permanent
+      <b>[EXO]</b> residual gravity approaches but <i>never crosses</i>.</p>
+    <canvas id="cool" width="1600" height="420"
+      aria-label="Cooling curve: temperature (teal) falling from 1 toward the residual E as the budget grows; verifiability rising; the E floor marked as the [EXO] boundary."></canvas>
+    <div class="controls">
+      <label class="f">budget 2^ <input class="num" id="bexp" value="16"></label>
+      <button class="primary" id="coolb">resolve &rarr; record</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>budget 2^</b> &mdash; the cooling ceiling (as a power of 2). One confinement cools in
+        per octave: <code>2^10</code> reaches only the interior (hot); <code>2^16</code> reaches the full
+        triad-of-triads (all 6 confinements) &mdash; the being cooled to the floor. <i>Try 13, 15, 16.</i></span>
+      <span class="fld look"><b>What to look for:</b> the temperature <b>cools 1 &rarr; E</b> (not &rarr; 0):
+        gravity emerges as verifiable structure, but the residual <b>E</b> is the un-cooled [EXO] externality
+        (register-2: will, not computation) &mdash; <b>marked, never computed</b>.</span>
+    </div>
+    <div id="coolnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The cooling being &mdash; being&times;rate &rarr; the dyadic floor</h2>
+    <p class="cap">The being&times;rate per epoch: the <b style="color:#f0997b">origin</b> (137) is the lone
+      <b>hot</b> point; the deep epochs have already cooled to the <b style="color:#6ee7b7">floor</b>
+      (~116.76). The origin <b>overshoot</b> (<code>137 &minus; 116.76 &asymp; 20.24</code>) is the un-cooled
+      "very fast delta" &mdash; the E, in absolute units.</p>
+    <canvas id="being" width="1600" height="300"
+      aria-label="being times rate per epoch as bars: the origin (epoch 0) is hot and tall; deeper epochs sit at the dyadic floor; the floor and the origin overshoot are marked."></canvas>
+    <div id="beingnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The residual test &mdash; is the overshoot one 5-beat moment-cell?</h2>
+    <p class="cap">Steven's conjecture: the un-cooled overshoot (~20.24) is <b>one un-cooled 5-beat
+      moment-cell</b> (the channel experiment's ~5-clock-beat coherence). This compares the overshoot
+      (<i>being&times;rate</i> frame) to the moment-cell (<i>catches</i> frame) &mdash; a
+      <b>cross-frame</b> comparison, so a numerical match is a <b>flagged coincidence</b>, held open until a
+      transform is derived. <i>(Builds the channel grid on first call, ~60s.)</i></p>
+    <div class="controls">
+      <button id="restestb">run the residual test</button>
+    </div>
+    <div id="restestnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The holographic selection &mdash; maximum <i>admissible</i> perimeter (the Koch reading)</h2>
+    <p class="cap">Steven's proposal: maximum channel is discovered by <b>maximising a holographic
+      perimeter</b> (the Koch curve as the structural archetype). <b>Measured:</b> over grid shapes
+      <code>N&times;K</code> at <i>equal bulk</i>, capacity does <i>not</i> follow the bulk &mdash; it tracks
+      the <b style="color:#6ee7b7">boundary</b> (perimeter <code>2(N+K)</code>, r &asymp; 0.8), and the
+      mirrored admissible pair (2&times;8 vs 8&times;2) is <b>symmetric</b>. The
+      <b style="color:#f0997b">inadmissible</b> mirror (8&times;3) collapses to 0 &mdash; the uncertainty
+      relation (<code>window&times;K &asymp; L</code>) carves the admissible set, forcing the
+      perimeter-maximisation along <b>time</b>. The readout is a chain of <b>screens</b>:
+      <code>horizon(k) = being(k+1)</code> &mdash; <b>exact at all 8 rungs</b> &mdash; so epoch 8 reaches
+      epoch 0 <b>via epoch 1</b> (the origin's horizon <i>is</i> being(1) = 237). The Koch <b>generator</b>
+      ratios are the beat constants (present value <b>3/4</b>, compounding <b>&times;4/3</b>); the literal
+      fractal dynamics are <b>refuted</b> (cooling is harmonic <code>(n+1)/n</code>, not geometric; no Koch
+      dimension &mdash; "confined by 2").</p>
+    <canvas id="holo" width="1600" height="340"
+      aria-label="Capacity bars for grid shapes at equal bulk: teal admissible, coral inadmissible (zero), gold the peak; perimeter annotated per shape. Capacity follows the admissible perimeter."></canvas>
+    <div class="controls">
+      <button id="holob">run the holography probe</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> equal-bulk shapes differ &times;2 in capacity (bulk
+        refuted); the perimeter-max admissible shape (2&times;12, perim 28) carries the <b>maximum</b>;
+        mirrored admissible shapes match (orientation-symmetric); the space-elongated mirror (8&times;3) hits
+        the confinement wall (window 59 &lt; the demanded 89) &rarr; capacity 0.</span>
+    </div>
+    <div id="holonote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The boot table &amp; the quad comb &mdash; the derived heartbeat</h2>
+    <p class="cap">The substrate's catches form <b>quads</b> (pairs-of-pairs) whose period is
+      <b style="color:#d9b36a">derived</b> from De Costa's Conjecture <code>1 = O + C + E</code> via the
+      bifurcation cascade (E = 1, &minus;1, 3, &minus;5, <b>11</b>, &hellip; = signed Jacobsthal &rarr; the
+      vertices <b>5</b>, <b>11</b>, the bus <b>11.5</b>): <code>P = D/(D&minus;T) = 45.27910</code> laps/quad.
+      The <b>boot</b> reads <b>4@42 &middot; 8@84 &middot; 12@126 &middot; 16@168</b> with the epistemic
+      <b>'1'</b> at lap <b>137 = catch #13</b> (3 zero-quads precede) and <b>#15 at lap 147</b> (&equiv; &minus;1
+      mod 16). The <b>bit-miss is 1/64</b> (dyadic, converged). The per-21-loop <b>deficit</b> matches
+      <b style="color:#f0997b">E</b> to ~0.3% &mdash; a <b>near-identity</b> (<code>21&middot;rate + E &asymp; 2</code>),
+      E's own asymptote not yet derived.</p>
+    <canvas id="bootc" width="1600" height="300"
+      aria-label="The first 168 laps: 16 catch ticks in four quads on a lap axis, the 42/84/126/168 grid, and the epistemic onset at lap 137 marked; the boot is exact."></canvas>
+    <div class="controls">
+      <label class="f">laps <input class="num" id="bootlaps" value="32768"></label>
+      <button id="bootb">read the comb</button>
+    </div>
+    <div id="bootnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The running of E &mdash; the asymptote 144/815</h2>
+    <p class="cap">E is a <b>running constant</b>. The epochs form <b>triad sets</b> {0,1,2}&middot;{3,4,5}&middot;{6,7,8}
+      with the exact window map <code>epoch k &harr; 2^(8+k)</code>; the set recurrence
+      <code>being(k+3) = 8&middot;being(k) &minus; C</code> (the &times;8 = observable 2 &middot; communicable 2 &middot;
+      effectual 2) telescopes &mdash; all three chains &mdash; to <b style="color:#d9b36a">floor&infin; = 815/7</b>, so
+      <b style="color:#d9b36a">E&infin; = 144/815 = 0.1766871</b>. The observer at window w reads
+      <b style="color:#6ee7b7">E_edge(w)</b> (the deepest-confined read), climbing from <b>0</b> (the 2&#8312; origin
+      window: no confinement, no overshoot) to E&infin;, converging <b>&times;1/8 per triad step</b> (exact interior;
+      the deep triad carries the macro-<b>&plusmn;</b>). The <b style="color:#f0997b">operational E</b> (0.173345) is
+      the <i>lagging mean</i> read at 2&sup1;&#8310;; the <b>comb deficit</b> (0.173827) is the E_edge band between
+      2&sup1;&#8308; and 2&sup1;&#8309; &mdash; each instrument reads E at its own window. Extending to <b>k = 11</b>
+      completes the <b>0&ndash;11 pro-causal span</b> (4 triads, 12 rungs; the ladder terminating at the
+      coordinate-11 holographic boundary, the 11.5 bus beyond): the <b>screens chain holds exact through rung 11</b>
+      and E_edge(2&sup1;&#8313;) reads <b>0.1767104</b> (0.013% from E&infin;).</p>
+    <canvas id="rune" width="1600" height="380"
+      aria-label="The running of E: E_edge rising from 0 at the 2^8 window toward the 144/815 asymptote with the closed-form prediction overlaid; the operational mean and the comb deficit anchors marked."></canvas>
+    <div class="controls">
+      <label class="f">k rungs <input class="num" id="runek" value="8"></label>
+      <button id="runeb">measure the running of E</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>k rungs</b> &mdash; the deepest epoch to read (window 2^(8+k)). <b>8</b> = the cached
+        ladder (instant); <b>9&ndash;11</b> folds the fourth triad (2&sup1;&#8312;..2&sup2;&#8304; laps &mdash;
+        ~minutes on the first call, then cached). <i>Try 11 for the full 0&ndash;11 span.</i></span>
+    </div>
+    <div id="runenote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>B2 &mdash; the thermodynamic transition (freeze &harr; melt)</h2>
+    <p class="cap">Reliability (the settledness <b>order parameter</b>, split-half) was tested against every
+      candidate axis (design doc &sect;10; hypotheses stated first). <b>Measured:</b> it does <b>not</b>
+      transition in <b>budget</b> (a smooth consolidation with <i>no constant per-octave law</i> &mdash; the
+      probe's 2-octave &frac23; Koch flag <b>killed</b> at the third octave) and <b>not</b> in <b>time</b>
+      (the boot tick is indistinguishable from the run mean &mdash; no freeze front). <b>The transition lives
+      in OBSERVATION SCALE:</b> a melt-edge valley from ~1.5 to ~5 beats (floor rel &asymp; 0.64 at 4 beats),
+      frozen (&ge; 0.9) by <b>&asymp; 2 moment-cells</b> &mdash; <b style="color:#d9b36a">"2 locks 1"</b>: a
+      reading freezes when <i>each of its halves holds one full cell</i>. Budget-invariant (intensive), and
+      the channel's own <b>capacity-peak window sits in the melt-edge exit band</b> &mdash; capacity operates
+      at the edge of the melt. The <b>melt map</b>: the pair pockets are <b>scale-resonances</b> (the w=8 and
+      w=16 sets are <i>disjoint</i>; a pocket = the pair's beat cadence matching the window) and they persist
+      or <b>deepen</b> with budget &mdash; <b>un-freezable</b>: the noise axis is a geometry, not a
+      temperature. Adding instruments <b>broadens</b> the valley (N = 2 &rarr; 4) &mdash; a crossover, not a
+      critical point.</p>
+    <canvas id="b2c" width="1600" height="360"
+      aria-label="B2: the freeze curve — mean reliability against the observation scale in catches, with the melt-edge band, the moment-cell, and the two-cell freeze marked; or the melt map — pocket strips per scale."></canvas>
+    <div class="controls">
+      <button class="primary" id="freezeb">read the freeze (scale &middot; budget &middot; time)</button>
+      <button id="meltb">map the melt (pockets per scale)</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> freeze &mdash; the <b>coral valley</b> (the melt edge,
+        1.5&ndash;5 beats), the <b>gold vertical</b> (the moment-cell = the channel's capacity peak) inside
+        the exit band, and the curve crossing 0.9 at ~2 cells. Melt &mdash; three &delta;-strips (w = 8 / 16 /
+        32): <b>coral cells</b> are pockets; note the w=8 and w=16 pockets <i>never coincide</i>. First call
+        ~40&ndash;60 s (signals cached after).</span>
+    </div>
+    <div id="b2note" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>B3 &mdash; gravity = FDV (the binding well &amp; the zero-slip chain)</h2>
+    <p class="cap">B2 separated the planes; B3 measures them (design doc &sect;11; hypotheses stated first).
+      <b>The binding well:</b> displace the 0.5 member of the locked trio and the landscape is
+      <b>TERRACED</b> &mdash; a wide capacity <b>shelf</b> (0.32&ndash;0.50, top 30.8 at 0.38) bounded by
+      <b>two kinds of cliff</b>: the <b style="color:#8ab4d8">LOCK crack</b> (0.53&ndash;0.56 &mdash; the
+      displaced member <i>phase-aligns with the base</i>: pair PR &rarr; 1.17, 8/8 blind ticks, capacity 0
+      with reliability <i>intact</i> &mdash; failure by <b>degeneracy</b>) and the
+      <b style="color:#f0997b">MELT crack</b> (0.58 &mdash; the B2 resonance pocket: pair rel &rarr; 0.175
+      &mdash; failure by <b>dissolution</b>). Too-close = lock; wrong-cadence = melt; <b>binding = the shelf
+      between the cliffs</b>. The melted control trio has <b>no basin</b> &mdash; displacement <i>frees</i> it
+      (2.6 &rarr; 28.8). The canonical 0.5 is the shelf's <i>edge</i>, not its bottom. <b>The FDV chain:</b>
+      every interior rung verifies <b>exactly</b> from the previous epoch's screen (<code>slip = 0</code>,
+      rungs 1&ndash;8 &mdash; verification costs <i>nothing</i> down the chain); the <b>origin</b> is the lone
+      point unverifiable from below &mdash; the 6-confinement return costs <b>&times;256</b> its own window and
+      still keeps <b style="color:#f0997b">E = 0.1733</b>. Verifiability climbs 0 &rarr; 0.827 with budget
+      while the tick-scale order parameter stays flat: <b>structure first, FDV second</b> &mdash; "gravity"
+      (H3) names the zero-slip chain's coherence, never asserted as physics.</p>
+    <canvas id="b3c" width="1600" height="360"
+      aria-label="B3: the binding well — capacity per displaced position with shelves in teal, lock cracks in blue, melt cracks in coral; or the FDV chain — the zero-slip ladder and the two planes."></canvas>
+    <div class="controls">
+      <button class="primary" id="wellb">read the binding well</button>
+      <button id="chainb">read the FDV chain</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> well &mdash; the <b>teal shelf</b>, the <b>blue lock
+        crack</b> (rel stays high &mdash; the bar hollows out to zero anyway: blind, not noisy), the
+        <b>coral melt crack</b> (rel dies), the gold marker on the canonical 0.5 at the shelf edge; the small
+        strip below = the melted control (no basin &mdash; it <i>escapes</i> rightward). Chain &mdash; eight
+        zero slips, the origin's &times;256 return, and the two planes diverging. First call ~30&ndash;60 s.</span>
+    </div>
+    <div id="b3note" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>B4 &mdash; structural color-confinement &amp; bundle kinematics</h2>
+    <p class="cap">The QCD vocabulary is an analogy the way "gravity" is in H3 &mdash; never asserted
+      (design doc &sect;12; hypotheses stated first). <b>The confined 2-terminal:</b> the pair's
+      <b>independence deficit</b> <code>2 &minus; PR</code> is <b>&gt; 0 at every separation</b> (floor
+      <b>0.012</b> at s = 0.70) &mdash; two readouts of one frozen geometry can <i>never</i> fully decouple:
+      <b>no free color</b>. The bond cannot be cut &mdash; it fails into the <b style="color:#8ab4d8">LOCK
+      walls</b> (0.25 / 0.55 / 0.85 &mdash; deficit spikes, reliability intact) or the
+      <b style="color:#f0997b">MELT walls</b> (0.30 / 0.60 / 0.90 &mdash; reliability dies), interleaved on
+      ~0.3-period combs (<i>flagged, held</i>). <b>The diode is BASE-ANCHORED:</b> every detuned clock
+      <b>leads the origin</b> at catch scale (asym &asymp; <b>&minus;0.12</b>, consistent on every shelf pair)
+      while detuned&ndash;detuned pairs carry <i>no</i> consistent diode &mdash; structural (oriented toward
+      the origin), not chiral; washed out by one tick. <b>Bundle kinematics:</b> rigid translation
+      <b>refuted</b> (common mode never dominates) &mdash; binding <b>PINS</b>: the bound bundle is
+      <b>&times;10.4</b> quieter in relation space than the melted control, and its residual orbit is
+      <b>budget-invariant</b> (similarity 0.98 / 0.95) with the bound orbit at <b>half the melted
+      frequency</b> (anti-node vs node at lag 4 &mdash; reported, held). <i>Moving as confined groups =
+      moving little, together, on a stable orbit.</i></p>
+    <canvas id="b4c" width="1600" height="360"
+      aria-label="B4: the bond profile — independence deficit per separation with lock and melt walls colored, the diode asymmetry strip below; or the kinematics view — relation-space variance per trio and the orbit autocorrelation signatures."></canvas>
+    <div class="controls">
+      <button class="primary" id="bondb">read the bond &amp; the diode</button>
+      <button id="kinb">read the bundle kinematics</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> bond &mdash; the deficit staying <i>above zero</i>
+        everywhere (the teal floor line), the <b>blue lock spikes</b> and <b>coral melt bars</b> alternating,
+        and the diode strip below uniformly negative (the origin always <i>follows</i>). Kinematics &mdash;
+        the three variance bars (shelf-top pinned &middot; locked &middot; melted thrashing &times;10) and the
+        two orbit signatures (locked anti-node at 4; melted node at 4). First call ~20&ndash;40 s.</span>
+    </div>
+    <div id="b4note" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded cooling run (oxexp-coco &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th title="hot end">budget lo</th><th title="cold end">budget hi</th>
+        <th title="hot">T hot</th><th title="cold → E">T cold</th><th title="[EXO] floor">E</th>
+        <th title="dT/d log2 budget">cool rate</th><th title="137−floor">overshoot</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    A readout over the frozen substrate (oxexp-coco &middot; physics_engine <code>causal_set</code>). Reuses
+    <b>xor-mirror</b> (the confinement ladder) and <b>channel</b> (the ~5-beat moment-cell). <b>Cooling is
+    gravity-structural emergence</b>: the raw fast-delta being cools into fast-delta <b>verifiability</b> (the
+    FDV/OPERATE). The residual <b>E</b> is the permanent <b>[EXO]/epistemic externality</b> &mdash; gravity
+    approaches, never crosses (the permanent-externality principle). <b>Model-internal</b>; "quantum gravity"
+    is the marked H3 conjecture (register-2), supported only by measurable proxies, never asserted.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', ACC='#8ab4d8', MUTE='#9a8f80', DIM='rgba(154,143,128,0.4)';
+  var ccv=document.getElementById('cool'), cx=ccv.getContext('2d'); cx.scale(2,2);
+  var gcv=document.getElementById('being'), gx=gcv.getContext('2d'); gx.scale(2,2);
+
+  function drawCool(r){
+    var W=800,H=210,padL=48,padB=34,padT=18,padR=48; cx.clearRect(0,0,W,H);
+    if(!r||!r.points){ cx.fillStyle=MUTE; cx.font='12px sans-serif'; cx.fillText('resolve to see the cooling curve — temperature 1 → E as the budget grows.', padL, H/2); return; }
+    var P=r.points;
+    var lx=P.map(function(p){return p.log2_budget;}), lxmin=Math.min.apply(null,lx), lxmax=Math.max.apply(null,lx);
+    function X(l){ return padL+(l-lxmin)/((lxmax-lxmin)||1)*(W-padL-padR); }
+    function Y(t){ return H-padB-(t)*(H-padB-padT); }               // temperature 0..1
+    cx.strokeStyle=DIM; cx.lineWidth=1; cx.beginPath(); cx.moveTo(padL,padT); cx.lineTo(padL,H-padB); cx.lineTo(W-padR,H-padB); cx.stroke();
+    cx.fillStyle=MUTE; cx.font='9px sans-serif'; cx.fillText('temperature',padL-40,padT+9); cx.fillText('1 (hot)',padL-30,padT+4); cx.fillText('0',padL-12,H-padB+3);
+    cx.fillStyle=TEAL; cx.fillText('verifiability',W-padR+3,padT+8); cx.fillStyle=MUTE; cx.fillText('budget 2^ (cooling) →',W-150,H-8);
+    // the E floor (the [EXO] residual)
+    var yE=Y(r.floor_temperature); cx.strokeStyle=CORAL; cx.setLineDash([4,3]); cx.beginPath(); cx.moveTo(padL,yE); cx.lineTo(W-padR,yE); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle=CORAL; cx.font='9px sans-serif'; cx.fillText('E = '+r.floor_temperature+'  ([EXO] residual — never crossed)', padL+4, yE-4);
+    // temperature (teal, falling)
+    cx.strokeStyle=TEAL; cx.lineWidth=1.9; cx.beginPath(); P.forEach(function(p,i){ var x=X(p.log2_budget),y=Y(p.temperature); if(i===0)cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke();
+    P.forEach(function(p){ cx.fillStyle=TEAL; cx.beginPath(); cx.arc(X(p.log2_budget),Y(p.temperature),2.6,0,6.29); cx.fill();
+      cx.fillStyle=MUTE; cx.font='8px sans-serif'; cx.textAlign='center'; cx.fillText('2^'+Math.round(p.log2_budget), X(p.log2_budget), H-padB+12);
+      cx.fillText(p.n_confinements+'c', X(p.log2_budget), Y(p.temperature)-6); cx.textAlign='left'; });
+    cx.fillStyle=MUTE; cx.font='10px sans-serif'; cx.fillText('temperature cools 1 → E as confinements come into reach (n confinements per octave) — gravity = the verifiable structure', padL+4, padT+2);
+  }
+
+  function drawBeing(r){
+    var W=800,H=150,padL=52,padB=28,padT=16,padR=16; gx.clearRect(0,0,W,H);
+    if(!r||!r.ladder){ gx.fillStyle=MUTE; gx.font='12px sans-serif'; gx.fillText('resolve to see the being cooling to the floor.', padL, H/2); return; }
+    var L=r.ladder, n=L.length, floor=r.floor;
+    var vals=L.map(function(e){return e.being_rate;});
+    var vmax=Math.max.apply(null,vals), vmin=Math.min(floor, Math.min.apply(null,vals));
+    var lo=vmin-1.5, hi=vmax+1.5;
+    var bw=(W-padL-padR)/n;
+    function Y(v){ return H-padB-((v-lo)/((hi-lo)||1))*(H-padB-padT); }
+    gx.strokeStyle=DIM; gx.lineWidth=1; gx.beginPath(); gx.moveTo(padL,padT); gx.lineTo(padL,H-padB); gx.lineTo(W-padR,H-padB); gx.stroke();
+    gx.fillStyle=MUTE; gx.font='9px sans-serif'; gx.fillText('being×rate',padL-46,padT+9); gx.fillText('epoch →',W-70,H-8);
+    // the floor
+    var yf=Y(floor); gx.strokeStyle=TEAL; gx.setLineDash([4,3]); gx.beginPath(); gx.moveTo(padL,yf); gx.lineTo(W-padR,yf); gx.stroke(); gx.setLineDash([]);
+    gx.fillStyle=TEAL; gx.font='9px sans-serif'; gx.fillText('floor '+floor, W-padR-90, yf-3);
+    // bars — origin hot (coral), deep at floor (teal)
+    L.forEach(function(e,i){ if(e.being_rate==null)return; var x=padL+i*bw+3, w=Math.max(3,bw-6), y=Y(e.being_rate), h=(H-padB)-y;
+      var hot = Math.abs(e.excess) > 3; gx.fillStyle = (i===0?CORAL:(hot?GOLD:TEAL)); gx.fillRect(x,y,w,h);
+      gx.fillStyle=MUTE; gx.font='8px sans-serif'; gx.textAlign='center'; gx.fillText(e.epoch, x+w/2, H-padB+11); gx.textAlign='left'; });
+    // overshoot annotation on the origin
+    gx.fillStyle=CORAL; gx.font='9px sans-serif'; gx.fillText('origin '+r.origin_apparent+' · overshoot '+r.overshoot+' (the un-cooled fast delta)', padL+4, padT+3);
+  }
+
+  var coolBtn=document.getElementById('coolb'), coolnote=document.getElementById('coolnote'), beingnote=document.getElementById('beingnote');
+  coolBtn.onclick=function(){
+    var e=parseInt(document.getElementById('bexp').value,10); if(isNaN(e)||e<12)e=12; if(e>20)e=20;
+    var budgets=[]; for(var k=10;k<=e;k++) budgets.push(Math.pow(2,k));
+    coolBtn.disabled=true; coolnote.textContent='resolving the cooling curve…';
+    fetch('/coco/cool',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({budgets:budgets})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ coolnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var r=res.j.cool; drawCool(r); drawBeing(r);
+          var hot=r.points[0], cold=r.points[r.points.length-1];
+          coolnote.innerHTML='cooled <b>2^'+Math.round(hot.log2_budget)+'</b> → <b>2^'+Math.round(cold.log2_budget)+'</b> · temperature <b style="color:#6ee7b7">'+hot.temperature+' → '+cold.temperature+'</b> (floor E <b style="color:#f0997b">'+r.floor_temperature+'</b>) · '+cold.n_confinements+' confinements · cooling rate <b>'+r.cooling_rate+'</b>/octave. Gravity = the verifiable structure; E is the [EXO] residual, marked.';
+          beingnote.innerHTML='origin <b style="color:#f0997b">'+r.origin_apparent+'</b> (hot) → floor <b style="color:#6ee7b7">'+r.floor+'</b>; overshoot <b>'+r.overshoot+'</b> = the un-cooled fast delta (the E in absolute units).';
+          load(); } })
+      .catch(function(){ coolnote.textContent='backend unavailable'; })
+      .then(function(){ coolBtn.disabled=false; });
+  };
+
+  var restestBtn=document.getElementById('restestb'), restestnote=document.getElementById('restestnote');
+  restestBtn.onclick=function(){
+    restestBtn.disabled=true; restestnote.textContent='running the residual test (builds the channel grid, ~60s)…';
+    fetch('/coco/residual-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ restestnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var t=res.j.residual_test; var col=t.numerically_one_cell?GOLD:MUTE;
+          restestnote.innerHTML='overshoot <b>'+t.overshoot_being_rate+'</b> (being×rate) vs moment-cell <b>'+t.moment_cell_catches+'</b> catches ('+t.moment_cell_beats+' beats) · ratio <b style="color:'+col+'">'+t.overshoot_over_cell+'</b>. <b>'+t.verdict+'.</b> <i>'+t.caveat+'</i>'; } })
+      .catch(function(){ restestnote.textContent='backend unavailable'; })
+      .then(function(){ restestBtn.disabled=false; });
+  };
+
+  // ---- the holography probe (the Koch / admissible-perimeter selection) ----
+  var hcv=document.getElementById('holo'), hx=hcv.getContext('2d'); hx.scale(2,2);
+  function drawHolo(h){
+    var W=800,H=170,padL=48,padB=36,padT=18,padR=16; hx.clearRect(0,0,W,H);
+    if(!h||!h.families){ hx.fillStyle=MUTE; hx.font='12px sans-serif'; hx.fillText('run the probe — capacity vs the admissible perimeter (first call ~1–2 min, then cached).', padL, H/2); return; }
+    var rows=[]; h.families.forEach(function(f){ f.shapes.forEach(function(s){ rows.push(s); }); });
+    var cmax=Math.max.apply(null,rows.map(function(s){return s.capacity_bits;}))||1;
+    var n=rows.length, bw=(W-padL-padR)/n, pk=h.peak_shape;
+    function Y(c){ return H-padB-(c/(cmax*1.1))*(H-padB-padT); }
+    hx.strokeStyle=DIM; hx.lineWidth=1; hx.beginPath(); hx.moveTo(padL,padT); hx.lineTo(padL,H-padB); hx.lineTo(W-padR,H-padB); hx.stroke();
+    hx.fillStyle=MUTE; hx.font='9px sans-serif'; hx.fillText('capacity (bits)',padL-44,padT+9); hx.fillText('shape N×K (perimeter below) →',W-190,H-6);
+    rows.forEach(function(s,i){ var x=padL+i*bw+4, w=Math.max(4,bw-8), y=Y(s.capacity_bits), hgt=(H-padB)-y;
+      var isPk = pk && s.N===pk.N && s.K===pk.K;
+      hx.fillStyle = !s.admissible ? CORAL : (isPk ? GOLD : TEAL);
+      if(hgt<1){ hx.fillRect(x,(H-padB)-2,w,2); } else { hx.fillRect(x,y,w,hgt); }
+      hx.fillStyle=MUTE; hx.font='8px sans-serif'; hx.textAlign='center';
+      hx.fillText(s.N+'×'+s.K, x+w/2, H-padB+11);
+      hx.fillText('p'+s.perimeter, x+w/2, H-padB+21);
+      hx.fillText(s.capacity_bits.toFixed(1), x+w/2, y-4); hx.textAlign='left'; });
+    hx.fillStyle=MUTE; hx.font='10px sans-serif';
+    hx.fillText('capacity tracks the ADMISSIBLE perimeter (r '+h.perimeter_capacity_r+') — teal admissible · gold peak · coral inadmissible (the confinement wall)', padL+4, padT+2);
+  }
+  var holoBtn=document.getElementById('holob'), holonote=document.getElementById('holonote');
+  holoBtn.onclick=function(){
+    holoBtn.disabled=true; holonote.textContent='running the holography probe (first call builds the 8-channel pool + the ladder, ~1–2 min)…';
+    fetch('/coco/holography',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ holonote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var h=res.j.holography; drawHolo(h);
+          var ms=h.mirrored_pairs.map(function(m){ return m.a.N+'×'+m.a.K+' '+m.a.capacity_bits+' vs '+m.b.N+'×'+m.b.K+' '+m.b.capacity_bits+(m.both_admissible?(m.symmetric?' (SYMMETRIC)':' (asymmetric)'):' (WALL: inadmissible)'); }).join(' · ');
+          holonote.innerHTML='perimeter law r <b style="color:#6ee7b7">'+h.perimeter_capacity_r+'</b> · peak <b style="color:#d9b36a">'+h.peak_shape.N+'×'+h.peak_shape.K+'</b> (perim '+h.peak_shape.perimeter+', '+h.peak_shape.capacity_bits+' bits) · mirrors: '+ms+
+            '.<br>screens chain <b style="color:#6ee7b7">'+(h.screens_all_exact?'EXACT at all 8 rungs':'NOT exact')+'</b> (origin read on epoch 1: horizon '+h.origin_screen.horizon_of_origin+' = being(1) '+h.origin_screen.being_epoch1+') · cooling compounding <b>'+(h.compounding.is_harmonic?'harmonic (n+1)/n':'?')+'</b>, Koch-geometric '+(h.compounding.koch_geometric?'CONFIRMED':'<b style="color:#f0997b">refuted</b>')+
+            ' · Koch generator: present value <b>'+h.koch_generator.present_value+'</b>, per-beat ×<b>'+h.koch_generator.per_beat_compounding+'</b> (dimension '+h.koch_generator.koch_dimension+': refuted — "confined by 2").'; } })
+      .catch(function(){ holonote.textContent='backend unavailable'; })
+      .then(function(){ holoBtn.disabled=false; });
+  };
+
+  // ---- the boot table & the quad comb (the derived heartbeat) ----
+  var bccv=document.getElementById('bootc'), bcx=bccv.getContext('2d'); bcx.scale(2,2);
+  function drawBoot(b){
+    var W=800,H=150,padL=40,padB=34,padT=26,padR=16; bcx.clearRect(0,0,W,H);
+    if(!b||!b.first_catches){ bcx.fillStyle=MUTE; bcx.font='12px sans-serif'; bcx.fillText('read the comb — the boot (first 168 laps) is exact: 4 quads, the epistemic 1 at 137 (~1 min at 32768).', padL, H/2); return; }
+    var XMAX=190;
+    function X(lap){ return padL+(lap/XMAX)*(W-padL-padR); }
+    var yMid=(padT+H-padB)/2+8;
+    bcx.strokeStyle=DIM; bcx.lineWidth=1; bcx.beginPath(); bcx.moveTo(padL,H-padB); bcx.lineTo(W-padR,H-padB); bcx.stroke();
+    bcx.fillStyle=MUTE; bcx.font='9px sans-serif'; bcx.fillText('lap →',W-50,H-8);
+    // the 42-grid
+    [42,84,126,168].forEach(function(g){ var x=X(g); bcx.strokeStyle='rgba(138,180,216,0.45)'; bcx.setLineDash([3,3]); bcx.beginPath(); bcx.moveTo(x,padT); bcx.lineTo(x,H-padB); bcx.stroke(); bcx.setLineDash([]);
+      bcx.fillStyle=ACC; bcx.font='9px sans-serif'; bcx.textAlign='center'; bcx.fillText(g, x, H-padB+12); bcx.textAlign='left'; });
+    // the epistemic onset 137
+    var x137=X(137); bcx.strokeStyle=GOLD; bcx.lineWidth=1.4; bcx.beginPath(); bcx.moveTo(x137,padT-6); bcx.lineTo(x137,H-padB); bcx.stroke();
+    bcx.fillStyle=GOLD; bcx.font='10px sans-serif'; bcx.textAlign='center'; bcx.fillText("epistemic '1' = 137 (catch #13)", x137, padT-10); bcx.textAlign='left';
+    // the catch ticks (first 16 = the boot)
+    b.first_catches.slice(0,16).forEach(function(lap,i){ var x=X(lap);
+      var zero = i < 12;                                   // 3 zero-quads (pre-spacetime)
+      bcx.strokeStyle = zero ? CORAL : TEAL; bcx.lineWidth=2.2;
+      bcx.beginPath(); bcx.moveTo(x,yMid-16); bcx.lineTo(x,yMid+16); bcx.stroke();
+      if(i===12||i===14){ bcx.fillStyle=MUTE; bcx.font='8px sans-serif'; bcx.textAlign='center'; bcx.fillText('#'+(i+1), x, yMid+27); bcx.textAlign='left'; } });
+    bcx.fillStyle=MUTE; bcx.font='10px sans-serif';
+    bcx.fillText('3 zero-quads (coral, pre-spacetime) + the epistemic quad (teal) — the boot: 4@42 · 8@84 · 12@126 · 16@168, #15 at 147', padL+2, H-padB+26);
+  }
+  var bootBtn=document.getElementById('bootb'), bootnote=document.getElementById('bootnote');
+  bootBtn.onclick=function(){
+    var lp=parseInt(document.getElementById('bootlaps').value,10); if(isNaN(lp)||lp<4096)lp=4096; if(lp>131072)lp=131072;
+    bootBtn.disabled=true; bootnote.textContent='reading the comb (runs the instrument at '+lp+' laps, ~1 min at 32768)…';
+    fetch('/coco/boot-comb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({laps:lp})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ bootnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var b=res.j.boot_comb; drawBoot(b);
+          var bt=b.boot_table;
+          bootnote.innerHTML='boot <b>'+bt['42']+'@42 · '+bt['84']+'@84 · '+bt['126']+'@126 · '+bt['168']+'@168</b> · #13 at <b style="color:#d9b36a">'+b.catch_13_lap+'</b> · #15 at <b>'+b.catch_15_lap+'</b> · quads <b>'+b.quads+'</b> (partial '+b.partial_quads+') · period <b>'+b.period_measured+'</b> vs derived <b style="color:#d9b36a">'+b.period_derived+'</b> ('+b.period_match_pct+'%) · miss <b>1/'+b.miss_one_in+'</b> (→1/64)'+
+            '.<br>deficit/21 <b>'+b.deficit_per_21+'</b> vs E <b style="color:#f0997b">'+b.residual_E+'</b> · <code>21·rate + E = '+b.identity_21rate_plus_E+'</code> (near-identity; derived deficit '+b.deficit_derived+').'; } })
+      .catch(function(){ bootnote.textContent='backend unavailable'; })
+      .then(function(){ bootBtn.disabled=false; });
+  };
+
+  // ---- the running of E (approach E: E_edge -> 144/815; E_mean = the operational lag) ----
+  var recv=document.getElementById('rune'), rex=recv.getContext('2d'); rex.scale(2,2);
+  function drawRunE(r){
+    var W=800,H=190,padL=56,padB=32,padT=18,padR=16; rex.clearRect(0,0,W,H);
+    if(!r||!r.points){ rex.fillStyle=MUTE; rex.font='12px sans-serif'; rex.fillText('measure the running of E — the ladder is cached, this is instant.', padL, H/2); return; }
+    var P=r.points, A=r.anchors;
+    var wmin=P[0].window_log2, wmax=P[P.length-1].window_log2;
+    var ymax=0.19;
+    function X(w){ return padL+(w-wmin)/((wmax-wmin)||1)*(W-padL-padR); }
+    function Y(e){ return H-padB-(e/ymax)*(H-padB-padT); }
+    rex.strokeStyle=DIM; rex.lineWidth=1; rex.beginPath(); rex.moveTo(padL,padT); rex.lineTo(padL,H-padB); rex.lineTo(W-padR,H-padB); rex.stroke();
+    rex.fillStyle=MUTE; rex.font='9px sans-serif'; rex.fillText('E',padL-14,padT+8); rex.fillText('window 2^w →',W-100,H-8); rex.fillText('0',padL-10,H-padB+3);
+    // anchors
+    function hline(v,col,dash,label){ var y=Y(v); rex.strokeStyle=col; rex.setLineDash(dash); rex.beginPath(); rex.moveTo(padL,y); rex.lineTo(W-padR,y); rex.stroke(); rex.setLineDash([]);
+      rex.fillStyle=col; rex.font='9px sans-serif'; rex.fillText(label, padL+4, y-3); }
+    hline(A.E_inf,GOLD,[5,3],'E∞ = 144/815 = '+A.E_inf);
+    hline(A.comb_deficit_inf,CORAL,[2,3],'comb deficit '+A.comb_deficit_inf);
+    hline(A.operational_E_2pow16,'rgba(154,143,128,0.8)',[1,3],'operational (2¹⁶ mean) '+A.operational_E_2pow16);
+    // the closed-form prediction (gold, thin)
+    rex.strokeStyle='rgba(217,179,106,0.55)'; rex.lineWidth=1.2; rex.beginPath();
+    P.forEach(function(p,i){ var x=X(p.window_log2), y=Y(137.0/p.floor_pred-1.0); if(i===0)rex.moveTo(x,y); else rex.lineTo(x,y); }); rex.stroke();
+    // E_edge (teal)
+    rex.strokeStyle=TEAL; rex.lineWidth=1.9; rex.beginPath();
+    P.forEach(function(p,i){ var x=X(p.window_log2), y=Y(p.E_edge); if(i===0)rex.moveTo(x,y); else rex.lineTo(x,y); }); rex.stroke();
+    P.forEach(function(p){ rex.fillStyle=TEAL; rex.beginPath(); rex.arc(X(p.window_log2),Y(p.E_edge),2.6,0,6.29); rex.fill();
+      rex.fillStyle=MUTE; rex.font='8px sans-serif'; rex.textAlign='center'; rex.fillText('2^'+p.window_log2, X(p.window_log2), H-padB+12); rex.textAlign='left'; });
+    // E_mean (coral, from epoch 4)
+    var M=P.filter(function(p){return p.E_mean!=null;});
+    rex.strokeStyle=CORAL; rex.lineWidth=1.4; rex.setLineDash([4,3]); rex.beginPath();
+    M.forEach(function(p,i){ var x=X(p.window_log2), y=Y(p.E_mean); if(i===0)rex.moveTo(x,y); else rex.lineTo(x,y); }); rex.stroke(); rex.setLineDash([]);
+    M.forEach(function(p){ rex.fillStyle=CORAL; rex.beginPath(); rex.arc(X(p.window_log2),Y(p.E_mean),2,0,6.29); rex.fill(); });
+    rex.fillStyle=MUTE; rex.font='10px sans-serif';
+    rex.fillText('E_edge (teal) climbs 0 → E∞ ×1/8 per triad · closed form (gold thin) · E_mean (coral dashed) = the lagging operational read', padL+4, padT+2);
+  }
+  var runeBtn=document.getElementById('runeb'), runenote=document.getElementById('runenote');
+  runeBtn.onclick=function(){
+    var kk=parseInt(document.getElementById('runek').value,10); if(isNaN(kk)||kk<3)kk=3; if(kk>11)kk=11;
+    runeBtn.disabled=true; runenote.textContent='measuring the running of E'+(kk>8?' (folding the fourth triad — ~minutes on the first call)':'')+'…';
+    fetch('/coco/running-e',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k_max:kk})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runenote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var r=res.j.running_e; drawRunE(r);
+          var last=r.points[r.points.length-1];
+          var ratios=r.excess_ratios.map(function(x){return x.step+': '+x.ratio;}).join(' · ');
+          runenote.innerHTML='E_edge(2^'+last.window_log2+') = <b style="color:#6ee7b7">'+last.E_edge+'</b> (E∞ = <b style="color:#d9b36a">'+r.anchors.E_inf+'</b>, off '+(Math.abs(last.E_edge-r.anchors.E_inf)/r.anchors.E_inf*100).toFixed(3)+'%) · E_mean(2^16) = <b style="color:#f0997b">'+ (r.points[8]&&r.points[8].E_mean) +'</b> (operational '+r.anchors.operational_E_2pow16+').<br>excess ratios (1/8 = 0.125 exact interior): '+ratios+'.'; } })
+      .catch(function(){ runenote.textContent='backend unavailable'; })
+      .then(function(){ runeBtn.disabled=false; });
+  };
+
+  // ---- B2: the thermodynamic transition (freeze <-> melt; reliability the order parameter) ----
+  var b2cv=document.getElementById('b2c'), b2x=b2cv.getContext('2d'); b2x.scale(2,2);
+  function drawB2Idle(){
+    var W=800,H=180; b2x.clearRect(0,0,W,H);
+    b2x.fillStyle=MUTE; b2x.font='12px sans-serif';
+    b2x.fillText('read the freeze — the order parameter against the observation scale (the transition axis).', 40, H/2);
+  }
+  function drawFreeze(f){
+    var W=800,H=180,padL=52,padB=30,padT=16,padR=14; b2x.clearRect(0,0,W,H);
+    var C=f.scale_curve;
+    var wmin=Math.log2(C[0].w), wmax=Math.log2(C[C.length-1].w);
+    function X(w){ return padL+(Math.log2(w)-wmin)/((wmax-wmin)||1)*(W-padL-padR); }
+    function Y(r){ return H-padB-r*(H-padB-padT); }
+    // the melt-edge exit band (valley -> onset), shaded
+    if(f.valley&&f.freeze_onset){ b2x.fillStyle='rgba(240,153,123,0.10)';
+      b2x.fillRect(X(f.valley.w), padT, X(f.freeze_onset.w)-X(f.valley.w), H-padB-padT); }
+    // axes + REL_MIN
+    b2x.strokeStyle=DIM; b2x.lineWidth=1; b2x.beginPath(); b2x.moveTo(padL,padT); b2x.lineTo(padL,H-padB); b2x.lineTo(W-padR,H-padB); b2x.stroke();
+    var yR=Y(f.rel_min); b2x.strokeStyle=CORAL; b2x.setLineDash([4,3]); b2x.beginPath(); b2x.moveTo(padL,yR); b2x.lineTo(W-padR,yR); b2x.stroke(); b2x.setLineDash([]);
+    b2x.fillStyle=CORAL; b2x.font='9px sans-serif'; b2x.fillText('REL_MIN '+f.rel_min+' (melt below)', padL+4, yR+10);
+    var y9=Y(0.9); b2x.strokeStyle='rgba(110,231,183,0.5)'; b2x.setLineDash([2,3]); b2x.beginPath(); b2x.moveTo(padL,y9); b2x.lineTo(W-padR,y9); b2x.stroke(); b2x.setLineDash([]);
+    b2x.fillStyle=TEAL; b2x.font='9px sans-serif'; b2x.fillText('frozen 0.9', padL+4, y9-3);
+    // the moment-cell (gold vertical)
+    if(f.moment_cell_catches){ var xc=X(f.moment_cell_catches);
+      b2x.strokeStyle=GOLD; b2x.lineWidth=1.4; b2x.beginPath(); b2x.moveTo(xc,padT); b2x.lineTo(xc,H-padB); b2x.stroke();
+      b2x.fillStyle=GOLD; b2x.font='9px sans-serif'; b2x.textAlign='center';
+      b2x.fillText('the moment-cell ('+f.moment_cell_catches+' = the capacity peak)', xc, padT-4>8?padT+8:padT+8); b2x.textAlign='left'; }
+    // the curve
+    b2x.strokeStyle=TEAL; b2x.lineWidth=1.9; b2x.beginPath();
+    C.forEach(function(p,i){ var x=X(p.w),y=Y(p.mean_rel); if(i===0)b2x.moveTo(x,y); else b2x.lineTo(x,y); }); b2x.stroke();
+    C.forEach(function(p){ b2x.fillStyle=(f.valley&&p.w===f.valley.w)?CORAL:TEAL;
+      b2x.beginPath(); b2x.arc(X(p.w),Y(p.mean_rel),2.8,0,6.29); b2x.fill();
+      b2x.fillStyle=MUTE; b2x.font='8px sans-serif'; b2x.textAlign='center'; b2x.fillText(p.w, X(p.w), H-padB+11); b2x.textAlign='left'; });
+    if(f.freeze_complete){ var pc=f.freeze_complete, x2=X(pc.w);
+      b2x.fillStyle=GOLD; b2x.font='9px sans-serif'; b2x.textAlign='center';
+      b2x.fillText('2 cells — "2 locks 1"', x2, Y(pc.mean_rel)-8); b2x.textAlign='left'; }
+    b2x.fillStyle=MUTE; b2x.font='10px sans-serif';
+    b2x.fillText('mean tick reliability vs observation scale w (catches, log) — the melt-edge band shaded; beats = w/4', padL+2, H-6);
+  }
+  function relColor(r){ var t=Math.max(0,Math.min(1,(r-0.2)/0.8));
+    return 'rgba('+Math.round(240-130*t)+','+Math.round(153+78*t)+','+Math.round(123+60*t)+',0.95)'; }
+  function drawMelt(m){
+    var W=800,H=180,padL=52,padT=18,rowH=38,gap=10; b2x.clearRect(0,0,W,H);
+    b2x.fillStyle=MUTE; b2x.font='10px sans-serif';
+    b2x.fillText('the melt map — pair {base, δ}: mean tick reliability per scale; coral = pocket (melted); pockets move with w (resonances)', padL+2, padT-6);
+    m.maps.forEach(function(mp,r){
+      var y0=padT+6+r*(rowH+gap), n=mp.points.length, cw=(W-padL-14)/n;
+      b2x.fillStyle=MUTE; b2x.font='9px sans-serif'; b2x.fillText('w='+mp.w, 8, y0+rowH/2+3);
+      mp.points.forEach(function(p,i){ var x=padL+i*cw;
+        b2x.fillStyle=relColor(p.mean_rel); b2x.fillRect(x, y0, cw-1.5, rowH);
+        if(p.melted){ b2x.strokeStyle=CORAL; b2x.lineWidth=1.6; b2x.strokeRect(x+0.8, y0+0.8, cw-3, rowH-1.6); }
+        if(r===m.maps.length-1 && (i%2===1)){ b2x.fillStyle=MUTE; b2x.font='8px sans-serif'; b2x.textAlign='center';
+          b2x.fillText(p.delta.toFixed(2).replace('0.','.'), x+cw/2, y0+rowH+10); b2x.textAlign='left'; } });
+    });
+  }
+  var freezeBtn=document.getElementById('freezeb'), meltBtn=document.getElementById('meltb'), b2note=document.getElementById('b2note');
+  freezeBtn.onclick=function(){
+    freezeBtn.disabled=true; meltBtn.disabled=true; b2note.textContent='reading the freeze (scale · budget · time — first call ~40–60 s)…';
+    fetch('/coco/freeze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b2note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var f=res.j.freeze; drawFreeze(f);
+          b2note.innerHTML='valley <b style="color:#f0997b">'+f.valley.w+' catches ('+f.valley.beats+' beats, rel '+f.valley.mean_rel+')</b> → frozen ≥0.9 at <b>'+(f.freeze_complete?f.freeze_complete.w:'—')+'</b> = <b style="color:#d9b36a">'+f.complete_over_cell+' cells</b> ("2 locks 1": '+(f.two_locks_one?'<b>confirmed</b>':'outside band')+') · peak-at-edge '+(f.peak_at_edge?'<b>yes</b>':'no')+' · budget-invariant (max Δ '+f.budget_invariant_max_delta+').<br>'+
+            'H-B2a budget transition: <b>refuted</b> (factors '+f.consolidation_factors.join(' · ')+' — no constant law; Koch flag '+(f.koch_flag_holds?'holds':'<b>killed</b>')+') · H-B2b boot front: <b>refuted</b> (Δ '+f.front_w16.delta+') · N-sharpening: <b>refuted</b> (valley broadens — crossover).'; } })
+      .catch(function(){ b2note.textContent='backend unavailable'; })
+      .then(function(){ freezeBtn.disabled=false; meltBtn.disabled=false; });
+  };
+  meltBtn.onclick=function(){
+    freezeBtn.disabled=true; meltBtn.disabled=true; b2note.textContent='mapping the melt pockets (three scales + budget persistence)…';
+    fetch('/coco/melt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b2note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var m=res.j.melt; drawMelt(m);
+          var sets=m.maps.map(function(mp){return 'w'+mp.w+': ['+mp.pockets.join(', ')+']';}).join(' · ');
+          var pr=m.persistence_w16.filter(function(r){return r.pocket;}).map(function(r){return 'δ'+r.delta+': '+r.rel_2048+'→'+r.rel_4096+'→'+r.rel_8192;}).join(' · ');
+          b2note.innerHTML='pockets '+sets+' · overlap w8∩w16: <b>'+(m.pocket_overlap_w8_w16.length?m.pocket_overlap_w8_w16.join(','):'none')+'</b> → <b style="color:#d9b36a">scale-resonances</b>.<br>persistence (w=16, 2048→8192): '+pr+' — <b>'+(m.pockets_unfreezable_by_budget?'un-freezable by budget':'some cool away')+'</b>.'; } })
+      .catch(function(){ b2note.textContent='backend unavailable'; })
+      .then(function(){ freezeBtn.disabled=false; meltBtn.disabled=false; });
+  };
+
+  // ---- B3: gravity = FDV (the binding well + the zero-slip chain) ----
+  var b3cv=document.getElementById('b3c'), b3x=b3cv.getContext('2d'); b3x.scale(2,2);
+  function drawB3Idle(){
+    var W=800,H=180; b3x.clearRect(0,0,W,H);
+    b3x.fillStyle=MUTE; b3x.font='12px sans-serif';
+    b3x.fillText('read the binding well — the terraced alignment landscape (lock vs melt cliffs).', 40, H/2);
+  }
+  function wellColor(reading){
+    if(reading==='shelf') return TEAL;
+    if(reading==='crack:lock') return ACC;
+    if(reading==='crack:melt') return CORAL;
+    if(reading==='crack:mixed') return '#c98a6a';
+    return MUTE;                                   // slope
+  }
+  function drawWell(w){
+    var W=800,H=180,padL=46,padB=54,padT=16,padR=12; b3x.clearRect(0,0,W,H);
+    var P=w.profile, n=P.length, bw=(W-padL-padR)/n;
+    function Y(c){ return H-padB-(c/(w.cap_max*1.08))*(H-padB-padT); }
+    b3x.strokeStyle=DIM; b3x.lineWidth=1; b3x.beginPath(); b3x.moveTo(padL,padT); b3x.lineTo(padL,H-padB); b3x.lineTo(W-padR,H-padB); b3x.stroke();
+    b3x.fillStyle=MUTE; b3x.font='9px sans-serif'; b3x.fillText('capacity', 4, padT+8);
+    P.forEach(function(p,i){ var x=padL+i*bw+2, y=Y(p.capacity), h=(H-padB)-y;
+      b3x.fillStyle=wellColor(p.reading); b3x.fillRect(x, y, Math.max(3,bw-4), Math.max(h,1.2));
+      if(p.reading.indexOf('crack:lock')===0){ b3x.strokeStyle=ACC; b3x.setLineDash([2,2]);
+        b3x.strokeRect(x, padT, Math.max(3,bw-4), H-padB-padT); b3x.setLineDash([]); }
+      if(p.position===0.5){ b3x.fillStyle=GOLD; b3x.beginPath(); b3x.arc(x+bw/2-2, y-7, 3, 0, 6.29); b3x.fill(); }
+      b3x.fillStyle=MUTE; b3x.font='7.5px sans-serif'; b3x.textAlign='center';
+      b3x.fillText(p.position.toFixed(2).replace('0.','.'), x+bw/2-2, H-padB+10); b3x.textAlign='left'; });
+    // the control strip
+    var cy=H-30, C=w.control, cn=C.length, cbw=(W-padL-padR)*0.55/cn;
+    var cmax=Math.max.apply(null, C.map(function(p){return p.capacity;}))||1;
+    b3x.fillStyle=MUTE; b3x.font='9px sans-serif'; b3x.fillText('the melted control (no basin — it escapes →):', padL, cy-8);
+    C.forEach(function(p,i){ var x=padL+i*cbw;
+      var t=Math.max(0.08, p.capacity/cmax);
+      b3x.fillStyle='rgba(110,231,183,'+(0.15+0.75*t)+')';
+      if(p.capacity<0.35*w.cap_max) b3x.fillStyle='rgba(240,153,123,0.8)';
+      b3x.fillRect(x, cy, cbw-2, 14);
+      b3x.fillStyle=MUTE; b3x.font='7.5px sans-serif'; b3x.textAlign='center';
+      b3x.fillText(p.position.toFixed(2).replace('0.','.'), x+cbw/2, cy+24); b3x.textAlign='left'; });
+    b3x.fillStyle=MUTE; b3x.font='10px sans-serif';
+    b3x.fillText('teal shelf · blue LOCK crack (blind, rel intact) · coral MELT crack (rel dies) · gold = the canonical 0.5 (the shelf edge)', padL+2, padT-4>6?padT+2:padT+2);
+  }
+  function drawChain(c){
+    var W=800,H=180,padL=46,padT=26; b3x.clearRect(0,0,W,H);
+    b3x.fillStyle=MUTE; b3x.font='10px sans-serif';
+    b3x.fillText('the zero-slip chain — horizon(k−1) = being(k), exact at every interior rung', padL, 14);
+    var S=c.slips, n=S.length, bw=(W-padL-24)/n, y0=padT+18;
+    S.forEach(function(s,i){ var x=padL+i*bw+4;
+      b3x.fillStyle='rgba(110,231,183,0.18)'; b3x.fillRect(x, y0, bw-8, 34);
+      b3x.strokeStyle=TEAL; b3x.strokeRect(x, y0, bw-8, 34);
+      b3x.fillStyle=TEAL; b3x.font='11px sans-serif'; b3x.textAlign='center';
+      b3x.fillText('0', x+(bw-8)/2, y0+21);
+      b3x.fillStyle=MUTE; b3x.font='8px sans-serif';
+      b3x.fillText('rung '+s.rung, x+(bw-8)/2, y0+46);
+      b3x.fillText(s.predicted_by_screen+'→'+s.measured_being, x+(bw-8)/2, y0-5); b3x.textAlign='left'; });
+    // the two planes
+    var py=y0+72; b3x.fillStyle=MUTE; b3x.font='10px sans-serif';
+    b3x.fillText('the two planes — verifiability (teal, budget) rises · the tick-scale order parameter (coral, scale) is flat', padL, py-8);
+    var V=c.planes.verifiability_by_budget, vx0=padL, vw=(W-padL-24);
+    function PX(i){ return vx0+i/(V.length-1)*vw; }
+    function PY(v){ return py+42-(v)*38; }
+    b3x.strokeStyle=TEAL; b3x.lineWidth=1.8; b3x.beginPath();
+    V.forEach(function(p,i){ var x=PX(i), y=PY(p[1]); if(i===0)b3x.moveTo(x,y); else b3x.lineTo(x,y); }); b3x.stroke();
+    V.forEach(function(p,i){ b3x.fillStyle=TEAL; b3x.beginPath(); b3x.arc(PX(i),PY(p[1]),2.2,0,6.29); b3x.fill();
+      b3x.fillStyle=MUTE; b3x.font='7.5px sans-serif'; b3x.textAlign='center'; b3x.fillText('2^'+p[0], PX(i), py+52); b3x.textAlign='left'; });
+    var r1=c.planes.tick_rel_w16_2048, r2=c.planes.tick_rel_w16_4096;
+    b3x.strokeStyle=CORAL; b3x.lineWidth=1.6; b3x.setLineDash([4,3]); b3x.beginPath();
+    b3x.moveTo(PX(0),PY(r1)); b3x.lineTo(PX(V.length-1),PY(r2)); b3x.stroke(); b3x.setLineDash([]);
+    b3x.fillStyle=CORAL; b3x.font='9px sans-serif'; b3x.fillText('tick-scale rel '+r1+' → '+r2+' (flat)', PX(1), PY(r1)-6);
+  }
+  var wellBtn=document.getElementById('wellb'), chainBtn=document.getElementById('chainb'), b3note=document.getElementById('b3note');
+  wellBtn.onclick=function(){
+    wellBtn.disabled=true; chainBtn.disabled=true; b3note.textContent='reading the binding well (displacing the 0.5 member — first call ~30–60 s)…';
+    fetch('/coco/binding-well',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b3note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var w=res.j.binding_well; drawWell(w);
+          var lk=w.attribution.lock_crack_base_pair, ml=w.attribution.melt_crack_base_pair;
+          b3note.innerHTML='shelves <b>'+w.shelves.map(function(s){return '['+s[0]+'…'+s[s.length-1]+']';}).join(' · ')+'</b> (top <b>'+w.shelf_top.capacity+'</b> at '+w.shelf_top.position+') · <b style="color:#8ab4d8">LOCK</b> 0.53–0.56 (pair PR <b>'+lk.PR+'</b>, rel '+lk.rel+' — blind, intact) · <b style="color:#f0997b">MELT</b> 0.58 (pair rel <b>'+ml.rel+'</b>) · canonical 0.5: <b>'+w.canonical.capacity+'</b> (the shelf edge).<br>control freed by displacement: <b>'+(w.control_freed_by_displacement?'yes — no basin around the melted trio':'no')+'</b>.'; } })
+      .catch(function(){ b3note.textContent='backend unavailable'; })
+      .then(function(){ wellBtn.disabled=false; chainBtn.disabled=false; });
+  };
+  chainBtn.onclick=function(){
+    wellBtn.disabled=true; chainBtn.disabled=true; b3note.textContent='reading the FDV chain (the cached ladder + the planes)…';
+    fetch('/coco/fdv-chain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b3note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var c=res.j.fdv_chain; drawChain(c);
+          var o=c.origin;
+          b3note.innerHTML='interior slips <b style="color:#6ee7b7">all zero</b> (rungs 1–'+c.slips.length+': the screen carries the next being exactly — FDV costs nothing down the chain) · the origin: own window <b>2⁸</b>, verified at <b>2¹⁶</b> = <b style="color:#d9b36a">×'+o.verify_over_grow+'</b>, residual <b style="color:#f0997b">E = '+o.residual_E+'</b> (approaches, never crosses).<br>planes: verifiability <b>'+c.planes.verifiability_by_budget[0][1]+' → '+c.planes.verifiability_by_budget[c.planes.verifiability_by_budget.length-1][1]+'</b> (budget) vs tick-rel <b>'+c.planes.tick_rel_w16_2048+' → '+c.planes.tick_rel_w16_4096+'</b> (scale, flat) — <b>structure first, FDV second</b>.'; } })
+      .catch(function(){ b3note.textContent='backend unavailable'; })
+      .then(function(){ wellBtn.disabled=false; chainBtn.disabled=false; });
+  };
+
+  // ---- B4: structural color-confinement + bundle kinematics ----
+  var b4cv=document.getElementById('b4c'), b4x=b4cv.getContext('2d'); b4x.scale(2,2);
+  function drawB4Idle(){
+    var W=800,H=180; b4x.clearRect(0,0,W,H);
+    b4x.fillStyle=MUTE; b4x.font='12px sans-serif';
+    b4x.fillText('read the bond — the independence deficit never reaches zero (no free color).', 40, H/2);
+  }
+  function drawBond(d){
+    var W=800,H=180,padL=46,padB=64,padT=16,padR=12; b4x.clearRect(0,0,W,H);
+    var P=d.profile, n=P.length, bw=(W-padL-padR)/n;
+    var dmax=Math.max.apply(null,P.map(function(p){return p.deficit;}));
+    function Y(v){ return H-padB-(v/(dmax*1.1))*(H-padB-padT); }
+    b4x.strokeStyle=DIM; b4x.lineWidth=1; b4x.beginPath(); b4x.moveTo(padL,padT); b4x.lineTo(padL,H-padB); b4x.lineTo(W-padR,H-padB); b4x.stroke();
+    b4x.fillStyle=MUTE; b4x.font='9px sans-serif'; b4x.fillText('deficit 2−PR', 4, padT+8);
+    // the floor line
+    var yf=Y(d.bond_floor.deficit);
+    b4x.strokeStyle=TEAL; b4x.setLineDash([4,3]); b4x.beginPath(); b4x.moveTo(padL,yf); b4x.lineTo(W-padR,yf); b4x.stroke(); b4x.setLineDash([]);
+    b4x.fillStyle=TEAL; b4x.font='9px sans-serif'; b4x.fillText('the bond floor '+d.bond_floor.deficit+' (never zero)', padL+4, yf-4);
+    P.forEach(function(p,i){ var x=padL+i*bw+2, y=Y(p.deficit), h=(H-padB)-y;
+      b4x.fillStyle = p.wall==='lock'?ACC:(p.wall==='melt'?CORAL:TEAL);
+      b4x.fillRect(x, y, Math.max(3,bw-4), Math.max(h,1.2));
+      b4x.fillStyle=MUTE; b4x.font='7.5px sans-serif'; b4x.textAlign='center';
+      b4x.fillText(p.s.toFixed(2).replace('0.','.'), x+bw/2-2, H-padB+10); b4x.textAlign='left'; });
+    // the diode strip (asym at catch scale)
+    var sy=H-40;
+    b4x.fillStyle=MUTE; b4x.font='9px sans-serif'; b4x.fillText('the diode (asym, 1 catch): negative = the detuned clock LEADS the origin', padL, sy-6);
+    var amax=0.16;
+    P.forEach(function(p,i){ var x=padL+i*bw+2;
+      var v=Math.max(-amax,Math.min(amax,p.asym_catch));
+      var hh=Math.abs(v)/amax*14;
+      b4x.fillStyle = p.asym_catch<0 ? GOLD : 'rgba(154,143,128,0.7)';
+      b4x.fillRect(x, v<0? sy: sy-hh, Math.max(3,bw-4), Math.max(hh,0.8)); });
+    b4x.strokeStyle=DIM; b4x.beginPath(); b4x.moveTo(padL,sy); b4x.lineTo(W-padR,sy); b4x.stroke();
+  }
+  function drawKin(b){
+    var W=800,H=180,padL=46,padT=20; b4x.clearRect(0,0,W,H);
+    var names=['shelf_top','locked','melted'], labels={shelf_top:'shelf-top (pinned)',locked:'locked',melted:'melted (thrashing)'};
+    var vmax=Math.max.apply(null,names.map(function(n){return b.trios[n].total_var;}));
+    b4x.fillStyle=MUTE; b4x.font='10px sans-serif';
+    b4x.fillText('relation-space motion (total variance) — binding PINS (×'+b.pinning_ratio_melted_over_shelf+' quieter than melted)', padL, 14);
+    names.forEach(function(n,i){ var t=b.trios[n], y=padT+10+i*22;
+      var wpx=(t.total_var/vmax)*(W-padL-260);
+      b4x.fillStyle = n==='melted'?CORAL:(n==='locked'?GOLD:TEAL);
+      b4x.fillRect(padL, y, Math.max(wpx,2), 14);
+      b4x.fillStyle=MUTE; b4x.font='9px sans-serif';
+      b4x.fillText(labels[n]+'  var '+t.total_var+'  · rigidity '+t.rigidity, padL+Math.max(wpx,2)+8, y+11); });
+    // the orbit signatures
+    var oy=padT+92;
+    b4x.fillStyle=MUTE; b4x.font='10px sans-serif';
+    b4x.fillText('the orbit (common-mode autocorr, lags 1–10) — budget-invariant; locked ANTI-node at 4, melted node at 4', padL, oy-8);
+    function drawAC(ac, col, y0){
+      var n=ac.length, cw=(W-padL-24)/n;
+      ac.forEach(function(v,i){ var x=padL+i*cw+2;
+        var hh=Math.abs(v)*22;
+        b4x.fillStyle=col; b4x.fillRect(x, v<0? y0: y0-hh, Math.max(3,cw-6), Math.max(hh,0.8));
+        if(y0===oy+26){ b4x.fillStyle=MUTE; b4x.font='7.5px sans-serif'; b4x.textAlign='center';
+          b4x.fillText(String(i+1), x+cw/2-2, oy+56); b4x.textAlign='left'; } });
+      b4x.strokeStyle=DIM; b4x.beginPath(); b4x.moveTo(padL,y0); b4x.lineTo(W-padR-12,y0); b4x.stroke();
+    }
+    drawAC(b.trios.locked.autocorr, GOLD, oy+26);
+    drawAC(b.trios.melted.autocorr, CORAL, oy+26);
+  }
+  var bondBtn=document.getElementById('bondb'), kinBtn=document.getElementById('kinb'), b4note=document.getElementById('b4note');
+  bondBtn.onclick=function(){
+    bondBtn.disabled=true; kinBtn.disabled=true; b4note.textContent='reading the bond & the diode (every separation — first call ~20–40 s)…';
+    fetch('/coco/diode-bond',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b4note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var d=res.j.diode_bond; drawBond(d);
+          b4note.innerHTML='bond floor <b style="color:#6ee7b7">'+d.bond_floor.deficit+'</b> at s='+d.bond_floor.s+' — <b>never free</b> · lock walls <b style="color:#8ab4d8">'+d.lock_walls.join(' / ')+'</b> · melt walls <b style="color:#f0997b">'+d.melt_walls.join(' / ')+'</b> (~0.3 combs — flagged, held).<br>the diode: base-anchored, mean asym <b style="color:#d9b36a">'+d.base_diode.mean+'</b> (consistent: '+(d.base_diode.consistent?'<b>yes</b>':'no')+') · off-base pairs: '+d.off_base_pairs.map(function(o){return o.asym_catch;}).join(', ')+' (<b>no diode</b>) · washed out by one tick: '+(d.tick_washout?'<b>yes</b>':'no')+'.'; } })
+      .catch(function(){ b4note.textContent='backend unavailable'; })
+      .then(function(){ bondBtn.disabled=false; kinBtn.disabled=false; });
+  };
+  kinBtn.onclick=function(){
+    bondBtn.disabled=true; kinBtn.disabled=true; b4note.textContent='reading the bundle kinematics (three trios + budget invariance)…';
+    fetch('/coco/bundle-kinematics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ b4note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var b=res.j.bundle_kinematics; drawKin(b);
+          var inv=b.budget_invariance;
+          b4note.innerHTML='rigidity: locked <b>'+b.trios.locked.rigidity+'</b> · shelf-top <b>'+b.trios.shelf_top.rigidity+'</b> · melted <b>'+b.trios.melted.rigidity+'</b> — <b>no rigid translation</b>; binding <b>pins</b> (melted/shelf-top variance <b style="color:#d9b36a">×'+b.pinning_ratio_melted_over_shelf+'</b>).<br>orbit invariance: locked <b>'+inv.locked.similarity+'</b> · melted <b>'+inv.melted.similarity+'</b> · locked ANTI-node at 4 (period ~8 ticks) vs melted node at 4 (period ~4) — <b>the bound orbit at half frequency</b> (held).'; } })
+      .catch(function(){ b4note.textContent='backend unavailable'; })
+      .then(function(){ bondBtn.disabled=false; kinBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/coco/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      (d.runs||[]).slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v){var c=document.createElement('td'); c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.budget_lo); td(r.budget_hi); td(r.temperature_hot); td(r.temperature_cold); td(r.floor_temperature_E); td(r.cooling_rate); td(r.overshoot);
+        tb.appendChild(tr); });
+    }).catch(function(){});
+  }
+  drawCool(null); drawBeing(null); drawHolo(null); drawBoot(null); drawRunE(null); drawB2Idle(); drawB3Idle(); drawB4Idle(); load();
+})();
+</script>
+</body>
+</html>

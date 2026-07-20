@@ -1,0 +1,27 @@
+# The PUBLIC starl3n persona's release spec -- merged over release.toml (the base designation).
+# Names the PUBLIC persona only; the local persona (operating context) stays behind the diode.
+# Design: ../ooi_network/docs/causal-actor-iam-design.md (1c) + docs/alpha-12-13-public-edition-design.md
+# (both on the private origin).
+#
+# REVISION 2026-07-17 (the Alpha-12 public edition): the statement of intent now names the CLEAR
+# release and the covering statement of intent on the accord (the E-attribution edge at code
+# scale -- design section 7b reads it onto the code acts at Alpha 13).  The prior Alpha-13
+# confined-signals wording stands as the sealed history in git.
+
+[persona]
+handle = "starl3n"
+github = "github.com/starl3n"
+public_key = "67a90d6e394b11362e66daead216eb3a9b3492a2209f713dd33f093d3cef9949"  # pinned 2026-07-18 from `whoami`; publish at github.com/starl3n
+statement_of_intent = "I, Starl3n, seal and publish the OOI codebase as the Alpha 12 public edition -- the code in clear at github.com/starl3n/ooi-ox, the restricted corpus held on the private origin, the accountability sealed to this signal and anchored at mldata BEFORE the push -- under the covering statement of intent starl3n-Main-v3.0, accountable under OOI-RESTRICTED-ALPHA13."
+
+# The covering statement of intent on the accord (the SX registry): the Alpha-13 code acts bind
+# to it (design section 7b -- optional soi_id/h_intent on the CX register act).
+soi_id = "starl3n-Main-v3.0"
+
+# Optional: override the base designation (default: inherit release.toml's [publish]).
+# [allowances]
+# signed = [ "ooi_network/daemon", ... ]
+
+[dependencies]
+# The referential authority: the versions of OTHER personas' codebases this persona deploys.
+# Empty at Alpha 12 -- starl3n is the first persona; this grows post-Beta.

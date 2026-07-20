@@ -1,0 +1,173 @@
+{
+  "schema": "ooi-conformance/1",
+  "note": "Golden vectors the OaOooa client port MUST reproduce byte-exact (ooi_oaooa/DESIGN.md \u00a75). Generated from the FROZEN server core by daemon/conformance.py -- do not hand-edit.",
+  "inputs": {
+    "ROOT": "OOI-CONFORMANCE-ROOT-SEED",
+    "NODE_SEED": "oaooa-node-seed-001",
+    "LOCAL": "participant-local-seed",
+    "PERSONA_SEED": "participant-persona-seed",
+    "EXP_SEED": "OOI-CONFORMANCE-ROOT-SEED::cx_code_anchor",
+    "AREA": "ooi_network/deploy",
+    "VERSION": "alpha-13.0.0",
+    "COMMIT": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "MOMENT": "5dfe17e292a2#cx1"
+  },
+  "cases": [
+    {
+      "name": "federation.node_id_of(NODE_SEED)",
+      "out": "9379a4fdb7028ecc"
+    },
+    {
+      "name": "cx.persona_id(PERSONA_SEED)",
+      "out": "cxp-34f99464736f31f920c41e39b01b"
+    },
+    {
+      "name": "federation.present(MUL,[3,4])",
+      "out": {
+        "operator": "MUL",
+        "operands": [
+          3,
+          4
+        ],
+        "address": "daa3710a27c7",
+        "state": "state",
+        "witness": "2da7f237f2d5ed77",
+        "value": 12
+      }
+    },
+    {
+      "name": "federation.verify_grounding(present) is True",
+      "out": true
+    },
+    {
+      "name": "federation.verify_grounding(tampered) is False",
+      "out": false
+    },
+    {
+      "name": "federation.present(ADD,[5,6])",
+      "out": {
+        "operator": "ADD",
+        "operands": [
+          5,
+          6
+        ],
+        "address": "7c0f19c920ec",
+        "state": "state",
+        "witness": "fc026ce8bc54154e",
+        "value": 11
+      }
+    },
+    {
+      "name": "federation.seed_grant(ROOT,node_id,0)",
+      "out": "4d4123affa5dbb755a24e930d2b4ad05"
+    },
+    {
+      "name": "federation.anchored_seed(grant,LOCAL)",
+      "out": "e9c71888bc4100f423c58b1c76f7e990c361e324cd055b2ef663f881a2bee738"
+    },
+    {
+      "name": "federation.anchor_commitment(anchored)",
+      "out": "5c8b3c01a696294ff68bdb6d"
+    },
+    {
+      "name": "federation.anchor_proof(grant,commitment)",
+      "out": "a798f6df24ebfa28b00533d0"
+    },
+    {
+      "name": "federation.verify_anchor(...) is True",
+      "out": true
+    },
+    {
+      "name": "federation.verify_anchor(bad proof) is False",
+      "out": false
+    },
+    {
+      "name": "cx.moment_grant(...)",
+      "out": "5c43ae6214a863945036c194ad24fff4395e23808a632e252db55a1ca2a0f999"
+    },
+    {
+      "name": "cx.moment_key(grant,PERSONA_SEED)",
+      "out": "57eec54928eed92c8bb34cf64e798ed2bd40eb33eed0c71381705f6a8ad832a7"
+    },
+    {
+      "name": "cx.seal_moment(...)",
+      "out": "dd544ef23d07f6b18de62e297df1bbae030d6214cdae92b71c5825c308251067"
+    },
+    {
+      "name": "cx.verify_moment(...) is True",
+      "out": true
+    },
+    {
+      "name": "cx.verify_moment(tampered) is False",
+      "out": false
+    },
+    {
+      "name": "causal_alu.literal_claim(3).address",
+      "out": "338d87c728bb"
+    },
+    {
+      "name": "causal_alu.literal_claim(4).address",
+      "out": "a1ebbfa24ecd"
+    },
+    {
+      "name": "causal_alu.literal_claim(5).address",
+      "out": "22dd768d61ec"
+    },
+    {
+      "name": "causal_alu.literal_claim(6).address",
+      "out": "e2d916d7f9a9"
+    },
+    {
+      "name": "causal_alu.potentiate(literal 0).witness",
+      "out": null
+    },
+    {
+      "name": "causal_alu.potentiate(literal 1).witness",
+      "out": "30af4c09a9924120"
+    },
+    {
+      "name": "causal_alu.potentiate(literal 3).witness",
+      "out": "946b3f1407cdc8d1"
+    },
+    {
+      "name": "causal_alu.potentiate(literal 4).witness",
+      "out": "5741fbb28b1c3249"
+    },
+    {
+      "name": "causal_alu.potentiate(literal 11).witness",
+      "out": "45557706c1eaa142"
+    },
+    {
+      "name": "causal_alu.potentiate(literal 12).witness",
+      "out": "a221c582e9338028"
+    },
+    {
+      "name": "causal_alu.resolve(MUL,[3, 4])",
+      "out": {
+        "operator": "MUL",
+        "operands": [
+          3,
+          4
+        ],
+        "regime": "unit",
+        "result": 12,
+        "remainder": 0,
+        "witness": "a221c582e9338028"
+      }
+    },
+    {
+      "name": "causal_alu.resolve(ADD,[5, 6])",
+      "out": {
+        "operator": "ADD",
+        "operands": [
+          5,
+          6
+        ],
+        "regime": "unit",
+        "result": 11,
+        "remainder": 0,
+        "witness": "45557706c1eaa142"
+      }
+    }
+  ]
+}

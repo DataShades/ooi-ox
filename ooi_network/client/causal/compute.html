@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>OOI · Causal ALU</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:16px; }
+    h1 { font-size:18px; margin:0; color:var(--ooi-text); }
+    .stage { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em; }
+    .stage b { color:var(--ooi-gold); }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2);
+            border-radius:10px; padding:14px; margin-bottom:16px; }
+    .ops { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .op { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+          border-radius:8px; padding:8px 12px; font-family:var(--ooi-font); font-weight:700;
+          cursor:pointer; min-width:54px; }
+    .op.sel { background:var(--ooi-accent); color:#1a1410; border-color:var(--ooi-accent); }
+    .inputs { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+    .field { display:flex; flex-direction:column; gap:4px; }
+    .field label { font-size:10px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.06em; }
+    .field input { width:88px; background:var(--ooi-bg); color:var(--ooi-text);
+                   border:1px solid var(--ooi-border); border-radius:8px; padding:9px 10px;
+                   font-family:var(--ooi-font); font-size:16px; }
+    .go { padding:10px 18px; font-size:14px; margin-left:auto; }
+    .result { text-align:center; padding:18px 12px; }
+    .result .val { font-size:46px; font-weight:700; color:var(--ooi-gold); line-height:1; }
+    .result .eq { font-size:13px; color:var(--ooi-muted); margin-bottom:8px; }
+    .badge { display:inline-block; font-size:11px; padding:3px 9px; border-radius:999px;
+             margin-top:10px; text-transform:uppercase; letter-spacing:.06em; }
+    .b-unit{background:var(--ooi-surface-2);color:var(--ooi-text);}
+    .b-dyadic{background:var(--ooi-accent);color:#1a1410;}
+    .b-triadic{background:var(--ooi-success);color:#06210f;}
+    .b-quadratic{background:var(--ooi-danger);color:#2a0a0a;}
+    .claim { margin-top:14px; }
+    .kind { display:inline-block; font-size:11px; padding:3px 10px; border-radius:999px;
+            text-transform:uppercase; letter-spacing:.06em; }
+    .k-knowledge { background:var(--ooi-success); color:#06210f; }
+    .k-hypothesis { background:transparent; color:var(--ooi-gold); border:1px solid var(--ooi-gold); }
+    .k-conjecture { background:transparent; color:var(--ooi-accent); border:1px dashed var(--ooi-accent); }
+    .addr { font-size:10.5px; color:var(--ooi-muted); margin-top:7px; word-break:break-all; }
+    .grow { margin-top:12px; font-size:12px; padding:7px 14px; }
+    .grown { display:inline-block; margin-left:8px; font-size:11px; color:var(--ooi-success); letter-spacing:.04em; }
+    .rupture { color:var(--ooi-danger); font-size:11px; margin-top:8px; word-break:break-all; }
+    .notice { color:var(--ooi-gold); font-size:12px; text-align:center; margin-top:8px; }
+    .err { color:var(--ooi-danger); font-size:12px; text-align:center; margin-top:8px; }
+    h2 { font-size:12px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em;
+         margin:0 0 8px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--ooi-border-2); }
+    th { color:var(--ooi-muted); font-weight:400; }
+    td .r { color:var(--ooi-gold); font-weight:700; }
+    td.slipc { color:var(--ooi-muted); }
+    .empty { color:var(--ooi-muted); font-size:12px; padding:8px 0; }
+    .sig { font-size:12px; padding:7px 14px; }
+    .sig-body { margin-top:10px; }
+    .sig-row { display:flex; justify-content:space-between; gap:12px; padding:5px 2px;
+               border-bottom:1px solid var(--ooi-border-2); font-size:11.5px; align-items:baseline; }
+    .sig-row .k { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+    .sig-row .v { color:var(--ooi-text); text-align:right; word-break:break-word; }
+    .v-ok { color:var(--ooi-success); } .v-no { color:var(--ooi-gold); }
+    .foot { color:var(--ooi-muted); font-size:10.5px; line-height:1.5; margin-top:18px; text-align:center; }
+  </style>
+</head>
+<body class="ooi-body">
+  <div class="wrap">
+    <header>
+      <h1 id="title">Causal ALU</h1>
+      <div class="stage">stage <b id="stage">…</b></div>
+    </header>
+
+    <div class="card">
+      <div class="ops" id="ops"></div>
+      <div class="inputs">
+        <div class="field"><label>operand A</label><input id="opA" type="number" value="1" min="0" max="1" step="1"></div>
+        <div class="field" id="fieldB"><label>operand B</label><input id="opB" type="number" value="1" min="0" max="1" step="1"></div>
+        <button class="ooi-btn go" id="go">Resolve</button>
+      </div>
+    </div>
+
+    <div class="card result" id="result">
+      <div class="eq" id="eq">pick an operator and resolve</div>
+      <div class="val" id="val">—</div>
+      <div id="regimeWrap"></div>
+      <div class="claim" id="claimWrap" style="display:none"></div>
+      <button class="ooi-btn grow" id="grow" style="display:none">Potentiate → knowledge</button>
+      <div class="rupture" id="rupture" style="display:none"></div>
+      <div class="notice" id="notice" style="display:none"></div>
+      <div class="err" id="err" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2>Operations log</h2>
+      <table><thead><tr><th>#</th><th>operation</th><th>=</th><th>slip</th><th>regime</th></tr></thead>
+        <tbody id="log"><tr><td colspan="5" class="empty">no operations yet</td></tr></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Substrate signature</h2>
+      <button class="ooi-btn sig" id="sigBtn">Measure signature</button>
+      <div class="sig-body" id="sig"></div>
+    </div>
+
+    <div class="foot">Results are resolved by the network's <b>[ENDO]</b> topology — the
+      regime the substate settles into — not by CPU arithmetic. A fresh result is a
+      <b>hypothesis</b> (its lineage is asserted, not yet grown); once <b>potentiated</b> it is
+      <b>knowledge</b> within the determinism horizon, or a <b>conjecture</b> beyond it.</div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var params = new URLSearchParams(location.search);
+    var EID = params.get("experiment_id") || "";
+    if (!EID) { location.href = "/o?state=notfound"; return; }
+
+    var ARITY = { NOT: 1 };                       // unary; everything else binary
+    var STAGE_OPS = {
+      logic: ["AND", "OR", "NOT", "XOR"],
+      arithmetic: ["AND", "OR", "NOT", "XOR", "ADD", "MUL"],
+      differential: ["AND", "OR", "NOT", "XOR", "ADD", "MUL", "SUB", "DIV"]
+    };
+    var selectedOp = null, maxOperand = 1, seq = 0, lastOp = null;
+
+    var el = function (id) { return document.getElementById(id); };
+    var opA = el("opA"), opB = el("opB"), fieldB = el("fieldB");
+
+    function arity(op) { return ARITY[op] || 2; }
+
+    function selectOp(op) {
+      selectedOp = op;
+      Array.prototype.forEach.call(document.querySelectorAll(".op"), function (b) {
+        b.classList.toggle("sel", b.dataset.op === op);
+      });
+      fieldB.style.display = arity(op) === 1 ? "none" : "";
+      el("eq").textContent = "resolve " + op;
+    }
+
+    function buildOps(stage) {
+      var ops = STAGE_OPS[stage] || STAGE_OPS.logic;
+      var c = el("ops"); c.innerHTML = "";
+      ops.forEach(function (op) {
+        var b = document.createElement("button");
+        b.className = "op"; b.textContent = op; b.dataset.op = op;
+        b.onclick = function () { selectOp(op); };
+        c.appendChild(b);
+      });
+      selectOp(ops[0]);
+    }
+
+    function setRange(maxV) {
+      [opA, opB].forEach(function (i) {
+        i.max = String(maxV);
+        if (+i.value > maxV) i.value = String(maxV);
+      });
+    }
+
+    function show(id, on) { el(id).style.display = on ? "" : "none"; }
+
+    function render(out) {
+      show("err", false);
+      var ops = out.operands || [];
+      el("eq").textContent = out.operator + "(" + ops.join(", ") + ")";
+      el("val").textContent = out.result;
+      var rg = out.regime || "unit";
+      el("regimeWrap").innerHTML =
+        '<span class="badge b-' + rg + '">' + rg + "</span>";
+      lastOp = { operator: out.operator, operands: ops };
+      renderClaim(out.claim, false);
+      if (out.sheared_membrane_hash) {
+        el("rupture").style.display = "";
+        el("rupture").textContent =
+          "⚡ HORIZON_RUPTURE · sheared membrane " + out.sheared_membrane_hash.slice(0, 16) + "…";
+      } else { show("rupture", false); }
+      if (out.cycle_complete && out.ckan) {
+        show("notice", true);
+        el("notice").textContent = "cycle complete · proof " +
+          (out.ckan.ckan === "simulated" ? "published to the dummy CKAN node" : out.ckan.ckan);
+      } else { show("notice", false); }
+
+      var body = el("log");
+      if (seq === 0) body.innerHTML = "";
+      seq += 1;
+      var tr = document.createElement("tr");
+      var slip = (out.claim && out.claim.slip != null) ? out.claim.slip.value : "";
+      tr.innerHTML = "<td>" + seq + "</td><td>" + out.operator + "(" + ops.join(", ") +
+        ')</td><td class="r">' + out.result + '</td><td class="slipc">' + slip +
+        "</td><td>" + rg + "</td>";
+      body.insertBefore(tr, body.firstChild);
+    }
+
+    function renderClaim(cl, grown) {
+      if (!cl) { show("claimWrap", false); show("grow", false); return; }
+      var kind = cl.type || (cl.admissible ? "knowledge" : "hypothesis");
+      show("claimWrap", true);
+      el("claimWrap").innerHTML =
+        '<span class="kind k-' + kind + '">' + kind + "</span>" +
+        (grown ? '<span class="grown">grown ✓</span>' : "") +
+        '<div class="addr">claim ' + (cl.address || "—") +
+          (cl.witness ? " · witness " + cl.witness.slice(0, 12) + "…" : "") + "</div>" +
+        (cl.slip ? '<div class="addr">decoherence slip ' + cl.slip.value +
+          " (" + cl.slip.metric + ")</div>" : "");
+      show("grow", !cl.admissible);              // only a hypothesis can be potentiated
+    }
+
+    function potentiate() {
+      if (!lastOp) return;
+      var g = el("grow");
+      g.disabled = true; g.textContent = "potentiating…";
+      fetch("/potentiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID, operator: lastOp.operator, operands: lastOp.operands })
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (!res.ok) {
+          show("err", true);
+          el("err").textContent = (res.j && res.j.detail) ? res.j.detail : "potentiate failed";
+        } else { show("err", false); renderClaim(res.j.claim, true); }
+      }).catch(function () {
+        show("err", true); el("err").textContent = "backend unavailable";
+      }).then(function () { g.disabled = false; g.textContent = "Potentiate → knowledge"; });
+    }
+
+    // ── Substrate signature panel — the survey live in the apparatus ──────────
+    function sigRow(k, v, cls) {
+      return '<div class="sig-row"><span class="k">' + k + '</span><span class="v ' +
+        (cls || "") + '">' + v + "</span></div>";
+    }
+
+    function renderSignature(rep) {
+      var f = {};
+      (rep.findings || []).forEach(function (x) { f[x.name] = x; });
+      function g(n) { return f[n] || { measured: {}, expectation: {}, verdict: "", slip: 0 }; }
+      function pct(x) { return Math.round((x || 0) * 100) + "%"; }
+      var cen = g("regime-census"), lin = g("proof-of-linearity"), hor = g("determinism-horizon"),
+          part = g("triadic-partition-18:7:2"), bare = g("witness-addressability"),
+          cla = g("claim-addressability(Ring2)");
+      var h = "";
+      h += sigRow("operations", rep.total_ops);
+      h += sigRow("regime census", JSON.stringify(cen.measured.fractions || {}));
+      h += sigRow("number", lin.verdict + " · unit " + JSON.stringify(lin.measured.distinct_units || []) +
+        " drift " + lin.measured.drift, lin.verdict === "PROJECTIVE" ? "v-ok" : "v-no");
+      h += sigRow("determinism horizon", (hor.expectation.horizon || 110) + " + " +
+        (hor.expectation.bifurcation || 22) + " = " + hor.measured.measured_collapse +
+        " (" + hor.verdict + ")", hor.verdict === "CONFIRMED" ? "v-ok" : "v-no");
+      h += sigRow("partition 18:7:2", "slip " + part.slip + " (" + part.verdict + ")");
+      h += sigRow("addressability", "bare witness " + pct(bare.slip) + " collide → claim-address " +
+        pct(cla.slip), "v-ok");
+      if (rep.slip) h += sigRow("epistemic slip", rep.slip.metric + " " + rep.slip.value +
+        " (ref 13/27 = " + rep.slip.reference + ")");
+      el("sig").innerHTML = h;
+    }
+
+    function measureSignature() {
+      var b = el("sigBtn");
+      b.disabled = true; b.textContent = "measuring…";
+      fetch("/signature?experiment_id=" + encodeURIComponent(EID))
+        .then(function (r) { return r.json(); })
+        .then(function (rep) {
+          if (rep && rep.findings) renderSignature(rep);
+          else el("sig").innerHTML = '<div class="sig-row">no signature</div>';
+        })
+        .catch(function () { el("sig").innerHTML = '<div class="sig-row">backend unavailable</div>'; })
+        .then(function () { b.disabled = false; b.textContent = "Re-measure"; });
+    }
+
+    function compute() {
+      if (!selectedOp) return;
+      var operands = arity(selectedOp) === 1
+        ? [parseInt(opA.value || "0", 10)]
+        : [parseInt(opA.value || "0", 10), parseInt(opB.value || "0", 10)];
+      el("go").disabled = true;
+      fetch("/compute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID, operator: selectedOp, operands: operands })
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      }).then(function (res) {
+        if (!res.ok) {
+          show("err", true);
+          el("err").textContent = (res.j && res.j.detail) ? res.j.detail : "compute failed";
+        } else { render(res.j); }
+      }).catch(function () {
+        show("err", true); el("err").textContent = "backend unavailable";
+      }).then(function () { el("go").disabled = false; });
+    }
+    el("go").onclick = compute;
+    el("grow").onclick = potentiate;
+    el("sigBtn").onclick = measureSignature;
+
+    // ── Boot: resolve the experiment, configure the UI ───────────────────────
+    fetch("/experiment-info?experiment_id=" + encodeURIComponent(EID))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (exp) {
+        if (exp.slug !== "causal_set") { location.href = "/o?state=notfound"; return; }
+        el("title").textContent = exp.title || "Causal ALU";
+        document.title = "OOI · " + (exp.title || "Causal ALU");
+        var s = exp.settings || {};
+        var stage = s.stage || "logic";
+        maxOperand = (s.max_operand == null) ? 1 : s.max_operand;
+        el("stage").textContent = stage;
+        setRange(maxOperand);
+        buildOps(stage);
+      })
+      .catch(function () {
+        location.href = "/o?experiment_id=" + encodeURIComponent(EID) + "&state=closed";
+      });
+  })();
+  </script>
+</body>
+</html>

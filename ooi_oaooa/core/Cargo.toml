@@ -1,0 +1,37 @@
+[package]
+name = "ooi-core"
+version = "0.1.0"
+edition = "2021"
+description = "OaOooa shared conformance core -- byte-exact ports of the frozen OOI witness + seal functions."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]   # cdylib/staticlib for native + wasm; rlib for the tests
+
+[dependencies]
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+# WASM bindings (the `wasm` feature) -- the SAME source compiles to a JS/WASM package via wasm-pack.
+wasm-bindgen = { version = "0.2", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+# Native bindings (the `uniffi` feature) -- generates Swift + Kotlin bindings for the Expo native module.
+uniffi = { version = "0.28", features = ["cli"], optional = true }
+
+[features]
+# `wasm` turns on the wasm-bindgen wrappers (src/wasm.rs) + struct JSON serialization (for the JS
+# conformance test). The default build (native / `cargo test`) stays lean -- no wasm-bindgen, no serde.
+wasm = ["dep:wasm-bindgen", "dep:serde", "dep:serde_json"]
+# `uniffi` turns on the #[uniffi::export] wrappers (src/ffi.rs) + the uniffi-bindgen bin, generating the
+# Swift/Kotlin native bindings. Reuses the same JSON-string results as `wasm` (serde).
+uniffi = ["dep:uniffi", "dep:serde", "dep:serde_json"]
+
+# The uniffi-bindgen CLI (library mode), pinned to the crate's uniffi version. Only built with --features uniffi.
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["uniffi"]
+
+[dev-dependencies]
+serde_json = "1"

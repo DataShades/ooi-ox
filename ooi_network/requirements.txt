@@ -1,0 +1,23 @@
+# Core runtime dependencies.  For structured installs (optional extras + dev
+# tooling) see ../pyproject.toml:
+#   pip install -e .          (core)
+#   pip install -e .[fast]    (+ gmpy2 large-integer acceleration)
+#   pip install -e .[dev]     (+ pytest, ruff)
+fastapi
+uvicorn[standard]
+websockets
+httpx
+cryptography>=42        # [EXO] AEAD (ChaCha20-Poly1305) + HKDF for ChannelConfinement
+dash>=2.18
+plotly>=5.24
+
+# Optional: large-integer acceleration for the prime_sieve VDF engine.
+# crypto_core falls back to deterministic Miller-Rabin if absent, so it is NOT
+# required to run the network.  Uncomment or `pip install -e .[fast]` to enable.
+# gmpy2
+
+# Optional: [EXO] Holographic Ingress Surface (QR diode + Postgres anchor).
+# The dashboard runs without these (QR cell inert; persistence disabled).
+# Uncomment or `pip install -e .[ingress]` to enable.
+# qrcode[pil]
+# psycopg[binary]

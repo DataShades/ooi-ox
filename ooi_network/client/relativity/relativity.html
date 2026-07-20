@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Holographic Relativity</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 900px; margin: 0 auto; padding: 18px 16px 40px; }
+    header { text-align:center; border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:14px; }
+    h1 { font-size:18px; margin:0; color:var(--ooi-text); }
+    .readout { font-family:var(--ooi-font); font-size:13px; color:var(--ooi-muted); margin-top:8px; }
+    .readout b { color:var(--ooi-text); }
+    .readout .ent { color:var(--ooi-danger); font-weight:700; }
+    .ctl { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:12px; color:var(--ooi-muted); flex-wrap:wrap; }
+    .ctl label { width:210px; text-transform:uppercase; letter-spacing:.05em; }
+    .ctl input[type=range] { flex:1; accent-color:var(--ooi-accent); }
+    .ctl .val { width:56px; text-align:right; font-family:var(--ooi-font); color:var(--ooi-text); font-weight:700; }
+    .ctl button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                  border-radius:6px; width:30px; height:28px; cursor:pointer; font-weight:700; }
+    #exportBtn, #vacBtn, #genBtn { white-space:nowrap; }       /* never wrap labelled action buttons */
+    #exportOut { min-width:0; overflow-wrap:anywhere; }        /* status wraps within the row, never overflows */
+    #exportOut a { color:var(--ooi-accent); text-decoration:none; }
+    h2 { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em; text-align:center; margin:16px 0 8px; }
+    .frames { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; }
+    .frame6 { display:grid; grid-template-columns:repeat(6,22px); grid-auto-rows:22px; gap:2px; }
+    .row21 { display:grid; grid-template-columns:repeat(21,1fr); grid-auto-rows:20px; gap:2px; max-width:760px; margin:0 auto; }
+    .cell { border-radius:2px; }
+    .f1 { background:#bfe9ff; } .f0 { background:#1c1140; }      /* frame: 1 light / 0 deep */
+    .m1 { background:var(--ooi-gold); } .m0 { background:var(--ooi-surface-2); }
+    .x1 { background:#111; } .x0 { background:#f4f1ea; border:1px solid var(--ooi-border-2); }
+    /* 8:5:8 partition tint behind the microstate cells */
+    .buf  { box-shadow: inset 0 -3px 0 rgba(120,140,170,.55); }
+    .aper { box-shadow: inset 0 -3px 0 rgba(46,160,90,.85); }
+    .sync { box-shadow: inset 0 -3px 0 var(--ooi-gold); }
+    .exh  { box-shadow: inset 0 -3px 0 rgba(210,140,70,.7); }
+    .legend { font-size:10px; color:var(--ooi-muted); text-align:center; margin-top:6px; }
+    .err { color:var(--ooi-danger); font-size:12px; text-align:center; margin-top:8px; }
+    .foot { color:var(--ooi-muted); font-size:10.5px; line-height:1.5; margin-top:18px; text-align:center; }
+  </style>
+</head>
+<body class="ooi-body">
+  <div class="wrap">
+    <header>
+      <h1 id="title">Holographic Relativity</h1>
+      <div class="readout">Local VDF Speed: <b id="lv">42</b> &nbsp; Relativity (δ):
+        <b id="dv">0</b> &nbsp; Algorithmic Exhaust (Entropy): <span class="ent" id="ent">0</span>
+        &nbsp; <span style="font-size:11px">mode <b id="mode">toy</b></span></div>
+    </header>
+
+    <div class="ctl">
+      <label>Observer A Baseline (Local VDF)</label>
+      <button data-k="lv" data-d="-1">−</button>
+      <input id="sLv" type="range" min="0" max="512" value="42">
+      <button data-k="lv" data-d="1">+</button>
+      <span class="val" id="vLv">42</span>
+    </div>
+    <div class="ctl">
+      <label>Informational Relativity (δ)</label>
+      <button data-k="dv" data-d="-1">−</button>
+      <input id="sDv" type="range" min="-512" max="512" value="0">
+      <button data-k="dv" data-d="1">+</button>
+      <span class="val" id="vDv">0</span>
+    </div>
+    <div class="ctl" id="seedCtl">
+      <label>Seeds (toy)</label>
+      <button id="vacBtn" style="width:auto;padding:0 12px;">Generate Random Vacuum</button>
+      <button id="genBtn" style="width:auto;padding:0 12px;">Genesis Seeds</button>
+      <span id="seedOut" style="font-size:11px;color:var(--ooi-muted);">genesis seeds</span>
+    </div>
+    <div class="ctl">
+      <label>Export</label>
+      <button id="exportBtn" style="width:auto;padding:0 14px;" title="entropy cadence · δ −110 … +366">Export δ-sweep → CKAN</button>
+      <span id="exportOut" style="font-size:11px;color:var(--ooi-muted);"></span>
+    </div>
+
+    <div class="frames">
+      <div><h2>Observer A Frame (Local)</h2><div class="frame6" id="frameA"></div></div>
+      <div><h2>Observer B Frame (External)</h2><div class="frame6" id="frameB"></div></div>
+    </div>
+
+    <h2>Phase-Locked Microstate (4×21 Confinement)</h2>
+    <div class="row21" id="micro"></div>
+    <div class="legend">8 · High-Latency VDF Buffer &nbsp;|&nbsp; 5 · Hardware Extraction Aperture (col 11 = sync) &nbsp;|&nbsp; 8 · Effectual Exhaust</div>
+
+    <h2>Non-Constructive Optimism (Sheared Entropy)</h2>
+    <div class="row21" id="exhaust"></div>
+
+    <div class="err" id="err" style="display:none"></div>
+    <div class="foot">Two observer frames evolved for different proper times, confined into the
+      4×21 cage; the sheared bits are the algorithmic exhaust. The engine advances <b>only when
+      you cause it</b> — each move is one caused chronovertical tick (no free-run).</div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var params = new URLSearchParams(location.search);
+    var EID = params.get("experiment_id") || "";
+    if (!EID) { location.href = "/o?state=notfound"; return; }
+    var el = function (id) { return document.getElementById(id); };
+    var lvMax = 512, dvRange = 512, pending = false, timer = null;
+    var vacuumNonce = null;        // toy "Generate Random Vacuum" override (caused; reproducible-given-nonce)
+
+    function partClass(col) {                      // 0-based column → 8:5:8 partition
+      if (col < 8) return "buf";
+      if (col === 10) return "sync";               // col 11 (1-based) = the sync centre
+      if (col < 13) return "aper";
+      return "exh";
+    }
+    function paint6(host, grid) {
+      host.innerHTML = "";
+      grid.forEach(function (row) { row.forEach(function (v) {
+        var c = document.createElement("div");
+        c.className = "cell " + (v ? "f1" : "f0"); host.appendChild(c);
+      }); });
+    }
+    function paint21(host, grid, on, off, withPart) {
+      host.innerHTML = "";
+      grid.forEach(function (row) { row.forEach(function (v, col) {
+        var c = document.createElement("div");
+        c.className = "cell " + (v ? on : off) + (withPart ? " " + partClass(col) : "");
+        host.appendChild(c);
+      }); });
+    }
+    function show(id, on) { el(id).style.display = on ? "" : "none"; }
+
+    function render(out) {
+      show("err", false);
+      el("lv").textContent = out.local_vdf; el("dv").textContent = out.delta_vdf;
+      el("ent").textContent = out.entropy;
+      if (out.mode) el("mode").textContent = out.mode;
+      paint6(el("frameA"), out.frame_a); paint6(el("frameB"), out.frame_b);
+      paint21(el("micro"), out.microstate, "m1", "m0", true);
+      paint21(el("exhaust"), out.exhaust, "x1", "x0", false);
+    }
+
+    function tick() {                              // one CAUSED chronovertical tick
+      var lv = parseInt(el("sLv").value, 10), dv = parseInt(el("sDv").value, 10);
+      el("vLv").textContent = lv; el("vDv").textContent = dv;
+      if (pending) return;
+      pending = true;
+      fetch("/relativity-tick", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID, local_vdf: lv, delta_vdf: dv, vacuum_seed: vacuumNonce }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok) render(res.j);
+          else { show("err", true); el("err").textContent = (res.j && res.j.detail) || "tick failed"; }
+        })
+        .catch(function () { show("err", true); el("err").textContent = "backend unavailable"; })
+        .then(function () { pending = false; });
+    }
+    function caused() { clearTimeout(timer); timer = setTimeout(tick, 120); }   // debounce drags; still caused
+
+    el("sLv").addEventListener("input", function () { el("vLv").textContent = this.value; caused(); });
+    el("sDv").addEventListener("input", function () { el("vDv").textContent = this.value; caused(); });
+    Array.prototype.forEach.call(document.querySelectorAll("button[data-k]"), function (b) {
+      b.onclick = function () {
+        var s = el(b.dataset.k === "lv" ? "sLv" : "sDv");
+        s.value = parseInt(s.value, 10) + parseInt(b.dataset.d, 10);
+        s.dispatchEvent(new Event("input"));
+      };
+    });
+
+    el("exportBtn").onclick = function () {       // sweep delta -110..+366 -> CKAN
+      var lv = parseInt(el("sLv").value, 10);
+      el("exportOut").textContent = "exporting…"; el("exportBtn").disabled = true;
+      fetch("/relativity-sweep", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID, local_vdf: lv, delta_from: -110, delta_to: 366, vacuum_seed: vacuumNonce }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) { el("exportOut").textContent = (res.j && res.j.detail) || "export failed"; return; }
+          var ck = res.j.ckan || {};
+          var out = el("exportOut");
+          out.textContent = res.j.count + " rows · CKAN: ";
+          if (ck.dataset_url) {                       // a tidy link, not the sprawling raw URL
+            var a = document.createElement("a");
+            a.href = ck.dataset_url; a.target = "_blank"; a.rel = "noopener";
+            a.title = ck.dataset_url; a.textContent = "published ↗";
+            out.appendChild(a);
+          } else if (ck.detail) {                     // surface the real cause, not just "error"
+            out.appendChild(document.createTextNode((ck.ckan || "error") + " — " + ck.detail));
+          } else {
+            out.appendChild(document.createTextNode(ck.ckan || "done"));
+          }
+        })
+        .catch(function () { el("exportOut").textContent = "backend unavailable"; })
+        .then(function () { el("exportBtn").disabled = false; });
+    };
+
+    el("vacBtn").onclick = function () {          // [EXO] cause: reseed both observers from a fresh random vacuum
+      vacuumNonce = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+      el("seedOut").textContent = "random vacuum #" + vacuumNonce.slice(-6);
+      tick();                                      // one caused re-evaluation on the new vacuum
+    };
+    el("genBtn").onclick = function () {          // [EXO] cause: fall back to the genesis seed_a / seed_b
+      vacuumNonce = null;
+      el("seedOut").textContent = "genesis seeds";
+      tick();
+    };
+
+    fetch("/experiment-info?experiment_id=" + encodeURIComponent(EID))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (exp) {
+        if (exp.slug !== "holographic_relativity") { location.href = "/o?state=notfound"; return; }
+        el("title").textContent = exp.title || "Holographic Relativity";
+        document.title = "OOI · " + (exp.title || "Holographic Relativity");
+        var s = exp.settings || {};
+        lvMax = (s.local_vdf_max == null) ? 512 : s.local_vdf_max;
+        dvRange = (s.delta_range == null) ? 512 : s.delta_range;
+        el("sLv").max = String(lvMax);
+        el("sDv").min = String(-dvRange); el("sDv").max = String(dvRange);
+        if (s.mode === "substrate") show("seedCtl", false);  // vacuum reseed is toy-only
+        tick();                                    // initial caused evaluation
+      })
+      .catch(function () {
+        location.href = "/o?experiment_id=" + encodeURIComponent(EID) + "&state=closed";
+      });
+  })();
+  </script>
+</body>
+</html>

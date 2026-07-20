@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconstructed Time — Observatory</title>
+    <!-- CR LDD-Alpha7-002: authored to host the supplied grid.js (read-only public grid) -->
+    <!-- CR LDD-Alpha8-003: shared OOI palette tokens (grid.css is already on-scheme). -->
+    <link rel="stylesheet" href="/shared/ooi.css">
+    <link rel="stylesheet" href="/capture-assets/css/grid.css">
+</head>
+<body>
+    <div id="grid-container">
+        <header id="grid-header">
+            <h1>◈ Reconstructed Time</h1>
+            <p class="subtitle">Observatory — 1440 minutes, one image each</p>
+        </header>
+
+        <div id="columns">
+            <div id="left-column">
+                <div class="hour-grid"></div>
+            </div>
+            <div id="right-column">
+                <div class="hour-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="expanded-image" alt="Captured moment">
+            <div class="modal-meta">
+                <div><span class="k">Experiment</span><span id="experiment-id">—</span></div>
+                <div><span class="k">Hour</span><span id="hour-index">—</span></div>
+                <div><span class="k">Minute</span><span id="minute-index">—</span></div>
+                <div><span class="k">Timestamp</span><span id="timestamp">—</span></div>
+                <div><span class="k">Status</span><span id="status">—</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/capture-assets/js/grid.js"></script>
+</body>
+</html>

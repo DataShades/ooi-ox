@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ooi-network"
+version = "0.14.0"
+description = "OOI-OX — Linked Digital Dynamics (LDD) cryptographic mesh + modular experimental platform (Alpha 12)"
+readme = "ooi_network/README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary — Link Digital (Restricted)" }
+authors = [{ name = "Starl3n" }]   # the public persona; the holder: Link Web Services Pty Ltd (t/a Link Digital)
+keywords = ["ooi", "ldd", "cryptography", "digital-physics", "cellular-automata"]
+classifiers = [
+    "Private :: Do Not Upload",          # safeguard: never publish to PyPI
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3.11",
+    "Framework :: FastAPI",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "websockets",
+    "httpx",
+    "cryptography>=42",   # [EXO] AEAD (ChaCha20-Poly1305) + HKDF for ChannelConfinement
+    "dash>=2.18",
+    "plotly>=5.24",
+]
+
+[project.optional-dependencies]
+# Optional large-integer acceleration for the prime_sieve VDF engine.
+# crypto_core falls back to a deterministic Miller-Rabin if gmpy2 is absent,
+# so this is NOT required to run the network.
+fast = ["gmpy2"]
+# Developer tooling — `pip install -e .[dev]` then `pytest` / `ruff check`.
+dev = ["pytest>=8", "ruff>=0.6"]
+# [EXO] Holographic Ingress Surface — QR rendering + the Postgres ontological
+# anchor + the production WSGI server (gunicorn) for `ooi-dashboard.service`.
+# QR/Postgres are optional at runtime (dashboard runs without them); gunicorn is
+# bundled here so the systemd unit doesn't crash with 203/EXEC.  Note: gunicorn
+# is Linux-only — on Windows it installs but is unused (use `python dashboard.py`).
+ingress = ["qrcode[pil]", "psycopg[binary]", "gunicorn"]
+
+[project.urls]
+Homepage = "https://www.linkdigital.com.au"
+
+# daemon/, soa/ and experiments/ live under ooi_network/ and are imported as
+# top-level packages (the run-from-source convention documented in
+# ooi_network/README.md).  A future cleanup could namespace them under a single
+# `ooi_network.*` package.
+# NOTE (CR LDD-Alpha8-005): the per-experiment `experiments/oxexp-<slug>/` folders
+# are NOT Python packages (the `oxexp-` hyphen isn't a valid module name) — they
+# are path-loaded at runtime by experiments/__init__.py and served run-from-source,
+# so they are intentionally not captured by packages.find / a wheel.
+[tool.setuptools]
+package-dir = { "" = "ooi_network" }
+
+[tool.setuptools.packages.find]
+where = ["ooi_network"]
+include = ["daemon*", "soa*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["ooi_network/tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# Light touch for a research codebase — flag real problems, not the dense
+# physics commentary.
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]   # long lines are intrinsic to the physics docstrings

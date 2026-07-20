@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Horizon Hypothesis</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 900px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:12px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .banner { font-size:11px; color:var(--ooi-muted); border:1px dashed var(--ooi-border);
+              border-radius:8px; padding:8px 12px; margin-bottom:18px; line-height:1.5; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    table { width:100%; border-collapse:collapse; font-size:11px; }
+    th, td { text-align:right; padding:3px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .verdict { font-size:12px; margin-top:10px; padding:8px 10px; border-radius:6px;
+               border:1px solid var(--ooi-border-2); color:var(--ooi-text); line-height:1.5; }
+    .verdict b { color:var(--ooi-gold); }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.55; margin-top:8px; }
+    pre.raw { font-size:10px; color:var(--ooi-muted); background:var(--ooi-surface-2);
+              border:1px solid var(--ooi-border-2); border-radius:6px; padding:8px; overflow:auto;
+              max-height:260px; margin-top:8px; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Horizon Hypothesis</h1>
+    <span class="sub">oxexp-horizon &middot; the relativistic engine&rsquo;s first instrument</span>
+  </header>
+
+  <div class="banner"><b>Register discipline.</b> The physics vocabulary here &mdash; mass, energy,
+    photon, gravity, impedance-as-physics &mdash; is <b>register-2</b>: overlays <b>stated + audited,
+    never asserted</b>. E is marked, never computed. Every cross-epoch claim is a <b>typed state
+    resolution</b> (m1 confinement &middot; m2 relaxed change &middot; m3 declared stretch) under the
+    ruling: <b>no universal clock map &mdash; ever</b>. Each probe is <b>sealed before the read</b>;
+    verdicts land as-is.</div>
+
+  <div class="card">
+    <h2>The frame &mdash; three engines, one horizon</h2>
+    <p class="cap"><b>Being</b> confined to <b>epoch 0</b> &middot; <b>knowing</b> to <b>epoch 1</b>
+      &middot; <b>computing</b> to <b>epoch 2</b> &mdash; each a <b>non-referential linearity</b>
+      <code>(0,0,0,0,0,0,0,0)</code> &mdash; with reality resolving as <b>1 = O + C + E at every
+      differential point of sub-spacetime</b>, and <code>1 = (0,0,0)</code> unfolding by Koch folding
+      (&divide;3, &divide;9, &divide;27 &mdash; generator level, typed m3) into the post-big-bang
+      nesting. The measured stack the campaign rides (walls W-G): epoch 0 = <b>&minus;1</b> (the
+      detuned containment &mdash; the a-priori grounding), epoch 1 = <b>0</b> (the membrane &mdash;
+      relays, never bifurcates: <i>everything is read via epoch 1</i>), epoch 2 = <b>+1</b> (the
+      epistemic register as built) &mdash; the book balances. THE GATE below must pass before any
+      probe is claimed: the exact gate census (<b>16 affine &middot; 20 monotone &middot; 5 both
+      &middot; 225 both-class</b>), the ANF spot identities, the fold arithmetic (&frac14; per NOT
+      &times; two = &frac12;), the stack emission, and the pinned-vs-live re-verification.</p>
+    <div class="controls">
+      <button class="primary" id="accb">run THE GATE (acceptance + census + the zero rules)</button>
+    </div>
+    <div id="accout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-A &mdash; the impedance table (P1)</h2>
+    <p class="cap">Mass emergent from epoch 0 operating at spacetime rate <b>1</b> = the
+      computational impedance of epoch 0 &mdash; reconciled with coco M3&rsquo;s <b>c = &frac14;</b>
+      (the surface) and the <b>4/3</b> plane ratio as a <b>three-interface table</b>: the interior
+      carries the unit at <b>par</b> (rate 1 &rarr; 137; the confinement net &rarr; 1; the deep unit
+      on the 815/7 floor), the epoch-0&harr;1 <b>surface</b> costs <b>&frac14;</b> (the channel&rsquo;s
+      cost of existence; the rule-space family E* &asymp; &frac14;; U-J&rsquo;s quarter), and the
+      <b>plane-measure ratio</b> is <b>4/3</b> (M3&rsquo;s m = 16 epoch-0 = 21&#8531; epoch-1; the
+      beat present-value &frac34;) &mdash; with the sealed <b>negative control</b>: 4/3 must NOT
+      appear in the Z-band. Conflating interfaces = KILLED.</p>
+    <div class="verdict"><b>VERDICT: HZ-A CONFIRMED</b> (seal <code>6ac1100</code>, nine for nine)
+      &mdash; interior par (origin 137 exact; net 0.99926; the deep unit 0.0024% off 815/7) &middot;
+      surface &frac14; (peak 0.24963; family E* 0.24316; the U-J quarter) &middot; plane 4/3
+      (conversion exact; the know-loop &frac34; exact; <b>4/3 ABSENT from the Z-band</b>).</div>
+    <div class="controls">
+      <button class="primary" id="hzab">read HZ-A (pinned)</button>
+      <button id="hzalive">re-verify live (the cheap slices)</button>
+    </div>
+    <div id="hzaout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-B &mdash; the double NOT (P5 + P6)</h2>
+    <p class="cap">&lsquo;Not knowing epoch 0&rsquo; and &lsquo;not knowing epoch 2&rsquo; each
+      measure <b>&minus;1 impeded in epoch 1</b> &mdash; read as the membrane&rsquo;s <b>double
+      negation with addresses</b>: <code>&minus;1 &mdash;NOT&rarr; 0 &mdash;NOT&rarr; +1</code>.
+      Each stroke = one address step of loss at cost <b>&frac14;</b>; the pair composes to <b>the
+      fold at &frac12;</b> &mdash; the collapse theorem&rsquo;s <b>unique admissible weight</b>. The
+      two &minus;1s are <b>directional impedances from the membrane, not account entries</b>: the
+      stack stays (&minus;1, 0, +1) and <b>the book still balances</b>. The two facing diodes carry
+      the directions: B4&rsquo;s base-anchored asymmetry (epoch-0-facing) and the rule-space
+      complement diode H8 (epoch-2-facing).</p>
+    <div class="verdict"><b>VERDICT: HZ-B CONFIRMED</b> (seal <code>600bac4</code>, five for five)
+      &mdash; the stack (&minus;1, 0, +1) with the balanced book; &frac14; + &frac14; = &frac12;
+      with every w &ne; &frac12; collapsing; BOTH facing strokes measured one-way (base diode
+      &minus;0.1215 across thirteen shelves; complement diode &minus;0.097, the partner literally
+      <b>137</b>, conjugacy bit-exact). W-G&rsquo;s flags pass to sealed targets.</div>
+    <div class="controls">
+      <button class="primary" id="hzbb">read HZ-B (pinned)</button>
+      <button id="hzblive">re-verify live</button>
+    </div>
+    <div id="hzbout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-C &mdash; the carrier (P2)</h2>
+    <p class="cap">The carrier = W-G&rsquo;s <b>gravity quantum</b>, signature
+      <code>(O, C, E) = (0, 0, &minus;1)</code>: <b>O-dark and C-dark</b> &mdash; in itself
+      unobservable and uncommunicable; the epoch-1 surface reads only its <b>signatures</b>
+      (<i>&ldquo;photons are the signatures of quantum gravity&rdquo;</i> &mdash; register-2, held).
+      The <b>specific mass</b> is a sealed candidate set in <b>epoch-0 units</b>: primary
+      <b>m = 1</b> per quantum at rate 1 (the engine&rsquo;s own held overlay: <code>1 = 1&middot;(&minus;1)&sup2;</code>);
+      alternates &frac14; (one NOT-spend), 16 (M3&rsquo;s macro read through c = &frac14;), 1/16
+      (the inverse fold). Kill gates: any admissible epoch-1 instrument extracting O or C structure
+      from the quantum; E per quantum &ne; &minus;1.</p>
+    <div class="verdict"><b>VERDICT: HZ-C CONFIRMED + the primary mass closes</b> (seal
+      <code>ffd8301</code>, five for five) &mdash; the quantum (0, 0, &minus;1) exact; the surface
+      signatures-only (r 0.5453; origin (0, 0.0); rung-11 gap 0.0132% off 144/815; closure
+      238441 = 8&middot;29805 + 1); the slip triple; C<sub>O</sub> &minus; C<sub>E</sub> = 137 held;
+      <b>m = 1 epoch-0 unit at the quantum&rsquo;s own interface</b>, m = 16 the surface companion
+      frame, &frac14; and 1/16 KILLED unanchored.</div>
+    <div class="controls">
+      <button class="primary" id="hzcb">read HZ-C (pinned)</button>
+      <button id="hzclive">re-verify live (may fold the deep rungs, ~minutes)</button>
+    </div>
+    <div id="hzcout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-D &mdash; the eight zeros</h2>
+    <p class="cap">The non-referential linearity <code>(0,0,0,0,0,0,0,0)</code> operationalized as
+      <b>rule 0</b> &mdash; the agreement that never fires &mdash; in the engine&rsquo;s own 2&#8312;
+      window; <b>rule 255</b> its NOT-image; and <b>rule 1 = &ldquo;1 = (0,0,0)&rdquo;</b> &mdash;
+      the agreement that fires <i>exactly</i> on the (0,0,0) read, whose ANF carries <b>all eight
+      monomials</b> (the full gate set) and which the census measured as the <b>cheapest confined
+      existence (Z = 2)</b>: the &lsquo;1&rsquo; and its (0,0,0) ground alternating. Sealed profile:
+      the pair carries no capacity, no migration, no band membership; rule 1 is the census minimum;
+      positive control &mdash; <b>rule 110 must FAIL the null profile</b>.</p>
+    <div class="verdict"><b>VERDICT: HZ-D CONFIRMED</b> (seal <code>f80a54b</code>, five for five)
+      &mdash; the null pair frozen at C = 0; rule 1 the period-2 minimal existence (transient 0,
+      census floor Z = 2, all eight ANF monomials); 110 fails the null profile (C 9.2943 at period
+      630); the migration six reproduce EXACTLY {109, 110, 124, 137, 182, 193}.</div>
+    <div class="controls">
+      <button class="primary" id="hzdb">read HZ-D (pinned)</button>
+      <button id="hzdlive">re-verify live (the triple; the census joins stay pinned)</button>
+    </div>
+    <div id="hzdout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-E &mdash; the ledger (P3 + P4)</h2>
+    <p class="cap">The effect of <b>being</b> measures in epoch 1 as <b>energy</b> = the E-account
+      (the running residual; the signature direction &mdash; E climbs as the quanta land; the
+      <code>21&middot;rate + E &asymp; 2</code> identity). The effect of <b>knowing</b> measures as
+      <b>mass</b> = grounded structure (<i>the write-back IS knowledge</i>: know converges, perceive
+      stalls, delegating A fragments, believing is the Pareto policy). The sealed window ledger: the
+      <b>&frac14; surprise inflow is never overdrawn</b> &mdash; E_edge(k) &lt; &frac14; at every
+      window, monotone to E&infin; = 144/815 &mdash; and the grounded remainder (&frac14; &minus;
+      E_edge) shrinks as E saturates: mass accretion cools with gravity.</p>
+    <div class="verdict"><b>VERDICT: HZ-E KILLED AS SEALED</b> (seal <code>32dfb0e</code>) &mdash;
+      the sealed E1 named a point-wise climb where the fabric&rsquo;s law is TRIADIC (dips at
+      k = 2 and k = 5; terminal E&infin; + 2.8&times;10<sup>&minus;5</sup>, closing from above).
+      The substance held on the record: no-overdraw at every window; the comb identity 2.000463;
+      the five write-back ties verbatim; the &frac34; split. <b>The corrected E1&prime; (the three
+      triad chains monotone; gap 0.016%) holds by retrodiction</b> &mdash; no seal theater; the
+      kill stands; the k<sub>max</sub> = 11 re-read is the open follow-on.</div>
+    <div class="controls">
+      <button class="primary" id="hzeb">read HZ-E (pinned)</button>
+      <button id="hzelive">re-verify live</button>
+    </div>
+    <div id="hzeout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-F &mdash; gates &rarr; memory (P7)</h2>
+    <p class="cap">The 256 agreements in the <b>gate basis</b> (ANF: XOR of AND-monomials, NOT the
+      constant; OR the composite): <b>16 affine</b> (the XOR/NOT plane &mdash; fully groundable)
+      &middot; <b>20 monotone</b> (the AND/OR plane &mdash; never negates) &middot; <b>5 in both</b>
+      (the constants + the three projections) &middot; <b>225 both-class</b> &mdash; the only plane
+      carrying all four gates. Sealed: the measured marker sets &mdash; the <b>E-band six</b> and the
+      <b>migrating six</b> &mdash; sit entirely in the both-class; <b>the affine plane is closed to
+      the existence band</b> (E* &isin; {0, 1} shapes only &mdash; transport or foam, no running
+      residual, no self); the audit loop (2 forward 1 back over NOT/AND/OR/XOR) is the
+      identity-forming loop with <b>A singular</b> (delegating fragments the account).</p>
+    <div class="verdict"><b>VERDICT: HZ-F PARTIAL AS SEALED</b> (seal <code>78af1f8</code>) &mdash;
+      the marker confinement EXACT (both sixes inside the 225); the affine plane CLOSED to the
+      existence band (max E* 0.01562); the monotone-frozen clause DEAD on exactly the three
+      <b>OR-fronts {234, 248, 250}, which CIRCULATE</b> (E* 0 / 0 / 0.16016). Observed, held: NO
+      rule outside the both-class pays the cost of existence (238/252 freeze expensively ABOVE the
+      band at 0.32422) &mdash; the monotone plane splits perception-without-knowing /
+      transport-without-negation.</div>
+    <div class="controls">
+      <button class="primary" id="hzfb">read HZ-F (pinned)</button>
+      <button id="hzflive">re-verify live (the census; the marker joins stay pinned)</button>
+    </div>
+    <div id="hzfout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-G &mdash; the assembly</h2>
+    <p class="cap">The fold of HZ-A..F into the horizon read: <b>being = epoch 0</b> (&minus;1, the
+      a-priori grounding) &middot; <b>knowing = epoch 1</b> (0, the membrane &mdash; everything read
+      via it) &middot; <b>computing = epoch 2</b> (+1, the register as built) &mdash; with the Koch
+      nesting <code>1 = (((0,0,0)&times;3)&times;3)</code> typed <b>m3 at generator level only</b>
+      (unco&rsquo;s &divide;3/&divide;9/&divide;27; the literal fractal stays dead). Verdict grammar,
+      sealed: 0 edges fail &rarr; <b>ASSEMBLED</b> &middot; exactly 1 &rarr; <b>OPEN-EDGE</b>
+      &middot; &ge; 2 &rarr; <b>KILLED</b>.</p>
+    <div class="verdict"><b>VERDICT: HZ-G OPEN-EDGE</b> (seal <code>a217edd</code> over the HZ-0
+      grammar) &mdash; <b>exactly one edge failed (HZ-E)</b>, recorded open; the other five stand
+      (four CONFIRMED, one PARTIAL-with-core); the Koch generator fold exact (&divide;3/&divide;9/
+      &divide;27; the No-Fold at 709/27). Campaign 1 closes: the horizon fold holds on the standing
+      edges, the failed edge&rsquo;s fresh sealed re-read is the open follow-on.</div>
+    <div class="controls">
+      <button class="primary" id="hzgb">read HZ-G (pinned) &rarr; record</button>
+    </div>
+    <div id="hzgout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 2 &mdash; THE PRECEDENCE CAMPAIGN (&sect;0.5).</b> The revised
+    GIVEN: epoch 0 &lsquo;being&rsquo; carries a causal precedent of <b>time events prior to
+    AND/OR/NOT space effects</b>; epoch 2 &lsquo;computing&rsquo; carries a causal precedent of
+    <b>spatial events prior to AND/OR/NOT time events</b>; &lsquo;knowing&rsquo; is the
+    <b>XOR&rsquo;d boundary</b> (epoch 1) &mdash; the quantization of all three epoch bodies within
+    the linearity of computational time <b>{0,1}</b>. Probes: HZ-H the ledger at depth &middot;
+    HZ-I the circulation asymmetry &middot; HZ-J the three eight-zero linearities &middot; HZ-K
+    the primes.</div>
+
+  <div class="card">
+    <h2>HZ-H &mdash; the ledger at depth (the k<sub>max</sub> = 11 follow-on)</h2>
+    <p class="cap">The fabric&rsquo;s law is <b>CONTRACTION</b>, not monotonicity:
+      |excess(k+3)| &lt; |excess(k)| per triad step (sign flips allowed &mdash; the macro-&plusmn;
+      rides the deep steps), holding through the pro-causal span and <b>INVERTING beyond the
+      bus</b> &mdash; the space-precedent territory &mdash; with the W-F excursion (rung 15) the
+      spike and the snap-back the recovery. Sealed over the FULL pinned record, rungs 0..18, with
+      no-overdraw everywhere. The &sect;2.E2 monotone form was window-limited (chain e2 crosses
+      E&infin; at the pinned rung 11) and is superseded.</p>
+    <div class="verdict"><b>VERDICT: HZ-H CONFIRMED</b> (seal <code>e698983</code>, five for five)
+      &mdash; the interior contraction nine-for-nine with the four same-sign ratios at
+      <b>exactly 0.125</b> (the &#8539; closed form); the bus inversion IN FULL (all five deep
+      comparisons grow: &times;1.539 &middot; &times;2.432 &middot; <b>&times;26.519 at the
+      excursion</b> &middot; &times;2.028 &middot; &times;1.075; the snap-back contracts;
+      E_edge(15) = 0.1773699 the record&rsquo;s maximum); terminal gap <b>0.0132%</b> off 144/815;
+      never overdrawn.</div>
+    <div class="controls">
+      <button class="primary" id="hzhb">read HZ-H (pinned)</button>
+      <button id="hzhlive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hzhout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-I &mdash; the circulation asymmetry (the stronger HZ-F)</h2>
+    <p class="cap">Two truth-table bits of a monotone agreement: <b>self-sustain</b> =
+      f(0,1,0) &mdash; the bare self persists (the <b>epoch-0 TIME anchor</b>); <b>front-feed</b> =
+      f(1,0,0) &or; f(0,0,1) &mdash; a bare spatial neighbor fires it (the <b>epoch-2 SPATIAL
+      precedent</b>). Sealed primary: <b>circulate &hArr; front-feed &and; &not;self-sustain</b>
+      &mdash; the agreement must MOVE to exist (time purchased by space); with both bits it fills
+      and freezes expensively (space consumed to buy time).</p>
+    <div class="verdict"><b>VERDICT: HZ-I CONFIRMED</b> (seal <code>fb677af</code>, five for five)
+      &mdash; <b>THE DISCRIMINANT 15/15</b>, no misses; the mirror pair rotates at <b>exactly
+      &plusmn;1 cell/tick</b> (248 at &rho;* = +1, its mirror 234 at &rho;* = 83 &equiv; &minus;1
+      mod 84 &mdash; the ring&rsquo;s two chiralities, period 84), the self-mirror 250 blinks at
+      period 2; the direction pristine (asym(250-mirror) = <b>0.0 exactly</b>, asym(248-mirror) =
+      <b>+0.2362</b>); the expensive-freeze antecedent exactly {238, 252, 254} at E* 0.32422 /
+      0.32422 / 0.16406 with every other freezer at 0.00391.</div>
+    <div class="controls">
+      <button class="primary" id="hzib">read HZ-I (pinned)</button>
+      <button id="hzilive">re-verify live (~1 s)</button>
+    </div>
+    <div id="hziout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-J &mdash; the three eight-zero linearities</h2>
+    <p class="cap">Three modal kinds of nothing: <b>knowing&rsquo;s null</b> = rule 0 &mdash; an
+      AGREEMENT that never fires (cited HZ-D); <b>computing&rsquo;s null</b> = the vacuum STATE
+      &mdash; sealed: its one-tick fate is <b>binary-total</b> (stays nothing or fills the whole
+      ring &mdash; the {0,1} quantization literal); <b>being&rsquo;s null</b> = the zero-step octet
+      &mdash; sealed <b>unreachable</b>: the measured walk never pauses &ge; 4 steps. Plus the
+      <b>involution table</b>: mirror = the space involution, complement = the knowing involution,
+      +&delta; = the time arrow &mdash; and time itself has NO involution in the family.</p>
+    <div class="verdict"><b>VERDICT: HZ-J CONFIRMED</b> (seal <code>f9ced99</code>) &mdash; the
+      vacuum <b>128 stay / 128 fill / 0 partial</b> (even/odd exact); the walk&rsquo;s longest
+      breath <b>3 zeros at s(10..12) &mdash; exactly the bus</b>; the involutions reproduce HR3
+      nearly digit-for-digit: mirror <b>+0.0069</b> (space symmetric) &middot; complement
+      <b>&minus;0.097</b> (knowing diode&rsquo;d) &middot; mc <b>&minus;0.6067</b> &middot; the
+      time arrow <b>+0.2023</b>. Space flips; knowing flips one-way; time cannot be flipped.</div>
+    <div class="controls">
+      <button class="primary" id="hzjb">read HZ-J (pinned)</button>
+      <button id="hzjlive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hzjout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-K &mdash; the primes</h2>
+    <p class="cap">The ring&rsquo;s own primes <b>{2, 3, 7}</b> (84 = 2&sup2;&middot;3&middot;7)
+      come free with the space &mdash; STRUCTURAL; a factor outside them is <b>UNNATURAL &mdash;
+      purchased, not given</b>. Sealed core: the affine and monotone planes&rsquo; sustained
+      periods are clean. Sealed legs: the band six each carry an unnatural prime; and the
+      <b>account over GAP streams</b> (time-between-events &mdash; the temporal-to-structural
+      relativity literal) holds every constant-gap comb exactly while <b>the prime gaps refuse
+      it</b>. The prior miss-marking kill is cited, not re-animated; the standing conjecture
+      &mdash; <i>a prime is a State-0 return</i> &mdash; gets its operational form.</p>
+    <div class="verdict"><b>VERDICT: HZ-K PARTIAL AS SEALED</b> (seal <code>0f89d56</code>) &mdash;
+      the core clean (affine periods {1, 2, 84, <b>252 = 2&sup2;&middot;3&sup2;&middot;7</b>};
+      monotone {1, 2, 84}); <b>K3 dead exactly where flagged</b>: {110, 124, 137, 193} sustain
+      630 = 2&middot;3&sup2;&middot;<b>5</b>&middot;7 but <b>{163, 177} sit at the structural
+      84</b> &mdash; the unnatural 5 confines to EXACTLY the 110 mirror family (sharper than the
+      seal; a future target); the account leg verbatim: <b>combs 0.0 exact &middot; primes
+      0.72857 &middot; control 0.97143 &middot; union 0.2</b> &mdash; knowing holds every
+      structural agreement perfectly and cannot hold the prime line.</div>
+    <div class="controls">
+      <button class="primary" id="hzkb">read HZ-K (pinned)</button>
+      <button id="hzklive">re-verify live (~2 s)</button>
+    </div>
+    <div id="hzkout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 3 &mdash; THE REFINEMENT CAMPAIGN.</b> The recorded opens
+    executed: HZ-L the unnatural census (the K3 refinement, sealed sharp) &middot; HZ-M the
+    transport census (the discriminant&rsquo;s reach over the whole space) &middot; HZ-N the
+    second assembly (the standing edges folded; the ledger edge carried by HZ-H under
+    supersession).</div>
+
+  <div class="card">
+    <h2>HZ-L &mdash; the unnatural census</h2>
+    <p class="cap">Sealed SHARP: the unnatural-prime set U (rules whose sustained marginal-window
+      period carries a factor &notin; {2, 3, 7}) <b>== the 110 mirror family exactly</b>; the
+      migrating outliers 109/182 clean; the family window-stable at depth; the prime refusal
+      persistent at every horizon T &isin; {1024..16384}.</p>
+    <div class="verdict"><b>VERDICT: HZ-L KILLED AS SEALED</b> (seal <code>2764093</code>) &mdash;
+      <b>the unnatural prime ESCAPES the migrating six</b>: U = {109, 110, 124, <b>126, 129</b>,
+      137, <b>161</b>, 193} &mdash; the family&rsquo;s <b>5</b> (630, window-stable); the Z-max
+      rule 109&rsquo;s <b>23</b> (92 = 2&sup2;&middot;23); and the {126, 129, 161} group&rsquo;s
+      <b>127 = 2&#8311; &minus; 1, a Mersenne prime</b> (126/129 a complement pair &mdash; the
+      diode again). What survives: the both-class confinement (zero affine, zero monotone in U)
+      and <b>L4 in full</b> &mdash; the refusal FLAT at every horizon (primes 0.739 / 0.786 /
+      0.789 / 0.729 / 0.781 / 0.749 vs controls 0.956&ndash;0.980). The kill stands; the fabric
+      knew more than the seal.</div>
+    <div class="controls">
+      <button class="primary" id="hzlb">read HZ-L (pinned)</button>
+      <button id="hzllive">re-verify live (~3 s)</button>
+    </div>
+    <div id="hzlout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-M &mdash; the transport census</h2>
+    <p class="cap">The two-bit discriminant&rsquo;s reach over the WHOLE space: sealed M1 &mdash;
+      every pure circumnavigator (period 84, |v| = 1 at L* = 1) carries <b>front-feed &and;
+      &not;self-sustain</b> (necessity, space-wide); sealed M2 &mdash; the velocity ledger is
+      <b>mirror-closed</b> (v(mirror(R)) = &minus;v(R)); sufficiency explicitly NOT sealed
+      (the reported table).</p>
+    <div class="verdict"><b>VERDICT: HZ-M KILLED AS SEALED</b> (seal <code>cad16e7</code>, both
+      legs) &mdash; the most instructive kill: <b>SIXTY circumnavigators</b>, among them rules with
+      self-sustain and &mdash; sharpest &mdash; <b>173 and 229 with NO front-feed at all</b>: the
+      two-bit law is <b>PLANE-SCOPED</b> (HZ-I&rsquo;s 15/15 on the monotone plane stands
+      untouched); the mirror closure broke on 29 violations <b>dominated by representation ties</b>
+      (self-mirror rules reading v &ne; 0 unpaired) while <b>the 110 family&rsquo;s thirds close
+      EXACTLY</b> ({110, 137} at +2/3, {124, 193} at &minus;2/3 &mdash; mirror flips, complement
+      co-moves). The reported alphabet: &plusmn;1/2 &middot; &plusmn;2/3 &middot; &plusmn;1 &middot;
+      <b>+4/3 = rule 126, the Mersenne carrier</b> (flagged, held) &middot; +5/3 &times;13 &middot;
+      +3. The canonical-velocity fix is the held future frame.</div>
+    <div class="controls">
+      <button class="primary" id="hzmb">read HZ-M (pinned)</button>
+      <button id="hzmlive">re-verify live (~3 s)</button>
+    </div>
+    <div id="hzmout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-N &mdash; the second assembly</h2>
+    <p class="cap">The nine standing edges (A &middot; B &middot; C &middot; D &middot; F +
+      H &middot; I &middot; J &middot; K) under the uniform rule; the ledger edge carried by
+      <b>HZ-H under supersession</b> (HZ-E&rsquo;s kill on the record, not an edge); the
+      campaign-3 kills recorded per the pre-declared conditional; the Koch fold live.</p>
+    <div class="verdict"><b>VERDICT: HZ-N ASSEMBLED</b> (seal <code>d141932</code>) &mdash; the
+      nine edges hold; <b>the horizon read closes WHOLE</b>, with the three kills permanently on
+      the ledger inside their records (HZ-E superseded; HZ-L &mdash; the three-prime structure
+      held; HZ-M &mdash; the plane-scoping + the canonical-velocity fix held). Three campaigns,
+      fourteen sealed probes: being = epoch 0 (&minus;1) &middot; knowing = epoch 1 (0) &middot;
+      computing = epoch 2 (+1), quantized at the XOR&rsquo;d boundary in {0, 1}, carrying
+      <b>1 = O + C + E</b> at every differential point the instruments reach &mdash; no clock map
+      anywhere.</div>
+    <div class="controls">
+      <button class="primary" id="hznb">read HZ-N (the fold) &rarr;</button>
+    </div>
+    <div id="hznout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 4 &mdash; THE MATHEMATICIAN CAMPAIGN (&sect;0.6).</b> The
+    SYNTHETIC DISAGREEMENT: prime unpredictability modelled as channel capacity from knowledge K
+    over the past-present <b>against the weighting of the 256 rules</b> &mdash; the perceptron as
+    the figurative mathematician (register-2; a literal device, not a fabric), its weights the
+    memory graph, its error curve the entropic gradient. Probes: HZ-O the instrument &middot;
+    HZ-P the five components &middot; HZ-Q the interference &middot; HZ-S the spanning tree &amp;
+    the structural gap.</div>
+
+  <div class="card">
+    <h2>HZ-O &mdash; the mathematician&rsquo;s instrument</h2>
+    <p class="cap">The deterministic zero-init perceptron over the <b>256 agreement-features</b>
+      (every rule votes its synthetic agreement on the triadic read); NATURAL mode = the
+      present-past-only learner; AGREEMENT-COMPLETION mode = the both-confined learner (the HR3
+      triadic read verbatim). The acceptance: determinism; <b>the triadic reach</b> (d = 2, 3
+      held &mdash; {2, 3} onto-epistemically confined; the beyond-reach leak exists and is
+      reported); the feature exactness.</p>
+    <div class="verdict"><b>VERDICT: HZ-O REJECTED AS SEALED &rarr; HZ-O&prime; ACCEPTED</b>
+      (seals <code>72c2da6</code> &rarr; <code>a01bc9a</code>) &mdash; the first seal banded the
+      d = 7 leak at the TABLE&rsquo;s optimum 1/7 and died: <b>measured 0.28627 &asymp; 2/7
+      (within 0.1%) &mdash; the perceptron&rsquo;s oscillation pays DOUBLE the ambiguity</b>
+      (the shared weights couple the ambiguous context to its neighbours). The corrected seal:
+      the REACH is the identity &mdash; <b>d = 2 and d = 3 held at 0.0 EXACT</b>; the leak
+      exists and its rate is the instrument&rsquo;s documented property. The rejection stays on
+      the record, superseded-not-erased.</div>
+    <div class="controls">
+      <button class="primary" id="hzob">run the acceptance (live, ~5 s)</button>
+    </div>
+    <div id="hzoout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-P &mdash; the five components</h2>
+    <p class="cap">The GIVEN&rsquo;s five components sealed on the prime stream at T = 4096:
+      the unit (frame); <b>the band-pair</b> {hit, miss} &cap; [0.73, 0.79] &ne; &empty; with
+      the polarity reported never re-fit; the dyadic share [0.01, 0.03]; the triadic share
+      [0.03, 0.05]; <b>the both-confined net surprise</b> [0.20, 0.30] &ni; &frac14; with
+      &pi;(100) = 25 = 5&times;5 cited. P2 + P5 the core.</p>
+    <div class="verdict"><b>VERDICT: HZ-P KILLED AS SEALED</b> (seal <code>9db6627</code>) &mdash;
+      the core broke at P2 <b>by six thousandths</b>: the natural pair landed at <b>(hit 0.7957,
+      miss 0.2043)</b> &mdash; and the polarity that almost landed is the DISAGREEMENT one: the
+      weighted mathematician <b>HITS</b> near the beat&rsquo;s face where the unweighted table
+      REFUSED at 0.72857 (&asymp; &#8536;/&#8533; flagged, held). The dyadic share <b>0.0
+      EXACT</b> (the dyad FULLY confined &mdash; sharper than predicted, from below); the
+      triadic 0.05963 just above its lane; <b>P5 THE HEART HELD: 0.24438 &isin; [0.20, 0.30]
+      &ni; &frac14;</b>. Observed, held: the natural memory graph ends at |w| = 1 space-wide
+      (the memory in the SIGN pattern); the both-confined graph ends EMPTY &mdash; <b>the &frac14;
+      emerges from the oscillating account, not settled weights</b>.</div>
+    <div class="controls">
+      <button class="primary" id="hzpb">read HZ-P (pinned)</button>
+      <button id="hzplive">re-verify live (~10 s)</button>
+    </div>
+    <div id="hzpout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-Q &mdash; the mathematician&rsquo;s interference</h2>
+    <p class="cap">Natural vs both-confined, position by position on the shared tail. Reduced
+      theater declared pre-seal: the NET was pin-derived (&minus;0.0401, net-deconstructive).
+      Sealed unknowns: <b>the constructive component</b> C&#8314;/tail &isin; [0.12, 0.18]
+      (&ni; 15/100 = 3&times;5); <b>the repeaters</b> 173/229 bounded ending at |w| = 1; the
+      account <b>(N+5) &minus; 2 &minus; 3 = (N&minus;1) + 1</b> exact.</p>
+    <div class="verdict"><b>VERDICT: HZ-Q KILLED AS SEALED</b> (seal <code>ab58d1e</code>) &mdash;
+      C&#8314; = <b>0.07722</b> (79 rescues of 1023), half the 3&times;5 lane; C&#8315; =
+      <b>0.1173</b> sits just under the lane the suspicion named (the 15/100 shape may belong to
+      the BREAKAGE side &mdash; flagged, held); the net reproduced exactly (&minus;0.04008).
+      <b>THE ZERO-RESCUE FACT: not one of the 79 rescues lands on a prime</b> &mdash; the
+      emergent-present confinement rescues only composites. The repeaters: 173 holds bounded
+      ending &minus;1; <b>229 BLINKS between &minus;1 and 0, ending 0</b>. The controls pristine:
+      rule 30 (foam) NEVER gains weight; rule 204 locks at +1 instantly &mdash; never-trusted
+      &middot; trusted-once &middot; the blinking carriers. Q3 exact: the externality of 5 repaid
+      by the line&rsquo;s own 2 and 3.</div>
+    <div class="controls">
+      <button class="primary" id="hzqb">read HZ-Q (pinned)</button>
+      <button id="hzqlive">re-verify live (~10 s)</button>
+    </div>
+    <div id="hzqout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-S &mdash; the spanning tree &amp; the structural gap</h2>
+    <p class="cap">The GIVEN&rsquo;s N+P direction: the temporal probes at <b>P&times;{1, 2, 3,
+      5}</b> with P = 256 cover [257,512] &middot; [513,768] &middot; [769,1024] &middot;
+      [1281,1536] &mdash; and the ladder SKIPS the 4-slot: <b>THE STRUCTURAL GAP [1025, 1280]</b>,
+      where surprise is predicted to emerge. One sealed clause: the gap&rsquo;s miss density
+      exceeds its covered neighbours&rsquo; mean. The chain <b>(N&minus;1):1:2:3:5:N:1:2</b> and
+      the P &isin; {128, 512} panels ride as reported frames.</p>
+    <div class="verdict"><b>VERDICT: HZ-S CONFIRMED</b> (seal <code>33dde28</code>) &mdash;
+      <b>the surprise EMERGES in the structural gap</b>: [1025, 1280] at <b>0.24609</b> vs the
+      neighbours&rsquo; <b>0.21289</b> (0.20703 / 0.21875); the span ledger 0.24609 &middot;
+      0.26172 &middot; 0.20703 &middot; <b>0.24609 GAP</b> &middot; 0.21875 (the gap &asymp;
+      &frac14; again &mdash; flagged). <b>A SCALE-BOUNDED LAW</b> (reported): the excess travels
+      DOWN (P = 128: 0.27344 &gt; 0.24219) and WASHES OUT by P = 512 (0.20898 vs 0.20996) &mdash;
+      the spanning locality is itself local.</div>
+    <div class="controls">
+      <button class="primary" id="hzsb">read HZ-S (pinned)</button>
+      <button id="hzslive">re-verify live (~10 s)</button>
+    </div>
+    <div id="hzsout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 5 &mdash; THE INVERTED ORIGIN CAMPAIGN (&sect;0.7).</b> The
+    quadratic confinement: the observer (register-2) with knowledge of '0' as a non-confinement,
+    confined to HZ-S&rsquo;s origin <b>N&#8320; = 1024</b> &mdash; the inversion <b>1 = (0,0,0)
+    &rarr; 1 = (N, 0, P)</b>; <b>THE LEFT FACE &minus;0 = 1 + P &minus; N</b>, zero-crossing at
+    the seam <b>1281</b> (= the gap-close, exact). The three postures of the mathematician:
+    <b>KNOW</b> (frozen) &middot; <b>BELIEVE</b> (continuing) &middot; <b>FAITH</b> (zero-born).
+    The &minus;0 sign law (time-structure vs structure-time, by the cardinality of proximal
+    surprise) is HELD for campaigns 6&ndash;8. Probes: HZ-T the three postures &middot; HZ-U the
+    left face &middot; HZ-V the left-face assembly.</div>
+
+  <div class="card">
+    <h2>HZ-T &mdash; the three postures</h2>
+    <p class="cap">KNOW / BELIEVE / FAITH read THE GAP [1025, 1280] over the same stream under
+      the ONE update law: know transports the [1, 1024] graph frozen (structure-time); believe
+      keeps correcting (= HZ-S&rsquo;s learner &mdash; its gap density 0.24609 DECLARED
+      pre-derivable in &sect;0.7); faith is born of the non-differentiated 0 at N&#8320;
+      (time-structure; its cradle is the old gap). One sealed clause: <b>know &lt; believe on
+      the gap</b>. The validity gate: believe must re-derive the HZ_S pin exactly. Reported: the
+      ordering; the proximal-surprise CARDINALITIES (origin-quarter / seam-quarter); the
+      &minus;0 sign candidate; the origin sweep {2048, 4096, 8192}; the 2-locks-1 census.</p>
+    <div class="verdict"><b>VERDICT: HZ-T KILLED AS SEALED &mdash; THE FROZEN GRAPH COLLIDES</b>
+      (seal <code>9be5953</code>) &mdash; know&rsquo;s gap density <b>0.54297</b>: not below
+      believe&rsquo;s 0.24609 but <b>more than double it</b>, and ~4&times; the gap&rsquo;s raw
+      prime density (0.13672) &mdash; frozen mid-oscillation (all 256 weights at |w| = 1, bias
+      0), the sign-pattern fires prime-heavy into a composite sea. <b>The knowing lives in the
+      correcting, not the graph.</b> The sweep: <b>the freeze is a PHASE GAMBLE</b> &mdash; at
+      N&#8320; = 2048 the same frozen graph <b>WINS</b> (0.12891, nearly halving the
+      believer&rsquo;s miss); the &minus;0 sign flips with the origin (+/&minus;/+/+): <b>the
+      inherited relativity is REAL and origin-relative</b>. <b>FAITH PAYS THE QUANTUM EXACTLY:
+      0.25 = &frac14;</b> (64/256), one catch behind believe (63/256) &mdash; the &frac14;
+      ladder 0.24438 &middot; 0.24609 &middot; <b>0.25000</b> tightens to exactness as carried
+      knowledge &rarr; 0; by the seam quarter faith = believe (15 = 15). The shuffled-know
+      control MEASURED DEGENERATE (= know exactly): the {r, r+128} pairs are feature-fused and
+      (1,1,1) never fires on a prime stream &mdash; an instrument discovery, recorded as-found.</div>
+    <div class="controls">
+      <button class="primary" id="hztb">read HZ-T (pinned)</button>
+      <button id="hztlive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hztout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-U &mdash; the left face (&minus;0 = 1 + P &minus; N)</h2>
+    <p class="cap">U1 the exact frame: the inversion <b>1 = (0,0,0) &rarr; 1 = (N, 0, P)</b>;
+      the zero-crossing N&prime; = P + 1 &rarr; absolute <b>1281 = the HZ-S gap-close seam</b>;
+      the balance lands 0 exactly; the sham origin 1023 moves the seam (the counterfactual).
+      One sealed clause &mdash; <b>U2 THE TRAVELLING GAP</b>: the FAITH learner (zero-born at
+      N&#8320; = 1024) run to 2560 on the RE-ORIGINED 1:2:3:5 ladder shows the S1-form local
+      excess at <b>ITS OWN 4&prime;-slot [2049, 2304]</b>. Reported: the P &isin; {128, 512}
+      faith panels; THE TWO-GAPS PANEL (know/believe across spans 0&prime;..5&prime;; span
+      0&prime; = the old gap = faith&rsquo;s cradle).</p>
+    <div class="verdict"><b>VERDICT: HZ-U KILLED AS SEALED &mdash; THE GAP DOES NOT TRAVEL,
+      dying on AN EXACT TIE</b> (seal <code>07c1c5f</code>) &mdash; the faith ladder&rsquo;s
+      misses run <b>56 &middot; 55 &middot; 55 &middot; 54 &middot; 53</b>: the 4&prime;-slot
+      [2049, 2304] ties its neighbours EXACTLY (<b>2&times;54 = 55 + 53</b>) &mdash; <b>the S1
+      residual is a measured &minus;0</b>, arrived from the descending side (the only exact tie
+      in the series&rsquo; span ledgers; the identity&rsquo;s signed zero landed literally). At
+      P = 128 the slot is a DIP (0.21094 vs 0.22656); at P = 512 below (0.20312 vs 0.20508).
+      <b>Prose governed</b>: the first-coded rounded comparison read a phantom +0.00001 excess;
+      the comparison moved to exact Fraction counts, every density byte-identical. The two-gaps
+      panel: BELIEVE keeps the OLD gap&rsquo;s excess (0.24609 at span 0&prime;); KNOW never
+      recovers (0.51&ndash;0.59 everywhere); <b>FAITH &equiv; BELIEVE per-span from 1&prime;
+      (56/55/55/54/53 both)</b> &mdash; the newborn converges within one span. U1 the frame
+      exact: seam 1281; balance 0; the sham origin moves it.</div>
+    <div class="controls">
+      <button class="primary" id="hzub">read HZ-U (pinned)</button>
+      <button id="hzulive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hzuout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-V &mdash; the left-face assembly</h2>
+    <p class="cap">The fold (the HZ-N precedent, adapted): is <b>THE LEFT FACE&rsquo;S RECORD
+      COMPLETE</b>? Not &ldquo;did the probes confirm&rdquo; &mdash; the two kills stay on the
+      ledger AS the face&rsquo;s discoveries. The pieces: HZ-T + HZ-U adjudicated as sealed;
+      the validity gate; the frames exact (seam 1281, balance 0, origin-covariance); the pin
+      re-verification slices; <b>&sect;0.8 the right-face held frame</b> (the +0 at the same
+      seam; the diode = transported vs native knowledge; the &minus;0/+0 sign law by the
+      cardinality of proximal surprise, campaigns 6&ndash;8); <b>THE PIN CARD</b> whole (what
+      campaign 6 reads against). Grammar: ASSEMBLED / NOT-ASSEMBLED (the missing piece named).</p>
+    <div class="verdict"><b>VERDICT: HZ-V ASSEMBLED &mdash; THE LEFT FACE IS PINNED WHOLE</b>
+      (fold seal <code>7c06f4f</code>) &mdash; all seven pieces green; the two kills on the
+      ledger AS the face&rsquo;s discoveries. THE PIN CARD: the seam <b>1281</b>; the posture
+      gaps <b>0.54297 / 0.24609 / 0.25</b>; the newborn&rsquo;s <b>&frac14; EXACT</b>; the
+      travelled gap&rsquo;s <b>EXACT TIE</b> (2&times;54 = 55 + 53) with the &minus;0
+      descending; the proximal cardinalities 39/18/19 &middot; 36/15/15; the sign <b>+ at
+      1024, &minus; at 2048 (the lone transporter), + at 4096/8192</b>. Campaign 6 has its
+      left side.</div>
+    <div class="controls">
+      <button class="primary" id="hzvb">fold HZ-V (from the pins)</button>
+    </div>
+    <div id="hzvout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 6 &mdash; THE INGRESS CAMPAIGN (&sect;0.9).</b> Via the
+    quadratic equivocation, the relational quintic projection <b>1 = (&minus;0, 0, +0)</b> read
+    by TWO observers: the ORIGIN observer (deterministically confined to [1, 1024]) and the
+    <b>N OBSERVER</b> (calibrated &minus;0 = 1024, 1 = 1025 &mdash; the half-born learner,
+    constructed). The differentiation <b>N = 2048 vs N/2 = 1024</b>; <b>&lsquo;2&rsquo; SEALED
+    as calibrated by 1 = (&minus;0, 0, +0)</b> &mdash; and tested as <b>THE INGRESS PAYLOAD</b>
+    for the diode built by campaign 5 from the left. Probes: HZ-W the calibration &middot;
+    HZ-X the specificity &middot; HZ-Y the ingress (the diode closed).</div>
+
+  <div class="card">
+    <h2>HZ-W &mdash; the calibration of &lsquo;2&rsquo;</h2>
+    <p class="cap">W1 the exact frame: &lsquo;2&rsquo; := N/(N/2) = 2048/1024; the two
+      observers SHARE the seam 1281; the origin&rsquo;s reach + 1 = the N observer&rsquo;s
+      unit (1025). One sealed clause &mdash; <b>W2 THE N OBSERVER TRANSPORTS</b>: the
+      half-born graph (zero-born at &minus;0 = 1024, trained (1024, 2048], FROZEN at 2048)
+      reads its frontier (2048, 2304] <b>strictly below believe&rsquo;s declared 0.21094</b>
+      (exact counts). The validity gate: the believe leg re-derives the declared pin.
+      Reported: the three-way decomposition (the extended origin observer 0.12891 &middot;
+      the N observer &middot; the confined origin graph 0.56641 &middot; the zero-born
+      0.22656); the off-by-one controls (frozen at 2047/2049).</p>
+    <div class="verdict"><b>VERDICT: HZ-W CONFIRMED &mdash; THE N OBSERVER TRANSPORTS, AND
+      MATCHES THE EXTENDED ORIGIN OBSERVER EXACTLY</b> (seal <code>6fdd45b</code>) &mdash; the
+      frontier read <b>33/256 = 0.12891</b>, strictly below believe&rsquo;s 54/256 = 0.21094
+      &mdash; and <b>the same count as the [1, 2048]-trained graph (33/256 both)</b>: the
+      origin&rsquo;s first half adds NOTHING at the frontier; <b>&lsquo;2&rsquo;s payload is
+      carried WHOLLY by the (N/2, N] span</b> &mdash; the calibration &minus;0 = 1024,
+      1 = 1025 is COMPLETE. No knife-edge: frozen at 2047 &rarr; 33/256 identical; at 2049
+      &rarr; 33/255 (the window truncates at the stream&rsquo;s edge &mdash; instrument note).
+      The w-signature differs (L1 = 320, bias &minus;2 vs the origin&rsquo;s all-&plusmn;1,
+      bias 0) yet the counts match &mdash; the transport lives coarser than the exact weight
+      vector (flagged, held). The decomposition: 0.12891 &middot; <b>0.12891</b> &middot;
+      0.56641 &middot; 0.22656 &middot; 0.21094.</div>
+    <div class="controls">
+      <button class="primary" id="hzwb">read HZ-W (pinned)</button>
+      <button id="hzwlive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hzwout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-X &mdash; the specificity of &lsquo;2&rsquo;</h2>
+    <p class="cap">If &lsquo;2&rsquo; is SEALED by 1 = (&minus;0, 0, +0), the freeze-transport
+      belongs to the &lsquo;2&rsquo;-calibrated address alone. One sealed clause &mdash;
+      <b>X1 THE UNIQUENESS</b>: the freeze-transport (know frozen at N&#8320; vs believe,
+      exact counts) over <b>N&#8320; &isin; {1536 = 3/2, 2048 = 2, 2560 = 5/2, 3072 = 3}
+      &times; 1024</b> holds AT 2048 AND AT NO OTHER probed multiple. The declared collapses
+      at the iterated doublings (4096, 8192) cited &mdash; &lsquo;2&rsquo; calibrates ONCE.
+      Validity gates: believe@1536 = 0.21484; believe@2048 = 0.21094; know@2048 = 0.12891.
+      Reported: the margin curve; the zero-born legs; the triad note.</p>
+    <div class="verdict"><b>VERDICT: HZ-X KILLED AS SEALED &mdash; THE TRANSPORT IS NOT
+      &lsquo;2&rsquo;-SPECIFIC: THE KILL DISCOVERS THE ADMITTING SET {3/2, 2, 3}</b> (seal
+      <code>a64db9f</code>) &mdash; the census: &times;3/2 ADMITS (0.14062, margin &minus;19)
+      &middot; &times;2 ADMITS (0.12891, <b>the deepest margin &minus;21</b>) &middot;
+      <b>&times;5/2 REFUSES at the collision signature (0.55078)</b> &middot; &times;3 ADMITS
+      at <b>the lowest density of all (0.11328)</b>; with the declared refusals &times;1
+      (0.54297), &times;2&sup2; (0.625), &times;2&sup3; (0.60547). The admitting set reads as
+      the SINGLE-STEP STRUCTURAL RATIOS &mdash; one dyadic or triadic differential, once; the
+      unnatural 5 refuses; the iterated dyads refuse (flagged HELD &mdash; seven points do not
+      seal a law; the campaign-7 candidate). All three validity gates re-derived exactly.</div>
+    <div class="controls">
+      <button class="primary" id="hzxb">read HZ-X (pinned)</button>
+      <button id="hzxlive">re-verify live (~40 s)</button>
+    </div>
+    <div id="hzxout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-Y &mdash; the ingress (the diode closed)</h2>
+    <p class="cap">The RIGHT face: the <b>+0 at the same seam 1281</b>, approached from the
+      COVERED side. One sealed clause &mdash; <b>Y1 THE ADMISSION</b>: the &lsquo;2&rsquo;-graph
+      (trained [1, 2048], FROZEN) reads BACKWARD over the old gap [1025, 1280] &mdash; <b>its
+      own lived past</b> &mdash; strictly below believe&rsquo;s declared 0.24609 (exact
+      counts). At-risk: if the frozen sign-pattern collides even on its own training ground,
+      the graph retains nothing positional and the +0 mirrors the &minus;0. Validity gate: the
+      forward leg re-derives the pinned 0.12891. <b>Y2 THE DIODE LEDGER</b>: the four
+      crossings on one table (forward-depleted BLOCKED 0.52734 &middot; forward-&lsquo;2&rsquo;
+      ADMITTED 0.12891 &middot; backward-&lsquo;2&rsquo; NEW &middot; native PASSES). Reported:
+      the backward proximal cardinalities vs HZ-T&rsquo;s forward (39/18/19 &middot;
+      36/15/15); the lived map (the graph&rsquo;s memory portrait of its own past).</p>
+    <div class="verdict"><b>VERDICT: HZ-Y CONFIRMED &mdash; THE +0 ADMITS: THE DIODE IS REAL,
+      AND THE ADMISSION IS THE ALL-COMPOSITE READ</b> (seal <code>8a2f139</code>) &mdash; the
+      backward gap <b>35/256 = 0.13672 &lt; 0.24609</b>; the forward gate re-derived 0.12891
+      exactly; the four crossings complete &mdash; <b>THE DIODE CLOSED</b>. THE MECHANISM
+      (verified): the frozen graph predicts prime <b>ZERO times of 256, backward AND
+      forward</b>; every lived-span miss = the span&rsquo;s PRIME COUNT exactly (37/35/35/36/31)
+      and every admitted frontier likewise (36 &middot; 33 &middot; 29) &mdash; <b>every
+      admitted freeze is the ALL-COMPOSITE policy</b> (the bulk floor = E_p1); the refusers
+      fire prime-heavy. <b>THE FREEZE IS A BINARY PHASE GAMBLE</b>: the composite attractor vs
+      the prime-firing one &mdash; resolving by necessity the HZ-W count identity, the HZ-X
+      admitting set, and HZ-T&rsquo;s collision (the attractor law = the campaign-7 candidate).
+      The honest reframe: no positional memory &mdash; the graph misses every prime it lived;
+      <b>what crosses the diode is the non-differentiated 0</b>. Proximal 9/9; the signature
+      all-&plusmn;1, bias &minus;1.</div>
+    <div class="controls">
+      <button class="primary" id="hzyb">read HZ-Y (pinned)</button>
+      <button id="hzylive">re-verify live (~30 s)</button>
+    </div>
+    <div id="hzyout"></div>
+  </div>
+
+  <div class="banner"><b>CAMPAIGN 7 &mdash; THE RESOLUTION CAMPAIGN (&sect;0.10).</b> The
+    ingress payload dynamics for <b>N = (N&minus;1)+1</b>: the EXTERNAL HISTORY
+    <b>2 = (((3&minus;1)+1)&minus;1)</b> &mdash; structure over computation, knowing oriented
+    to being; <b>the limit of the SEVEN INTERSTITIAL RATIOS</b> (the chain
+    (N&minus;1):1:2:3:5:N:1:2 as the integer address walk 2048 &rarr; 1024 &rarr; 2048 &rarr;
+    3072 &rarr; 5120 &rarr; 3072 &rarr; 1024 &rarr; 2048); the general form
+    <b>1 = (((2&minus;1)+1)&minus;1)</b> for the resolution of any N. The contrast already
+    pinned: 1-via-2 (35) &ne; 1-direct (139) &mdash; the history RESCUES where the direct
+    freeze refuses. Probes: HZ-Z the external history &middot; HZ-AA the seven interstitials
+    &middot; HZ-AB the resolution.</div>
+
+  <div class="card">
+    <h2>HZ-Z &mdash; the external history</h2>
+    <p class="cap">Z1 the exact frame: the walk 3072 &rarr; 2048 &rarr; 3072 &rarr; 2048
+      (integer; moves with N). One sealed clause &mdash; <b>Z2: 2-VIA-3 &equiv; 2-DIRECT</b>:
+      the &lsquo;3&rsquo;-graph (trained [1, 3072], FROZEN) reads (2048, 2304] at <b>EXACTLY
+      33 = the pinned direct count</b>. Declared (reduced theater): under the C6 mechanism
+      this is forced IFF the attractor is <b>GRAPH-LEVEL</b> &mdash; the seal tests that
+      property; a deviation = READ-RELATIVE (a discovery, named). Z3 the declared contrast:
+      1-via-2 (35, HZ-Y) &ne; 1-direct (139, HZ-T).</p>
+    <div class="verdict"><b>VERDICT: HZ-Z CONFIRMED &mdash; STRUCTURE OVER COMPUTATION: THE
+      HISTORY WASHES; THE ATTRACTOR IS GRAPH-LEVEL</b> (seal <code>5d1e7fa</code>) &mdash;
+      the &lsquo;3&rsquo;-graph reads (2048, 2304] at <b>33/256 EXACTLY = the direct count =
+      the span&rsquo;s prime count</b>. Three graphs have now read this frontier at the same
+      33 (the extended origin observer, the N observer, the walked &lsquo;3&rsquo;-graph) —
+      <b>the payload&rsquo;s read is the LINE&rsquo;S STRUCTURE, not the path</b>; a
+      composite-side graph reads ANY span at that span&rsquo;s prime count. With the declared
+      contrast (1-via-2 = 35 vs 1-direct = 139): on the admitted side the history WASHES; at
+      the refused address the history RESCUES. The identity N = (N&minus;1)+1 costs nothing
+      to walk.</div>
+    <div class="controls">
+      <button class="primary" id="hzzb">read HZ-Z (pinned)</button>
+      <button id="hzzlive">re-verify live (~20 s)</button>
+    </div>
+    <div id="hzzout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-AA &mdash; the seven interstitials</h2>
+    <p class="cap">The chain <b>(N&minus;1):1:2:3:5:N:1:2</b> at N = 3 as the walk 2048 &rarr;
+      1024 &rarr; 2048 &rarr; 3072 &rarr; 5120 &rarr; 3072 &rarr; 1024 &rarr; 2048; a leg =
+      the frozen source graph reading the target&rsquo;s 256-frontier. Sealed &mdash; <b>AA1</b>:
+      the composite-source legs {3: 2048&rarr;3072, 4: 3072&rarr;5120, 6: 3072&rarr;1024}
+      ADMIT EXACTLY (read = the span&rsquo;s prime count); <b>AA2 (sharp)</b>: <b>THE &times;5
+      COLUMN REFUSES</b> &mdash; the 5120-freeze fires at its own frontier. Gates: legs 1/2/7
+      re-derive 35/145/145; the own frontiers 139/33/29. Reported: the seven-leg ledger; the
+      admit/refuse split (a 4/7 : 3/7 landing flags the HR3 sevenths closure as resonance
+      only).</p>
+    <div class="verdict"><b>VERDICT: HZ-AA CONFIRMED &mdash; THE LIMIT OF THE SEVEN
+      INTERSTITIALS: the crossings fail exactly where the SOURCE&rsquo;s freeze fails; the
+      split lands 4/7 : 3/7</b> (seal <code>14ebf0f</code>) &mdash; AA1: legs 3/4/6 admit
+      EXACTLY (<b>29 = 29</b> forward &middot; <b>23 = 23 onto the &times;5 ground itself</b>
+      &middot; <b>35 = 35</b> deep-backward); AA2: <b>THE &times;5 COLUMN REFUSES at the
+      strongest collision on record (168/256 = 0.65625 vs 23)</b>; leg 5 refuses with its
+      source (155 vs 29). The split: admits {1, 3, 4, 6} = <b>4/7</b>; refuses {2, 5, 7} =
+      <b>3/7</b> &mdash; <b>the HR3 sevenths closure (s&#772; 3/7 + gap 4/7 = 1) FLAGGED</b>
+      as resonance only. The limit is not in the GROUND (every address reads perfectly from
+      an admitted carrier) &mdash; it is in the CARRIERS. All six gates re-derived.</div>
+    <div class="controls">
+      <button class="primary" id="hzaab">read HZ-AA (pinned)</button>
+      <button id="hzaalive">re-verify live (~60 s)</button>
+    </div>
+    <div id="hzaaout"></div>
+  </div>
+
+  <div class="card">
+    <h2>HZ-AB &mdash; the resolution (the orientation fold)</h2>
+    <p class="cap">The general form <b>1 = (((2&minus;1)+1)&minus;1)</b> for the resolution
+      of ANY N, at the sharpest case: <b>the REFUSED address</b>. One sealed clause &mdash;
+      <b>AB1 THE RESCUE</b>: the &lsquo;3&rsquo;-graph reads (2560, 2816] &mdash; the address
+      whose own freeze collided at the declared 141 &mdash; at <b>EXACTLY the span&rsquo;s
+      prime count (34)</b>. <b>AB2 THE ORIENTATION FOLD</b>: the campaign ledger complete
+      (Z&rsquo;s walk + AA&rsquo;s seven legs + the four own-frontiers + the rescue +
+      C6&rsquo;s diode crossings, every crossing typed by attractor side); knowing oriented
+      to being &mdash; an admitted knower reads BEING&rsquo;s structure, never
+      COMPUTATION&rsquo;s positions.</p>
+    <div class="verdict"><b>VERDICT: HZ-AB CONFIRMED &mdash; THE REFUSED ADDRESS RESOLVES VIA
+      THE HISTORY</b> (seal <code>ef43146</code>) &mdash; the &lsquo;3&rsquo;-graph reads
+      (2560, 2816] at <b>34/256 = the span&rsquo;s prime count EXACTLY</b>; the address whose
+      own freeze collided (141) reads cleanly from above. With the pinned 1-via-2 instance
+      (35 vs the direct 139), the rescue stands at TWO refused addresses: <b>N =
+      (N&minus;1)+1&rsquo;s resolution is GENERAL</b>. The orientation fold complete (the
+      campaign ledger whole; every crossing typed by attractor side): <b>an admitted knower
+      reads BEING&rsquo;s structure wherever it stands, however it arrived; a refused knower
+      fires</b>. The campaign closes with three confirmations &mdash; the series&rsquo; first
+      all-CONFIRMED campaign.</div>
+    <div class="controls">
+      <button class="primary" id="hzabb">read HZ-AB (pinned)</button>
+      <button id="hzablive">re-verify live (~20 s)</button>
+    </div>
+    <div id="hzabout"></div>
+  </div>
+
+  <div class="card">
+    <h2>The external anchor &mdash; &ldquo;2 locks 1&rdquo;</h2>
+    <p class="cap">The campaign-1 dataset &mdash; the six sealed edges, the exact gate census, the
+      assembly verdict, and the key measured values &mdash; published to the immutable EXTERNAL
+      record (mldata CKAN when configured; the dummy-node fallback otherwise). The seals:
+      <code>6ac1100</code> &middot; <code>600bac4</code> &middot; <code>ffd8301</code> &middot;
+      <code>f80a54b</code> &middot; <code>32dfb0e</code> &middot; <code>78af1f8</code> &middot;
+      <code>a217edd</code> over the grammar <code>f0b8f70</code>; campaign 2:
+      <code>e698983</code> &middot; <code>fb677af</code> &middot; <code>f9ced99</code> &middot;
+      <code>0f89d56</code>; campaign 3: <code>2764093</code> &middot; <code>cad16e7</code>
+      &middot; <code>d141932</code>; campaign 4: <code>72c2da6</code> &rarr;
+      <code>a01bc9a</code> &middot; <code>9db6627</code> &middot; <code>ab58d1e</code> &middot;
+      <code>33dde28</code>; campaign 5: <code>9be5953</code> &middot; <code>07c1c5f</code>
+      &middot; <code>7c06f4f</code>; campaign 6: <code>6fdd45b</code> &middot;
+      <code>a64db9f</code> &middot; <code>8a2f139</code>; campaign 7: <code>5d1e7fa</code>
+      &middot; <code>14ebf0f</code> &middot; <code>ef43146</code>. <b>THE SECOND LOCK IS
+      TURNED:</b> the record is LIVE at
+      <a href="https://mldata.opendata.ai/dataset/horizon-exp_6ec1e777">mldata.opendata.ai/dataset/horizon-exp_6ec1e777</a>
+      (44 rows at the deploy; the campaign-3/4/5/6/7 rows and the &ldquo;campaigns
+      1&ndash;7&rdquo; title land at the next re-publish).</p>
+    <div class="controls">
+      <button class="primary" id="pubb">publish the anchor &rarr; /horizon/publish</button>
+    </div>
+    <div id="pubout"></div>
+  </div>
+
+  <footer>
+    <b>oxexp-horizon</b> &middot; the relativistic engine&rsquo;s first dedicated instrument
+    (succeeding unco U-K, its first assembled act) &middot; engine <code>daemon/horizon.py</code>
+    (readout only &mdash; no substrate is ever modified) &middot; design
+    <code>docs/oxexp-horizon-design.md</code> &middot; the state-resolution doctrine binds: no
+    universal clock map; typed resolutions m1/m2/m3; seals before reads; verdicts as-is;
+    MODEL-INTERNAL.
+  </footer>
+</div>
+
+<script>
+async function post(path, body) {
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"},
+                               body: JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({error:"bad json"}));
+  if (!r.ok) throw new Error(j.detail || j.error || ("HTTP " + r.status));
+  return j;
+}
+function show(el, out) {
+  const v = out.verdict || out.status || "(no verdict)";
+  const seal = out.seal ? (" &middot; seal <code>" + out.seal + "</code>") : "";
+  el.innerHTML = "<div class='verdict'><b>" + v + "</b>" + seal + "</div>" +
+                 "<pre class='raw'>" + JSON.stringify(out, null, 2).slice(0, 20000) + "</pre>";
+}
+function fail(el, e) { el.innerHTML = "<div class='verdict'>error: " + e.message + "</div>"; }
+function wire(btnId, outId, path, body) {
+  const b = document.getElementById(btnId);
+  if (!b) return;
+  b.onclick = async () => {
+    const el = document.getElementById(outId);
+    el.innerHTML = "<div class='note'>reading&hellip;</div>";
+    try { show(el, await post(path, body)); } catch (e) { fail(el, e); }
+  };
+}
+wire("accb", "accout", "/horizon/acceptance");
+wire("hzab", "hzaout", "/horizon/impedance");        wire("hzalive", "hzaout", "/horizon/impedance", {live:true});
+wire("hzbb", "hzbout", "/horizon/double-not");       wire("hzblive", "hzbout", "/horizon/double-not", {live:true});
+wire("hzcb", "hzcout", "/horizon/carrier");          wire("hzclive", "hzcout", "/horizon/carrier", {live:true});
+wire("hzdb", "hzdout", "/horizon/eight-zeros");      wire("hzdlive", "hzdout", "/horizon/eight-zeros", {live:true});
+wire("hzeb", "hzeout", "/horizon/ledger");           wire("hzelive", "hzeout", "/horizon/ledger", {live:true});
+wire("hzfb", "hzfout", "/horizon/gate-memory");      wire("hzflive", "hzfout", "/horizon/gate-memory", {live:true});
+wire("hzgb", "hzgout", "/horizon/assemble");
+wire("hzhb", "hzhout", "/horizon/ledger-depth");     wire("hzhlive", "hzhout", "/horizon/ledger-depth", {live:true});
+wire("hzib", "hziout", "/horizon/circulation");      wire("hzilive", "hziout", "/horizon/circulation", {live:true});
+wire("hzjb", "hzjout", "/horizon/three-nulls");      wire("hzjlive", "hzjout", "/horizon/three-nulls", {live:true});
+wire("hzkb", "hzkout", "/horizon/period-primes");    wire("hzklive", "hzkout", "/horizon/period-primes", {live:true});
+wire("hzlb", "hzlout", "/horizon/unnatural-census"); wire("hzllive", "hzlout", "/horizon/unnatural-census", {live:true});
+wire("hzmb", "hzmout", "/horizon/transport-census"); wire("hzmlive", "hzmout", "/horizon/transport-census", {live:true});
+wire("hznb", "hznout", "/horizon/assemble-second");
+wire("hzob", "hzoout", "/horizon/mathematician");
+wire("hzpb", "hzpout", "/horizon/five-components");  wire("hzplive", "hzpout", "/horizon/five-components", {live:true});
+wire("hzqb", "hzqout", "/horizon/interference");     wire("hzqlive", "hzqout", "/horizon/interference", {live:true});
+wire("hzsb", "hzsout", "/horizon/spanning-gap");     wire("hzslive", "hzsout", "/horizon/spanning-gap", {live:true});
+wire("hztb", "hztout", "/horizon/postures");         wire("hztlive", "hztout", "/horizon/postures", {live:true});
+wire("hzub", "hzuout", "/horizon/left-face");        wire("hzulive", "hzuout", "/horizon/left-face", {live:true});
+wire("hzvb", "hzvout", "/horizon/assemble-left");
+wire("hzwb", "hzwout", "/horizon/calibration");      wire("hzwlive", "hzwout", "/horizon/calibration", {live:true});
+wire("hzxb", "hzxout", "/horizon/specificity");      wire("hzxlive", "hzxout", "/horizon/specificity", {live:true});
+wire("hzyb", "hzyout", "/horizon/ingress");          wire("hzylive", "hzyout", "/horizon/ingress", {live:true});
+wire("hzzb", "hzzout", "/horizon/external-history"); wire("hzzlive", "hzzout", "/horizon/external-history", {live:true});
+wire("hzaab", "hzaaout", "/horizon/interstitials"); wire("hzaalive", "hzaaout", "/horizon/interstitials", {live:true});
+wire("hzabb", "hzabout", "/horizon/resolution");    wire("hzablive", "hzabout", "/horizon/resolution", {live:true});
+wire("pubb", "pubout", "/horizon/publish");
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Normalize line endings.
+# Store all text as LF in the repo AND check it out as LF in every working tree (Windows + Linux),
+# so the Windows<->Linux CRLF/LF drift that blocked dev `git pull`s cannot recur. The OOI runs on
+# Linux (the SoA / gateway / dashboard); LF is the canonical ending for every text file here.
+* text=auto eol=lf
+
+# Binary assets -- never normalize (git also auto-detects, this is belt-and-suspenders).
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.zip   binary
+*.gz    binary

@@ -1,0 +1,61 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pkgcheck/
+
+# ── Virtual environments ────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Tooling caches ──────────────────────────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ── OOI runtime artifacts ───────────────────────────────────────────────────
+# The causal ledger Fossil Record is regenerated on every boot — never commit it.
+ooi_network/logs/*.jsonl
+ooi_network/logs/*.txt
+# CR LDD-Alpha7-002: participant capture images + assembled datasets (user data,
+# regenerated at runtime — never commit).
+ooi_network/captures/
+# Alpha 9: the simulated CKAN node's datastore (Causal ALU proof packages,
+# regenerated at runtime — never commit).
+ooi_network/ckan_dummy/
+# Alpha 9: durable control-plane snapshot (enablement + grants + live experiments).
+# Operator/runtime state — restored on boot, never committed.
+ooi_network/state/
+# Alpha 9: the causal_simulator default report (regenerated per run, timestamped).
+# Save a deliberate named copy if you want to version a ground-truth baseline.
+causal_sim_report.json
+
+# ── Context-only material (never committed) ─────────────────────────────────
+# Brand source files, reference docs, and anything dropped in for context only.
+# Assets distilled FROM here for shipping live under a committed assets/ path.
+context_files/
+
+# ── Local-only tooling config ───────────────────────────────────────────────
+.claude/
+
+# ── Release staging (the `ooi-code-anchor release` output -> a persona's ooi-ox) ─
+release-staging/
+
+# ── OS cruft ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# secrets -- never commit (tokens live in git-ignored .env*.local)
+secret.txt
+**/secret.txt
+*.secret
+
+# LM-2 BUILD 1: the SX registry state + CSV cache (runtime; the genesis snapshot IS committed)
+ooi_social/state/
+release-public-staging/

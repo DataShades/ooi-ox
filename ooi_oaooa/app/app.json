@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "OaOooa",
+    "slug": "ooi-oaooa",
+    "owner": "ooi-oaooa",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.opendata.oaooa",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "ai.opendata.oaooa",
+      "adaptiveIcon": {
+        "backgroundColor": "#15100c",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "96f5378f-b0c0-4458-b6f3-552e86ccc2d8"
+      }
+    }
+  }
+}

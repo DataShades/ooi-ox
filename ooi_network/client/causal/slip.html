@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Slip</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 820px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:760px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    .controls input[type=range]{ accent-color:var(--ooi-accent); width:120px; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    button:disabled { opacity:.5; cursor:default; }
+    .legend { display:flex; flex-wrap:wrap; gap:13px; font-size:11px; color:var(--ooi-muted); margin:6px 0 4px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .ln { width:15px; border-top:3px solid; display:inline-block; }
+    .ld { width:15px; border-top:3px dashed; display:inline-block; }
+    .dt { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .stat { display:inline-block; } .stat b { color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:46px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    select.num { width:auto; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                 border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .grid21 { display:grid; grid-template-columns:repeat(21, 1fr); gap:2px; max-width:520px; }
+    .cell { aspect-ratio:1; background:var(--ooi-surface-2); border:1px solid var(--ooi-border-2); border-radius:2px; }
+    .cell.lo { background:#6ee7b7; border-color:#6ee7b7; }
+    .cell.lr { background:#fde68a; border-color:#fde68a; }
+    .sw2 { width:11px; height:11px; border-radius:2px; display:inline-block; }
+    .illus { display:flex; gap:14px; flex-wrap:wrap; }
+    .mode { flex:1; min-width:240px; background:var(--ooi-surface-2); border:1px solid var(--ooi-border-2);
+            border-radius:8px; padding:12px; }
+    .mode h3 { font-size:13px; margin:0 0 6px; color:var(--ooi-text); }
+    .tag { font-size:10px; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:10px;
+           border:1px solid var(--ooi-border); color:var(--ooi-muted); font-weight:400; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Slip</h1>
+    <div class="sub">oxexp-slip · figure-2 dynamical reading</div>
+  </header>
+
+  <div class="card">
+    <h2>A (real triadic) vs B (dyadic bus line)</h2>
+    <p class="cap">Two points leave the origin at the same speed. A's triadic loop is shorter than B's
+      <code>(11.5, 0.5)</code> bus line, so each lap the slip <code>T&minus;D</code> walks B's phase back;
+      B's bus line runs <i>through</i> the prime mask, so it dwells there and is caught repeatedly — the
+      resonant reading of the corrected geometry.</p>
+    <div class="legend">
+      <span><span class="ln" style="border-color:#6ee7b7"></span>A · triadic (real)</span>
+      <span><span class="ld" style="border-color:#c8a96a"></span>B · dyadic bus (11.5, 0.5)</span>
+      <span><span class="ln" style="border-color:#7F77DD"></span>prime mask</span>
+      <span><span class="dt" style="background:#fde68a"></span>catch point</span>
+    </div>
+    <canvas id="cv" width="1520" height="420"
+      aria-label="Animation of the slip: triadic loop A and dyadic bus line B at equal speed; B passes through the prime mask."></canvas>
+    <div class="controls">
+      <button id="pp">pause</button>
+      <label class="f">speed <input type="range" id="spd" min="0.5" max="6" step="0.5" value="2.5"></label>
+      <span id="spdt">2.5&times;</span>
+      <span style="flex:1"></span>
+      <span class="stat">A laps <b id="laps">0</b></span>
+      <span class="stat">B drifted <b id="drift">0.0</b> behind</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Run &rarr; record</h2>
+    <p class="cap">Each run computes the figure-2 outcome for these parameters server-side — via the same
+      generator that defines the figure — and records one row to the dataset.</p>
+    <div class="controls">
+      <label class="f">mask
+        <input class="num" id="m0" value="2"><input class="num" id="m1" value="0">
+        <input class="num" id="m2" value="3"><input class="num" id="m3" value="1"></label>
+      <label class="f">yellow
+        <select class="num" id="yellow"><option>construct</option><option>origin</option>
+          <option>apex</option><option>node</option></select></label>
+      <label class="f">laps <input class="num" id="runlaps" placeholder="beat" value="21"></label>
+      <button class="primary" id="run">run &rarr; record</button>
+    </div>
+    <div id="runout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded run (oxexp-slip · local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th class="l">mask</th><th class="l">yellow</th><th>laps</th>
+        <th>T</th><th>D</th><th>slip</th><th>beat</th><th>catches</th><th>1st</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>The 4&times;21 NodeMatrix &mdash; the slip's phase-lock</h2>
+    <p class="cap">The catch laps laid onto the 4&times;21 grid (the NodeMatrix), mask <code>(2,0,3,1)</code>.
+      Over <b>84 laps = one matrix</b> the slip lights <b>8 cells</b> in two clusters — a clean
+      <b>4-per-2&times;21</b> phase-lock.</p>
+    <div class="legend">
+      <span><span class="sw2" style="background:#6ee7b7"></span>out catch</span>
+      <span><span class="sw2" style="background:#fde68a"></span>return catch</span>
+      <span><span class="sw2" style="background:var(--ooi-surface-2);border:1px solid var(--ooi-border-2)"></span>no catch</span>
+    </div>
+    <div id="grid" class="grid21"></div>
+    <div style="overflow-x:auto;margin-top:14px"><table id="sweep"><thead><tr></tr></thead><tbody></tbody></table></div>
+    <div id="feyn" class="note" style="margin-top:10px"></div>
+    <div class="controls"><button class="primary" id="sweepbtn">run the 4&times;21 phase-lock</button>
+      <span id="sweepout" class="note"></span></div>
+    <p class="note" style="margin-top:10px"><b>Literal:</b> 4 catches per 2&times;21 — clean to ~cycle 13, then
+      the beat (45.28) drifts off 2&times;21. <b>Interpretive:</b> the slip phase-locks to the 21-cycle
+      (FIGURE-2's "21-Cycle Phase-Lock Compression", measured); <code>4&times;21 = 84</code> is the coherence
+      window where the readout is integer-clean — an independent route landing on the substrate's NodeMatrix.</p>
+  </div>
+
+  <div class="card">
+    <h2>Illustrative · succession vs spanning &nbsp;<span class="tag">interpretive — changes no data</span></h2>
+    <p class="cap">Two modes of how linearity advances. This view reads the same slip a second way; it does
+      not generate or alter any record.</p>
+    <div class="illus">
+      <div class="mode">
+        <h3>succession &mdash; <code>N = (N&minus;1) + 1</code></h3>
+        <p class="note">A single linearity adds one <i>drifting</i> unit at a time (<code>O + C</code>,
+          pro-causal). It self-certifies its <code>1</code>, so it slips — deterministic only to
+          <b>110</b>, then 22 bits of bifurcation, then <b>rupture at 132</b>.</p>
+      </div>
+      <div class="mode">
+        <h3>spanning &mdash; <code>5 &rarr; 8 &rarr; 13</code></h3>
+        <p class="note">Two linearities lock each other (<code>+ E</code>, the anti-causal return): the
+          increment is the grounded past, ratio <code>&phi;</code>, the <code>5</code> open to ground left or
+          right. The mode that advances <i>past</i> the rupture — the non-linear free zone.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-slip · physics_engine <code>causal_set</code>). The engine reuses
+    <code>figure2_coincidence.py</code>; the dataset is local-first. The §6 speed-of-decoherence <code>c</code>
+    is provisional under the geometry correction — see <code>docs/oxexp-slip-design.md</code>.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  ctx.scale(2,2);
+  var TEAL='#6ee7b7', GOLDB='#c8a96a', PURP='#7F77DD', GOLD='#fde68a', MUTE='#9a8f80';
+  var CW=760, CH=210, padX=44;
+  function D2C(x,y){return [padX+56*x, (CH-30)-56*y];}
+  var A=[[0,0],[5,2],[11,1],[0,0]], B=[[0,0],[11.5,0.5],[0,0]];
+  function segs(loop){var o=[],tot=0;for(var i=0;i<loop.length-1;i++){var p=loop[i],q=loop[i+1];var L=Math.hypot(q[0]-p[0],q[1]-p[1]);o.push({p:p,q:q,L:L,s0:tot});tot+=L;}return {segs:o,len:tot};}
+  var LA=segs(A), LB=segs(B), T=LA.len, Dd=LB.len;
+  function ptAt(L,s){s=s%L.len;for(var i=0;i<L.segs.length;i++){var g=L.segs[i];if(s<=g.s0+g.L){var f=(s-g.s0)/g.L;return [g.p[0]+(g.q[0]-g.p[0])*f, g.p[1]+(g.q[1]-g.p[1])*f];}}return L.segs[L.segs.length-1].q;}
+  function lineD(p,q,color,w,dash){var a=D2C(p[0],p[1]),b=D2C(q[0],q[1]);ctx.beginPath();ctx.setLineDash(dash||[]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);}
+  function loopD(L,color,dash){ctx.beginPath();ctx.setLineDash(dash||[]);for(var i=0;i<L.segs.length;i++){var g=L.segs[i];var a=D2C(g.p[0],g.p[1]),b=D2C(g.q[0],g.q[1]);if(i===0)ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
+  function dotD(x,y,r,color){var c=D2C(x,y);ctx.beginPath();ctx.arc(c[0],c[1],r,0,7);ctx.fillStyle=color;ctx.fill();}
+  var Y=[3.096,1.238], t=0, playing=true, speed=2.5, last=0, UPS=10;
+  function frame(now){
+    if(!last)last=now; var dt=(now-last)/1000; last=now;
+    if(playing) t+=speed*UPS*dt;
+    ctx.clearRect(0,0,CW,CH);
+    lineD([0,0],[12,0],MUTE,1,[]);
+    var bm0=D2C(2,1), bm1=D2C(5,0);
+    ctx.fillStyle='rgba(127,119,221,0.10)'; ctx.fillRect(bm0[0],bm0[1],bm1[0]-bm0[0],bm1[1]-bm0[1]);
+    ctx.strokeStyle=PURP; ctx.lineWidth=1; ctx.setLineDash([4,3]); ctx.strokeRect(bm0[0],bm0[1],bm1[0]-bm0[0],bm1[1]-bm0[1]); ctx.setLineDash([]);
+    loopD(LA,TEAL,[]); loopD(LB,GOLDB,[7,5]);
+    dotD(Y[0],Y[1],3.5,GOLD);
+    var pA=ptAt(LA,t%T), pB=ptAt(LB,t%Dd);
+    lineD(pA,pB,MUTE,1,[3,3]);
+    dotD(pA[0],pA[1],5,TEAL); dotD(pB[0],pB[1],5,GOLDB);
+    ctx.fillStyle=MUTE; ctx.font='12px sans-serif';
+    ctx.fillText('A',D2C(5,2.3)[0]-3,D2C(5,2.3)[1]); ctx.fillText('B',D2C(11.7,0.55)[0],D2C(11.7,0.55)[1]);
+    var laps=Math.floor(t/T);
+    document.getElementById('laps').textContent=laps;
+    document.getElementById('drift').textContent=(laps*(Dd-T)).toFixed(1);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?'pause':'play';};
+  document.getElementById('spd').oninput=function(){speed=parseFloat(this.value);document.getElementById('spdt').textContent=this.value+'×';};
+
+  var runBtn=document.getElementById('run'), runout=document.getElementById('runout');
+  runBtn.onclick=function(){
+    var mask=['m0','m1','m2','m3'].map(function(id){return parseFloat(document.getElementById(id).value);});
+    var body={mask:mask, yellow:document.getElementById('yellow').value};
+    var lp=document.getElementById('runlaps').value;
+    if(lp!=='') body.laps=parseInt(lp,10);
+    runBtn.disabled=true; runout.textContent='running…';
+    fetch('/slip/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var o=res.j.run;
+          runout.innerHTML='recorded seq '+res.j.seq+' — D='+o.d_dyadic+', slip='+o.slip+', beat='+o.beat_laps+
+            ' laps, <b>'+o.coincidences+' catches</b>'+(o.first_catch_lap?(' (first lap '+o.first_catch_lap+')'):'')+'.';
+          load(); }
+      })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/slip/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      (d.runs||[]).slice().reverse().forEach(function(r){
+        var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.mask,'l'); td(r.yellow,'l'); td(r.laps);
+        td(r.t_triadic); td(r.d_dyadic); td(r.slip); td(r.beat_laps); td(r.coincidences);
+        td(r.first_catch_lap);
+        tb.appendChild(tr);
+      });
+    }).catch(function(){});
+  }
+  function renderGrid(laps, legs){
+    var g=document.getElementById('grid'); g.innerHTML='';
+    var by={}; (laps||[]).forEach(function(L,i){by[L]=(legs&&legs[i])||'out';});
+    for(var lap=1; lap<=84; lap++){
+      var d=document.createElement('div');
+      d.className='cell'+(by[lap]?(by[lap]==='out'?' lo':' lr'):'');
+      d.title='lap '+lap+(by[lap]?(' · '+by[lap]+' catch'):'');
+      g.appendChild(d);
+    }
+  }
+  function renderSweep(laps){
+    var L=laps||[], h='<th class="l">laps</th>', r='<td class="l">catches</td>';
+    for(var k=1;k<=8;k++){ var N=21*k; h+='<th>'+N+'</th>'; r+='<td>'+L.filter(function(x){return x<=N;}).length+'</td>'; }
+    document.querySelector('#sweep thead tr').innerHTML=h;
+    document.querySelector('#sweep tbody').innerHTML='<tr>'+r+'</tr>';
+  }
+  function renderFeynman(laps){
+    var L=(laps||[]).slice().sort(function(a,b){return a-b;});
+    function cum(n){return L.filter(function(x){return x<=n;}).length;}
+    var enter=null, exit=null, prev=null;
+    for(var i=0;i<L.length;i++){ if(L[i]<=767) enter=L[i]; if(exit===null && L[i]>767) exit=L[i]; }
+    for(var j=0;j<L.length;j++){ if(enter!==null && L[j]<enter) prev=L[j]; }
+    var html='Feynman region — cumulative catches: 504 → <b>'+cum(504)+
+      '</b> · 756 (=36×21) → <b>'+cum(756)+'</b> · the six 9s 762–767 → <b>'+cum(767)+'</b> (a quiet gap'+
+      (exit?', resuming at lap <b>'+exit+'</b>':'')+'). <span style="opacity:.8">Correlation (interpretive): '+
+      '3×504 = 1512, 2×767 = 1534, Δ = 22 — the 21+1 loop.</span>';
+    if(exit!==null && prev!==null){
+      var span=exit-prev, plat=exit-enter;
+      html+='<br>6×6 epoch — the count holds at its plateau across laps <b>'+enter+'–'+(exit-1)+'</b> ('+plat+
+        ' laps, the six 9s inside), stepping at <b>'+exit+'</b>: the span <b>'+prev+'→'+exit+' = '+span+
+        '</b> = 6×6 = ('+span+'−1)+1. <span style="opacity:.8">The 2D grid as a 1D succession (interpretive).</span>';
+    }
+    document.getElementById('feyn').innerHTML=html;
+  }
+  function runSweep(){
+    var btn=document.getElementById('sweepbtn'); btn.disabled=true;
+    document.getElementById('sweepout').textContent='running 800 laps…';
+    fetch('/slip/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mask:[2,0,3,1],laps:800})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j.run){ var o=j.run; renderGrid(o.catch_laps,o.catch_legs); renderSweep(o.catch_laps); renderFeynman(o.catch_laps);
+          var lit=(o.catch_laps||[]).filter(function(x){return x<=84;}).length;
+          document.getElementById('sweepout').innerHTML='800 laps → '+o.coincidences+' catches; 4&times;21 = 84 lights <b>'+lit+'</b> cells.';
+          load(); }
+        else document.getElementById('sweepout').textContent='error'; })
+      .catch(function(){ document.getElementById('sweepout').textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  }
+  document.getElementById('sweepbtn').onclick=runSweep;
+  renderGrid([],[]); renderSweep([]);
+  document.getElementById('sweepout').textContent='click the button to run the 4x21 phase-lock.';
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Holographic Relativity III — the Rule Space</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; scroll-margin-top:12px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    .sfig { margin:16px 0 24px; }
+    .sfig:last-child { margin-bottom:6px; }
+    .sfig img { width:100%; height:auto; display:block; border:1px solid var(--ooi-border-2);
+                border-radius:8px; background:var(--ooi-bg); }
+    .sfig .sf-cap { font-size:12px; color:var(--ooi-muted); line-height:1.55; margin:0 0 8px; }
+    .sfig .sf-cap b { color:var(--ooi-text); } .sfig .sf-cap .rn { color:var(--ooi-gold); }
+    a.verify { color:var(--ooi-accent); text-decoration:none; white-space:nowrap; font-size:12px; }
+    a.verify:hover { text-decoration:underline; }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:70px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    select { background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; } .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Holographic Relativity III — the Rule Space</h1>
+    <span class="sub">oxexp-rule-space &middot; the 256 agreements</span>
+  </header>
+
+  <div class="card story">
+    <h2>The story, in three renders &mdash; read first, then verify</h2>
+    <p class="cap">Every image here is a <b>readout, not an illustration</b>: each pixel is a bit of the
+      actual evolution, rendered straight from the engine by <code>bin/ooi-render-rule-space.py</code>
+      (stdlib PNG writer over the frozen substrate &mdash; regenerating reproduces the bytes exactly).
+      Each render carries <b>one measured claim</b>, and the instrument panels below <b>verify that claim
+      live on this node</b> &mdash; the narrative first, the evidence one scroll away. Click any render
+      for the full-resolution PNG.</p>
+
+    <figure class="sfig">
+      <p class="sf-cap"><b class="rn">I &middot; The seven arms.</b> Rule 110 settles after &tau; = 498 into
+        a <b>630-tick orbit</b>. Angle is the 84-ring, radius is time, one hue per 90-tick layer. The
+        measured symmetry <code>row(t+90) = rot(row(t), 60)</code> makes each layer the layer beneath it
+        rotated 60 cells, and the ring closure <code>84/gcd(60,84) = 7</code> closes the orbit:
+        <b>630 = 90 &times; 7</b>. The &ldquo;random-looking&rdquo; class-IV orbit is a <b>layered
+        rotation</b> &mdash; the disc is the closure made visible, seven layers screwed around the ring in
+        sevenths. <a class="verify" href="#card-deep">verify: the ether clock &darr;</a></p>
+      <a href="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-seven-arms.png" target="_blank" rel="noopener">
+        <img src="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-seven-arms.png"
+          alt="Rule 110's settled 630-tick orbit rendered in polar coordinates: angle is the 84-cell ring, radius is time, one hue per 90-tick layer; the sevenfold ring closure shows as seven concentric strata of one rotating texture."></a>
+    </figure>
+
+    <figure class="sfig">
+      <p class="sf-cap"><b class="rn">II &middot; The diode.</b> Swap figure and ground in rule 110's truth
+        table and you get <b>rule 137</b> &mdash; <code>complement(110) = 137</code>. Same single seed, same
+        ring, time flowing left&rarr;right: 110 (teal), 137 (coral), their XOR (gold). The conjugacy
+        <code>run(137, ~s) = ~run(110, s)</code> checks bit-exact, and the differential settles at density
+        <b>4/7</b> &mdash; the complement of 110's measured change rate <code>s&#772; = 3/7</code>:
+        <b>figure and ground partition the sevenths</b> (3/7 + 4/7 = 1), the same sevenths as the orbit
+        closure. <a class="verify" href="#card-dio">verify: the diode panel &darr;</a></p>
+      <a href="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-diode.png" target="_blank" rel="noopener">
+        <img src="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-diode.png"
+          alt="Three horizontal spacetime bands from the same seed, time flowing left to right: rule 110 in teal, rule 137 in coral, and their XOR differential in gold."></a>
+    </figure>
+
+    <figure class="sfig">
+      <p class="sf-cap"><b class="rn">III &middot; The atlas of 256.</b> Every rule, row-major from 0, the
+        first 84 ticks from the single seed; tint is the <b>measured reading</b> at budget 4096 &mdash;
+        teal = settled orbit, grey = frozen, coral = foam (unsettled). <b>Gold frames: {110, 124, 137,
+        193}</b> &mdash; one rule up to mirror and complement, and <b>the top of the measured capacity
+        band</b>; blue frames: {163, 177}, the only other members of the E-band [0.17, 0.25]. Only
+        <b>six rules of 256 migrate class</b> as the window grows &mdash; exactly the class-IV set.
+        <a class="verify" href="#card-spec">verify: the spectrum &darr;</a> &middot;
+        <a class="verify" href="#card-deep">the migration census &darr;</a> &middot;
+        <a class="verify" href="#card-eband">the E-band &darr;</a></p>
+      <a href="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-atlas-256.png" target="_blank" rel="noopener">
+        <img src="/atlas/asset?path=ooi_network/client/causal/figures/rule-space-atlas-256.png"
+          alt="A 16 by 16 quilt of all 256 elementary rules, each tile an 84-tick spacetime strip, tinted by its measured reading, with gold frames on the rule-110 family and blue frames on rules 163 and 177."></a>
+    </figure>
+  </div>
+
+  <div class="card" id="card-strip">
+    <h2>The spacetime strip &mdash; one agreement, caused</h2>
+    <p class="cap">A neighborhood <code>(l, c, r)</code> is a <b>triadic read</b> (past-present, self,
+      emerging-present); a <b>rule is a synthetic agreement</b> &mdash; a fixed answer to <i>"what is effectual
+      next?"</i> &mdash; and <code>2&#8312; = 256</code> is the epoch-0 window. The world is the <b>84-cycle
+      cage</b> of I/II (the 4&times;21 NodeMatrix as the ring; the stride-5 <b>aperture</b> tinted); the seed is
+      the <b>bifurcation '1'</b> (State 0 &rarr; (0,0,1)). Every run is one <b>caused</b>, deterministic
+      evaluation. <b>Rule 110's mirror family is {110, 124, 137, 193}</b> &mdash; the complement of 110 <i>is</i>
+      <b>137</b>: the fundamental through the 0,1 diode.</p>
+    <canvas id="strip" width="1600" height="560"
+      aria-label="The spacetime strip: 84 cells wide, time downward; the aperture columns tinted; the rule's cone growing from the single seed."></canvas>
+    <div class="controls">
+      <label class="f">rule <input class="num" id="rrule" value="110"></label>
+      <label class="f">budget 2^ <input class="num" id="rbud" value="12"></label>
+      <label class="f">seed <select id="rseed"><option value="single">single '1'</option><option value="vacuum">vacuum</option></select></label>
+      <button class="primary" id="runb">run the rule</button>
+    </div>
+    <div id="runnote" class="note"></div>
+  </div>
+
+  <div class="card" id="card-spec">
+    <h2>The spectrum &mdash; the capacity band over all 256 (H1)</h2>
+    <p class="cap"><b>C = settled &middot; rel &middot; log&#8322;(period)</b> &mdash; the channel form: <b>0 at
+      frozen</b> (period 1 &mdash; the indifference edge), <b>0 at foam</b> (unsettled within the budget), finite
+      between. <b>H1</b>: Wolfram's classes are the capacity band. <b>Measured at first light (2&sup1;&sup2;):
+      the top of the band is the 110 family</b> &mdash; {110, 124, 137, 193} all at <b>C = 9.2943, period 630</b>;
+      the XOR skeleton (90/150/&hellip;) next at ~7.98 (period 252 = 3&times;84); rule 184's period = <b>84</b>
+      (one revolution); rule 30 = foam; <code>s&#772;(110) = 3/7</code> exactly (the sevenths).</p>
+    <canvas id="spec" width="1600" height="400"
+      aria-label="Capacity per rule, 0 to 255: the 110 mirror family at the top of the band in gold; the XOR skeleton below; frozen and foam rules at zero."></canvas>
+    <div class="controls">
+      <label class="f">budget 2^ <input class="num" id="sbud" value="12"></label>
+      <button class="primary" id="sweepb">sweep the 256</button>
+    </div>
+    <div class="dials">
+      <span class="fld look"><b>What to look for:</b> the <b>gold</b> bars = the band peak (the 110 family); teal =
+        settled; coral baseline = foam (unsettled) and frozen (period 1). The H1 verdict (band beats frozen &amp;
+        foam) and the H2 reading (110's surprise rate vs the 0.25 beat) print below. Sweeps are <b>recorded</b>.</span>
+    </div>
+    <div id="sweepnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The window relativity (H7) &mdash; the class is a reading at a window</h2>
+    <p class="cap">The same rule read at a <b>ladder of budgets</b>. <b>Measured:</b> rule 110 is <b>foam</b> at
+      &le; 2&sup1;&#8304; (unsettled, C = 0) and <b>the band peak</b> at &ge; 2&sup1;&sup1; (&tau; = 498, period
+      = 630 &mdash; its ring <b>horizon is 1128</b>). Wolfram's classification is <b>window-relative</b>: a rule
+      migrates class as the observer's budget scales &mdash; the relativity this series is named for.</p>
+    <canvas id="h7c" width="1600" height="320"
+      aria-label="Capacity versus budget for one rule: zero while the budget is below the rule's horizon, stepping up to the band value once the horizon fits."></canvas>
+    <div class="controls">
+      <label class="f">rule <input class="num" id="h7rule" value="110"></label>
+      <button id="h7b">read the ladder</button>
+    </div>
+    <div id="h7note" class="note"></div>
+  </div>
+
+  <div class="card" id="card-dio">
+    <h2>The diode &mdash; figure against ground (Phase B: H4 + H8)</h2>
+    <p class="cap">Two observers from the <b>same bifurcation seed</b>: A = the rule; B = a mirror-group partner
+      &mdash; <b>complement</b> = the diode (<code>137 = 110</code> through the 0,1 exchange), <b>mirror</b>,
+      <b>mc</b>, <b>delta</b> = the in-plane co-operable (the same rule, +&delta; ticks), or an explicit rule = a
+      <b>true externality</b>. The <b>conjugacy</b> <code>run(c(R), ~s) = ~run(R, s)</code> is verified
+      bit-exactly. <b>Measured:</b> the 110&#8855;137 differential settles at the same horizon (&tau; 498, p 630)
+      with <b>gap = 4/7</b> &mdash; the complement of s&#772; = 3/7: <b>figure and ground partition the
+      sevenths</b> (3/7 + 4/7 = 1). <b>H8</b> (directional verifiability, the MI asymmetry of the aperture
+      streams): <b>mirror &asymp; symmetric</b> (+0.007, the co-operable); <b>mc strongly one-way</b>
+      (&minus;0.61 &mdash; the one-way operable dynamic); the diode mild (&minus;0.10); the in-plane shift =
+      the forward arrow (+0.20); foam/frozen = <b>no channel</b> (MI &asymp; 0).</p>
+    <canvas id="dio" width="1600" height="340"
+      aria-label="The differential gap series between the two observers over time, with the H8 mutual-information asymmetry reported below."></canvas>
+    <div class="controls">
+      <label class="f">rule <input class="num" id="drule" value="110"></label>
+      <label class="f">partner <select id="dpart"><option value="complement">complement (the diode)</option><option value="mirror">mirror</option><option value="mc">mirror-complement</option><option value="delta">in-plane (+&delta;)</option><option value="30">rule 30 (foam)</option><option value="90">rule 90 (xor)</option></select></label>
+      <label class="f">budget 2^ <input class="num" id="dbud" value="12"></label>
+      <button class="primary" id="diob">run the pair</button>
+    </div>
+    <div id="dionote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The 88 true units &mdash; the mirror-group census (Phase B)</h2>
+    <p class="cap">The 256 agreements fall into <b>88 equivalence classes</b> under {id, mirror, complement,
+      mirror&#8728;complement} &mdash; the xor-mirror resolution of rule space. Capacity coherence within a
+      class is <b>measured, not assumed</b> (the single-'1' seed is mirror-symmetric but <i>not</i>
+      complement-symmetric). <b>Measured @ 2&sup1;&sup2;: 71/88 coherent</b>; 17 split under figure/ground
+      exchange &mdash; while <b>the 110 family stays coherent at the band peak</b>.</p>
+    <div class="controls">
+      <button id="clsb">run the census</button>
+    </div>
+    <div id="clsnote" class="note"></div>
+  </div>
+
+  <div class="card" id="card-deep">
+    <h2>The deep battery (Phase C) &mdash; the ether clock &middot; the perimeter law &middot; the migration census</h2>
+    <p class="cap"><b>The ether clock (H3):</b> the settled orbit's <b>exact layered symmetry</b> &mdash; for 110,
+      <code>row(t+90) = rot(row(t), 60)</code> exactly, and <b>the sevenths enter as the ring closure</b>
+      <code>84/gcd(60,84) = 7</code>: <b>630 = 90 &times; 7</b>, so the capacity decomposes as
+      <code>log&#8322;(630) = log&#8322;(90) + log&#8322;(7)</code> (cell 70% / closure 30%). The glider
+      <b>drift alphabet measures in thirds</b>: {+1/3, 0, &minus;2/3} (relative speeds include exactly 1).
+      Contrast: rule 90 = 126&times;2; rule 184 = 1&times;84 &mdash; <i>pure ring closure</i>.
+      <b>The perimeter law (H5):</b> the space-elongated shapes hit the wall (6&times;4, 8&times;3, 8&times;2
+      blind &mdash; the directional confinement reproduced; 2&times;12 the max), the linear correlation is
+      partial (r 0.56); foam is gated by settledness (rule 30: 0/8 admissible). <b>The migration census
+      (H7):</b> across 2&#8312;..2&sup1;&sup3; <b>only 6 of 256 rules migrate &mdash; exactly the class-IV set</b>:
+      the 110 family {110, 124, 137, 193} + {109, 182}. <b>Window-relativity is a Class-IV signature.</b></p>
+    <canvas id="migc" width="1600" height="300"
+      aria-label="The migration census: per budget, the counts of frozen, band, and foam readings; the six migrating rules move from foam to band at 2 to the 11."></canvas>
+    <div class="controls">
+      <label class="f">rule <input class="num" id="crule" value="110"></label>
+      <button id="etherb">the ether clock</button>
+      <button id="perimb">the perimeter law</button>
+      <button class="primary" id="migb">the migration census</button>
+    </div>
+    <div id="cnote" class="note"></div>
+  </div>
+
+  <div class="card" id="card-eband">
+    <h2>The E-band &amp; the impedance (Phase D) &mdash; H6 + the artifact</h2>
+    <p class="cap">The running E per rule: <b>E* = &tau;/w*</b> &mdash; the unverified fraction of the
+      <b>marginal window</b> (the first budget of the dyadic ladder at which the rule settles).
+      <b>Measured (H6):</b> the E-band <b>[0.17, 0.25]</b> census contains exactly six rules &mdash;
+      <b>the 110 family {110, 124, 137, 193}</b> at <b>E* = 0.2432 &asymp; &frac14;</b> (2.7% off the surprise
+      quantum &mdash; the cost of existence) <b>+ the {163, 177} pair</b>; the settled median residual is
+      <b>0.0039</b> (~60&times; lower); foam E* = 1 by failure-to-settle. <i>Computation lives where the
+      marginal residual matches the conjecture's externality budget.</i> <b>The impedance</b>
+      <code>Z = horizon/capacity</code> (GROW ticks per OPERATE bit): the 110 family pays <b>&asymp; 121</b>
+      vs the band median <b>&asymp; 13</b> (~9&times;); the cheapest agreement is rule 1 (Z = 2). The 4/3
+      plane ratio does <i>not</i> appear in these measurables (reported, held). The <b>publish</b> button
+      exports the 256-rule dataset to CKAN (live when configured, else the dummy node).</p>
+    <canvas id="ebc" width="1600" height="360"
+      aria-label="E-star per rule, 0 to 255, with the 0.17 to 0.25 externality band shaded; the 110 family lands inside it at one quarter; the settled majority sits near zero; foam at one."></canvas>
+    <div class="controls">
+      <button class="primary" id="ebb">read the E-band</button>
+      <button id="pubb">publish the artifact</button>
+    </div>
+    <div id="ebnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The trust-ladder ensemble (Phase E) &mdash; the accounting engine as a population</h2>
+    <p class="cap">Three <b>0.75-plane automata</b> (rule 110) on the synchronized beat (3 ticks own-work +
+      1 ingress = the 0.75 : 0.25 split — the beat model implements the plane arithmetic; the <i>measured</i>
+      content is the knowledge/GROW trade). Each runs the <b>accounting engine</b> per peer: predict from the
+      account &rarr; observe &rarr; reconcile (miss &rarr; <b>write-back</b>; failed FDV &rarr; <b>E-mark</b>).
+      The <b>defector</b> publishes a rule-51 mask (the <i>consistent liar</i> — a constant word) over an
+      honest 110 run. <b>Measured:</b> <b>H12</b> — blind aggregate <b>2.25</b> &middot; verify <b>1.5</b> (v=1)
+      / <b>1.125</b> (v=2 — the collapse toward &le;1) &middot; believe <b>&asymp; 2.23</b>. <b>H11</b> — know
+      converges to <b>0.043</b> (the curve reaches 0) vs perceive stuck at <b>0.645</b>: the write-back <i>is</i>
+      knowledge. <b>H10</b> — blind faith learns the lie <b>fluently</b> (false-knowledge <b>0.973</b>, never
+      caught): total exposure when an unconfirmed source sits inside the perimeter. <b>H9</b> — <b>believing is
+      the Pareto policy</b>: catches the defector (E-marked, false-knowledge <b>0</b>) at <b>&asymp; 99%</b> of
+      blind throughput. <b>A-retention</b> — delegating the account to the defector fragments it (honest-pair
+      error <b>0.991</b> vs A-local <b>0.023</b>): <i>exactly one A, kept local</i>, measured as the guard.</p>
+    <canvas id="tlc" width="1600" height="320"
+      aria-label="The knowledge-error convergence curves: know falls to zero, believe follows it, perceive stays high."></canvas>
+    <div class="controls">
+      <button class="primary" id="tlb">run the trust ladder</button>
+    </div>
+    <div id="tlnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded sweep (oxexp-rule-space &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th>budget</th><th>seed</th><th>rules</th><th>settled</th>
+        <th title="the band peak">top</th><th>top C</th><th>110 C</th><th>30 C</th><th title="3/7 measured">110 s&#772;</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    Holographic Relativity III &middot; <b>Phases A&ndash;E built</b> (oxexp-rule-space &middot; physics_engine
+    <code>causal_set</code>). The 256 agreements on the 84-cycle cage, causally gated: the capacity band (H1)
+    &middot; the window relativity (H7) &middot; the 110&#8855;137 diode + directional verifiability (H4/H8)
+    &middot; the ether clock, the perimeter law + the migration census (H3/H5) &middot; the E-band + the
+    impedance (H6) &middot; the trust-ladder ensemble (H9&ndash;H12). The narrative gallery at the head of the
+    page is rendered by <code>bin/ooi-render-rule-space.py</code> (deterministic; the figures are readouts).
+    Design: <code>oxexp-holographic-relativity-3-design.md</code>. Model-internal; no physics claimed.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', ACC='#8ab4d8', MUTE='#9a8f80', DIM='rgba(154,143,128,0.4)';
+  var N=84, FAM110={110:1,124:1,137:1,193:1};
+  var AP=[]; for(var i=0;i<N;i++){ var col=((i*5)%84)%21; if(col>=8&&col<=12) AP.push(i); }
+  var APSET={}; AP.forEach(function(i){APSET[i]=1;});
+
+  var scv=document.getElementById('strip'), sx=scv.getContext('2d'); sx.scale(2,2);
+  function bitAt(hex,i){ var nib=parseInt(hex.charAt(20-(i>>2)),16); return (nib>>(i&3))&1; }
+  function drawStrip(o){
+    var W=800,H=280,padL=22,padT=26,padB=8; sx.clearRect(0,0,W,H);
+    if(!o||!o.strip){ sx.fillStyle=MUTE; sx.font='12px sans-serif'; sx.fillText('run a rule — the strip shows the first 256 ticks (84 cells wide, time downward).', padL, H/2); return; }
+    var rows=o.strip, nr=rows.length, cw=(W-padL-8)/N, rh=Math.max(1,(H-padT-padB)/nr);
+    // the aperture tint
+    sx.fillStyle='rgba(138,180,216,0.10)';
+    AP.forEach(function(i){ sx.fillRect(padL+i*cw, padT, cw, H-padT-padB); });
+    sx.fillStyle=MUTE; sx.font='10px sans-serif';
+    sx.fillText('rule '+o.rule+'  ·  '+(o.settled?('settled: τ '+o.transient+' · period '+o.period):'unsettled within '+o.budget)+'  ·  s̄ '+o.s_bar+'  ·  C '+o.C, padL, 14);
+    for(var t=0;t<nr;t++){ var hex=rows[t];
+      for(var i=0;i<N;i++){ if(bitAt(hex,i)){ sx.fillStyle = APSET[i]?ACC:TEAL; sx.fillRect(padL+i*cw, padT+t*rh, Math.max(cw-0.4,0.8), Math.max(rh-0.2,0.8)); } } }
+  }
+  var runBtn=document.getElementById('runb'), runnote=document.getElementById('runnote');
+  runBtn.onclick=function(){
+    var r=parseInt(document.getElementById('rrule').value,10); if(isNaN(r)||r<0)r=0; if(r>255)r=255;
+    var e=parseInt(document.getElementById('rbud').value,10); if(isNaN(e)||e<6)e=6; if(e>14)e=14;
+    var seed=document.getElementById('rseed').value;
+    runBtn.disabled=true; runnote.textContent='one caused evaluation…';
+    fetch('/rule-space/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rule:r,budget:Math.pow(2,e),seed:seed})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var o=res.j.run; drawStrip(o); var f=o.family;
+          runnote.innerHTML='rule <b>'+o.rule+'</b> · family {'+f.family.join(', ')+'} (mirror '+f.mirror+' · complement <b style="color:#d9b36a">'+f.complement+'</b> · m∘c '+f.mirror_complement+') · '+(o.settled?('τ <b>'+o.transient+'</b> · period <b>'+o.period+'</b>'):'<b style="color:#f0997b">unsettled</b>')+' · s̄ <b>'+o.s_bar+'</b> (memory '+o.memory_frac+') · rel '+o.reliability+' · C <b style="color:#6ee7b7">'+o.C+'</b> · e_res '+o.e_res+'.'; } })
+      .catch(function(){ runnote.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  var pcv=document.getElementById('spec'), px=pcv.getContext('2d'); px.scale(2,2);
+  function drawSpec(s){
+    var W=800,H=200,padL=44,padB=30,padT=18,padR=10; px.clearRect(0,0,W,H);
+    if(!s||!s.table){ px.fillStyle=MUTE; px.font='12px sans-serif'; px.fillText('sweep to see the capacity band over the 256 agreements.', padL, H/2); return; }
+    var T=s.table, cmax=0; T.forEach(function(x){ if(x.C>cmax)cmax=x.C; }); cmax=cmax||1;
+    var bw=(W-padL-padR)/256;
+    function Y(c){ return H-padB-(c/(cmax*1.08))*(H-padB-padT); }
+    px.strokeStyle=DIM; px.lineWidth=1; px.beginPath(); px.moveTo(padL,padT); px.lineTo(padL,H-padB); px.lineTo(W-padR,H-padB); px.stroke();
+    px.fillStyle=MUTE; px.font='9px sans-serif'; px.fillText('C (bits)',padL-38,padT+8); px.fillText('rule 0..255 →',W-90,H-8);
+    T.forEach(function(x){ var xx=padL+x.rule*bw, y=Y(x.C), h=(H-padB)-y;
+      px.fillStyle = FAM110[x.rule]?GOLD:(x.settled?TEAL:CORAL);
+      if(x.C<=0){ px.fillRect(xx, H-padB-1.5, Math.max(bw-0.3,0.7), 1.5); } else { px.fillRect(xx, y, Math.max(bw-0.3,0.7), h); } });
+    [0,64,110,137,192,255].forEach(function(rr){ px.fillStyle=MUTE; px.font='8px sans-serif'; px.textAlign='center'; px.fillText(rr, padL+rr*bw, H-padB+11); px.textAlign='left'; });
+    px.fillStyle=MUTE; px.font='10px sans-serif'; px.fillText('gold = the 110 mirror family (the band peak) · teal = settled · coral floor = frozen/foam', padL+4, padT+2);
+  }
+  var sweepBtn=document.getElementById('sweepb'), sweepnote=document.getElementById('sweepnote');
+  sweepBtn.onclick=function(){
+    var e=parseInt(document.getElementById('sbud').value,10); if(isNaN(e)||e<8)e=8; if(e>14)e=14;
+    sweepBtn.disabled=true; sweepnote.textContent='sweeping the 256 agreements…';
+    fetch('/rule-space/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({budget:Math.pow(2,e)})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ sweepnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var s=res.j.sweep; drawSpec(s);
+          var v1=s.verdict_h1||{}, v2=s.verdict_h2||{};
+          var tops=s.top.slice(0,4).map(function(x){return 'r'+x.rule+' C'+x.C+' (p'+x.period+')';}).join(' · ');
+          sweepnote.innerHTML='settled <b>'+s.n_settled+'</b>/'+s.n_rules+' · the band top: <b style="color:#d9b36a">'+tops+'</b>.<br>H1: band beats frozen <b>'+v1.band_beats_frozen+'</b> · beats foam <b>'+v1.band_beats_foam+'</b> (110: '+v1.r110_C+' · 30: '+v1.r30_C+' · 204: '+v1.r204_C+') · H2: s̄(110) = <b>'+v2.r110_s_bar+'</b> vs the 0.25 beat (distance '+v2.distance+') — <i>measured 3/7: the sevenths, flagged</i>. Recorded.'; load(); } })
+      .catch(function(){ sweepnote.textContent='backend unavailable'; })
+      .then(function(){ sweepBtn.disabled=false; });
+  };
+
+  var hcv=document.getElementById('h7c'), hx=hcv.getContext('2d'); hx.scale(2,2);
+  function drawH7(h){
+    var W=800,H=160,padL=44,padB=30,padT=16,padR=14; hx.clearRect(0,0,W,H);
+    if(!h||!h.points){ hx.fillStyle=MUTE; hx.font='12px sans-serif'; hx.fillText('read the ladder — the class is a reading at a window.', padL, H/2); return; }
+    var P=h.points, cmax=0; P.forEach(function(p){ if(p.C>cmax)cmax=p.C; }); cmax=cmax||1;
+    var lb=P.map(function(p){return Math.log2(p.budget);}), lmin=Math.min.apply(null,lb), lmax=Math.max.apply(null,lb);
+    function X(b){ return padL+(Math.log2(b)-lmin)/((lmax-lmin)||1)*(W-padL-padR); }
+    function Y(c){ return H-padB-(c/(cmax*1.15))*(H-padB-padT); }
+    hx.strokeStyle=DIM; hx.lineWidth=1; hx.beginPath(); hx.moveTo(padL,padT); hx.lineTo(padL,H-padB); hx.lineTo(W-padR,H-padB); hx.stroke();
+    hx.fillStyle=MUTE; hx.font='9px sans-serif'; hx.fillText('C (bits)',padL-38,padT+8); hx.fillText('budget 2^ →',W-90,H-8);
+    hx.strokeStyle=TEAL; hx.lineWidth=1.8; hx.beginPath();
+    P.forEach(function(p,i){ var x=X(p.budget), y=Y(p.C); if(i===0)hx.moveTo(x,y); else hx.lineTo(x,y); }); hx.stroke();
+    P.forEach(function(p){ hx.fillStyle = p.settled?TEAL:CORAL; hx.beginPath(); hx.arc(X(p.budget),Y(p.C),3,0,6.29); hx.fill();
+      hx.fillStyle=MUTE; hx.font='8px sans-serif'; hx.textAlign='center'; hx.fillText('2^'+Math.round(Math.log2(p.budget)), X(p.budget), H-padB+11); hx.textAlign='left'; });
+    hx.fillStyle=MUTE; hx.font='10px sans-serif'; hx.fillText('coral = unsettled (reads as foam) · teal = settled (reads its band value) — the same rule, different windows', padL+4, padT+2);
+  }
+  var h7Btn=document.getElementById('h7b'), h7note=document.getElementById('h7note');
+  h7Btn.onclick=function(){
+    var r=parseInt(document.getElementById('h7rule').value,10); if(isNaN(r)||r<0)r=0; if(r>255)r=255;
+    h7Btn.disabled=true; h7note.textContent='reading the budget ladder…';
+    fetch('/rule-space/h7',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rule:r})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ h7note.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var h=res.j.h7; drawH7(h);
+          var mig=h.points.map(function(p){return '2^'+Math.round(Math.log2(p.budget))+':'+(p.settled?('C'+p.C):'foam');}).join(' · ');
+          h7note.innerHTML='rule <b>'+h.rule+'</b>: '+mig+'. The classification is <b>window-relative</b>.'; } })
+      .catch(function(){ h7note.textContent='backend unavailable'; })
+      .then(function(){ h7Btn.disabled=false; });
+  };
+
+  // ---- Phase B: the diode (H4 + H8) + the 88-class census ----
+  var dcv=document.getElementById('dio'), dx=dcv.getContext('2d'); dx.scale(2,2);
+  function drawDiode(d){
+    var W=800,H=170,padL=44,padB=30,padT=18,padR=14; dx.clearRect(0,0,W,H);
+    if(!d||!d.differential){ dx.fillStyle=MUTE; dx.font='12px sans-serif'; dx.fillText('run a pair — the differential gap between the two observers, tick by tick.', padL, H/2); return; }
+    var g=d.differential.gap_series||[], n=g.length;
+    function X(i){ return padL+(i/((n-1)||1))*(W-padL-padR); }
+    function Y(v){ return H-padB-v*(H-padB-padT); }
+    dx.strokeStyle=DIM; dx.lineWidth=1; dx.beginPath(); dx.moveTo(padL,padT); dx.lineTo(padL,H-padB); dx.lineTo(W-padR,H-padB); dx.stroke();
+    dx.fillStyle=MUTE; dx.font='9px sans-serif'; dx.fillText('gap',padL-30,padT+8); dx.fillText('1',padL-12,padT+4); dx.fillText('0',padL-12,H-padB+3); dx.fillText('tick →',W-56,H-8);
+    // the 4/7 line (the diode partition of the sevenths)
+    var y47=Y(4/7); dx.strokeStyle='rgba(217,179,106,0.5)'; dx.setLineDash([4,3]); dx.beginPath(); dx.moveTo(padL,y47); dx.lineTo(W-padR,y47); dx.stroke(); dx.setLineDash([]);
+    dx.fillStyle=GOLD; dx.font='9px sans-serif'; dx.fillText('4/7', padL+4, y47-3);
+    dx.strokeStyle=TEAL; dx.lineWidth=1.2; dx.beginPath();
+    for(var i=0;i<n;i++){ var x=X(i), y=Y(Math.min(1,g[i])); if(i===0)dx.moveTo(x,y); else dx.lineTo(x,y); }
+    dx.stroke();
+    dx.fillStyle=MUTE; dx.font='10px sans-serif';
+    dx.fillText('A ⊕ B through the cage (first '+n+' ticks) — the 110⊗137 gap settles on 4/7 = 1 − 3/7', padL+4, padT+2);
+  }
+  var dioBtn=document.getElementById('diob'), dionote=document.getElementById('dionote');
+  dioBtn.onclick=function(){
+    var r=parseInt(document.getElementById('drule').value,10); if(isNaN(r)||r<0)r=0; if(r>255)r=255;
+    var part=document.getElementById('dpart').value;
+    var e=parseInt(document.getElementById('dbud').value,10); if(isNaN(e)||e<8)e=8; if(e>14)e=14;
+    dioBtn.disabled=true; dionote.textContent='running the pair (two caused evolutions)…';
+    fetch('/rule-space/diode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rule:r,partner:part,budget:Math.pow(2,e)})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ dionote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var d=res.j.diode; drawDiode(d);
+          var df=d.differential, h=d.h8;
+          dionote.innerHTML='A = rule <b>'+d.rule_a+'</b> · B = rule <b>'+d.rule_b+'</b> ('+d.partner+')'+
+            (d.conjugacy_exact!=null?(' · conjugacy <b style="color:#6ee7b7">'+(d.conjugacy_exact?'EXACT':'BROKEN')+'</b>'):'')+
+            ' · differential '+(df.settled?('τ <b>'+df.transient+'</b> · p <b>'+df.period+'</b>'):'<b style="color:#f0997b">unsettled</b>')+
+            ' · gap <b style="color:#d9b36a">'+df.gap_mean+'</b>'+
+            '.<br>H8 — directional verifiability: I(A→B′) <b>'+h.mi_ab+'</b> · I(B→A′) <b>'+h.mi_ba+'</b> · asym <b style="color:'+(Math.abs(h.asym)<0.05?'#6ee7b7':'#f0997b')+'">'+h.asym+'</b> '+(Math.abs(h.asym)<0.05?'(symmetric — co-operable)':'(directional — the one-way dynamic)')+'.'; } })
+      .catch(function(){ dionote.textContent='backend unavailable'; })
+      .then(function(){ dioBtn.disabled=false; });
+  };
+
+  var clsBtn=document.getElementById('clsb'), clsnote=document.getElementById('clsnote');
+  clsBtn.onclick=function(){
+    clsBtn.disabled=true; clsnote.textContent='grouping the 256 into the 88 true units and reading each class…';
+    fetch('/rule-space/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({budget:4096})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ clsnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var c=res.j.classes;
+          var tops=c.classes.slice(0,6).map(function(k){ return '{'+k.members.join(',')+'} C '+k.C_max+(k.coherent?'':' <b style="color:#f0997b">(split '+k.C_min+'–'+k.C_max+')</b>'); }).join(' · ');
+          var splits=c.classes.filter(function(k){return !k.coherent;}).length;
+          clsnote.innerHTML='<b>'+c.n_classes+'</b> true units · coherent <b style="color:#6ee7b7">'+c.n_coherent+'</b> / split <b style="color:#f0997b">'+splits+'</b> (figure/ground exchange breaks 17 classes at the single seed — the 110 family holds).<br>the top of the band by class: '+tops+'.'; } })
+      .catch(function(){ clsnote.textContent='backend unavailable'; })
+      .then(function(){ clsBtn.disabled=false; });
+  };
+
+  // ---- Phase C: the ether clock, the perimeter law, the migration census ----
+  var mcv=document.getElementById('migc'), mx=mcv.getContext('2d'); mx.scale(2,2);
+  function drawMig(m){
+    var W=800,H=150,padL=44,padB=30,padT=18,padR=14; mx.clearRect(0,0,W,H);
+    if(!m||!m.counts){ mx.fillStyle=MUTE; mx.font='12px sans-serif'; mx.fillText('run the census — the readings (frozen / band / foam) per budget, over all 256 agreements.', padL, H/2); return; }
+    var buds=m.budgets, nb=buds.length, bw=(W-padL-padR)/nb;
+    function Y(v){ return H-padB-(v/256)*(H-padB-padT); }
+    mx.strokeStyle=DIM; mx.lineWidth=1; mx.beginPath(); mx.moveTo(padL,padT); mx.lineTo(padL,H-padB); mx.lineTo(W-padR,H-padB); mx.stroke();
+    mx.fillStyle=MUTE; mx.font='9px sans-serif'; mx.fillText('rules',padL-34,padT+8); mx.fillText('256',padL-22,padT+4); mx.fillText('0',padL-10,H-padB+3); mx.fillText('budget →',W-70,H-8);
+    buds.forEach(function(b,i){ var c=m.counts[b], x=padL+i*bw+6, w=bw-12;
+      var yF=Y(c.frozen), yB=Y(c.frozen+c.band), yT=Y(256);
+      mx.fillStyle='rgba(154,143,128,0.5)'; mx.fillRect(x, yF, w, (H-padB)-yF);                 // frozen
+      mx.fillStyle=TEAL; mx.fillRect(x, yB, w, yF-yB);                                          // band
+      mx.fillStyle=CORAL; mx.fillRect(x, yT, w, yB-yT);                                         // foam
+      mx.fillStyle=MUTE; mx.font='8px sans-serif'; mx.textAlign='center';
+      mx.fillText('2^'+Math.round(Math.log2(b)), x+w/2, H-padB+11);
+      mx.fillText(c.foam+'F', x+w/2, yT+8); mx.textAlign='left'; });
+    mx.fillStyle=MUTE; mx.font='10px sans-serif';
+    mx.fillText('gray = frozen · teal = band · coral = foam — the 6 migrators (the class-IV set) cross foam → band at 2^11', padL+4, padT+2);
+  }
+  var cnote=document.getElementById('cnote');
+  function crule(){ var r=parseInt(document.getElementById('crule').value,10); if(isNaN(r)||r<0)r=0; if(r>255)r=255; return r; }
+  document.getElementById('etherb').onclick=function(){
+    var btn=this; btn.disabled=true; cnote.textContent='reading the ether clock…';
+    fetch('/rule-space/ether',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rule:crule(),budget:4096})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var e=res.j.ether;
+          if(!e.settled){ cnote.innerHTML='rule '+e.rule+': <b style="color:#f0997b">unsettled</b> at this window — no orbit to analyse (foam reading).'; }
+          else { var da=(e.drift_alphabet||[]).map(function(d){return d.velocity+' (s'+d.score+')';}).join(' · ');
+            cnote.innerHTML='rule <b>'+e.rule+'</b>: exact symmetry <code>row(t+'+e.quasi_period+') = rot(row(t), '+e.rot_total+')</code> · ring closure <b style="color:#d9b36a">'+e.ring_closure+'</b> (geometric '+e.ring_closure_geometric+') · period = '+e.quasi_period+' × '+e.ring_closure+' = '+e.period+' (<b>'+(e.decomposition_exact?'EXACT':'inexact')+'</b>).<br>capacity split: cell <b>'+e.cell_bits+'</b> + closure <b>'+e.closure_bits+'</b> bits (cell share '+e.cell_share+') · ether match '+e.ether_match+' · defect density '+e.defect_density+' · defect surprise '+e.surprise_defect+' (H2 coarse vs 0.25) · drift alphabet: <b>'+da+'</b>.'; } } })
+      .catch(function(){ cnote.textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  };
+  document.getElementById('perimb').onclick=function(){
+    var btn=this; btn.disabled=true; cnote.textContent='reading the perimeter law…';
+    fetch('/rule-space/perimeter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rule:crule(),budget:4096})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var p=res.j.perimeter;
+          var sh=p.shapes.map(function(s){return s.N+'×'+s.K+':'+(s.admissible?('<b>'+s.capacity_bits+'</b>'):'<span style="color:#f0997b">wall</span>');}).join(' · ');
+          cnote.innerHTML='rule <b>'+p.rule+'</b>: admissible <b>'+p.n_admissible+'</b>/8 · perimeter r = <b>'+(p.perimeter_capacity_r==null?'—':p.perimeter_capacity_r)+'</b>.<br>'+sh+'.'; } })
+      .catch(function(){ cnote.textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  };
+  document.getElementById('migb').onclick=function(){
+    var btn=this; btn.disabled=true; cnote.textContent='the census — all 256 across the budget ladder…';
+    fetch('/rule-space/migration',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var m=res.j.migration; drawMig(m);
+          cnote.innerHTML='migrators: <b>'+m.n_migrating+'</b>/256 — {'+m.migrators.join(', ')+'} — <b>the class-IV set</b> (the 110 family + {109, 182}). rule 110 readings: '+m.r110_readings.join(' → ')+'. <b>Window-relativity is a Class-IV signature.</b>'; } })
+      .catch(function(){ cnote.textContent='backend unavailable'; })
+      .then(function(){ btn.disabled=false; });
+  };
+
+  // ---- Phase D: the E-band (H6) + the impedance + the artifact ----
+  var ecv=document.getElementById('ebc'), ex=ecv.getContext('2d'); ex.scale(2,2);
+  function drawEB(e){
+    var W=800,H=180,padL=44,padB=30,padT=16,padR=10; ex.clearRect(0,0,W,H);
+    if(!e||!e.rows){ ex.fillStyle=MUTE; ex.font='12px sans-serif'; ex.fillText('read the E-band — the marginal residual E* per rule, with the externality band shaded.', padL, H/2); return; }
+    var bw=(W-padL-padR)/256;
+    function Y(v){ return H-padB-Math.min(1,v)*(H-padB-padT); }
+    // the externality band [0.17, 0.25]
+    ex.fillStyle='rgba(217,179,106,0.13)'; ex.fillRect(padL, Y(0.25), W-padL-padR, Y(0.17)-Y(0.25));
+    ex.strokeStyle=DIM; ex.lineWidth=1; ex.beginPath(); ex.moveTo(padL,padT); ex.lineTo(padL,H-padB); ex.lineTo(W-padR,H-padB); ex.stroke();
+    ex.fillStyle=MUTE; ex.font='9px sans-serif'; ex.fillText('E*',padL-26,padT+8); ex.fillText('1',padL-10,padT+4); ex.fillText('0',padL-10,H-padB+3); ex.fillText('rule 0..255 →',W-90,H-8);
+    ex.fillStyle=GOLD; ex.fillText('the externality band [0.17, 0.25] — E* ≈ ¼', padL+6, Y(0.25)-3);
+    e.rows.forEach(function(x){ var xx=padL+x.rule*bw+bw/2, yy=Y(x.E_star);
+      var inb = x.reading==='band' && x.E_star>=0.17 && x.E_star<=0.25;
+      ex.fillStyle = inb?GOLD:(x.reading==='foam'?CORAL:(x.reading==='frozen'?'rgba(154,143,128,0.55)':TEAL));
+      ex.beginPath(); ex.arc(xx,yy,inb?3:1.5,0,6.29); ex.fill(); });
+    ex.fillStyle=MUTE; ex.font='10px sans-serif';
+    ex.fillText('gold = in the band (the 110 family + {163,177}) · teal = settled · gray = frozen · coral = foam (E* = 1)', padL+4, padT+2);
+  }
+  var ebBtn=document.getElementById('ebb'), pubBtn=document.getElementById('pubb'), ebnote=document.getElementById('ebnote');
+  ebBtn.onclick=function(){
+    ebBtn.disabled=true; ebnote.textContent='reading the marginal residual for all 256…';
+    fetch('/rule-space/e-band',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ebnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var e=res.j.e_band; drawEB(e);
+          var v=e.verdict_h6, im=e.impedance;
+          ebnote.innerHTML='E-band census: <b style="color:#d9b36a">{'+e.e_band_rules.join(', ')+'}</b> · family in band: <b>'+v.family_in_band+'</b> · E*(110) = <b>'+v.E110+'</b> ('+v.vs_quarter_pct+'% off ¼) · settled median <b>'+e.band_E_median+'</b>.<br>impedance: Z(110) = <b>'+im.Z110+'</b> · band median <b>'+im.band_median_Z+'</b> · min r'+im.min.rule+' (Z '+im.min.Z+') · max r'+im.max.rule+' (Z '+im.max.Z+') · 4/3 found: <b>'+im.four_thirds_found+'</b> (held).'; } })
+      .catch(function(){ ebnote.textContent='backend unavailable'; })
+      .then(function(){ ebBtn.disabled=false; });
+  };
+  pubBtn.onclick=function(){
+    pubBtn.disabled=true; ebnote.textContent='publishing the 256-rule artifact to CKAN…';
+    fetch('/rule-space/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ebnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var p=res.j; var c=p.ckan||{};
+          ebnote.innerHTML='published <b>'+p.count+'</b> rows · '+(c.dataset_url?('live: <a href="'+c.dataset_url+'" target="_blank" rel="noopener">'+c.dataset_url+'</a>'):('mode: <b>'+(c.ckan||'dummy')+'</b> (simulated push preserved locally)'))+' · E-band {'+p.e_band_rules.join(', ')+'}.'; } })
+      .catch(function(){ ebnote.textContent='backend unavailable'; })
+      .then(function(){ pubBtn.disabled=false; });
+  };
+
+  // ---- Phase E: the trust-ladder ensemble ----
+  var tcv=document.getElementById('tlc'), tx=tcv.getContext('2d'); tx.scale(2,2);
+  function drawTL(t){
+    var W=800,H=160,padL=44,padB=30,padT=16,padR=14; tx.clearRect(0,0,W,H);
+    if(!t||!t.curves){ tx.fillStyle=MUTE; tx.font='12px sans-serif'; tx.fillText('run the ladder — the knowledge-error convergence: know falls to zero, perceive never does.', padL, H/2); return; }
+    var names=[['perceive',CORAL],['know',TEAL],['believe',GOLD]];
+    var bmax=0; names.forEach(function(nc){ (t.curves[nc[0]]||[]).forEach(function(c){ if(c.beat>bmax)bmax=c.beat; }); }); bmax=bmax||1;
+    function X(b){ return padL+(b/bmax)*(W-padL-padR); }
+    function Y(v){ return H-padB-Math.min(1,v)*(H-padB-padT); }
+    tx.strokeStyle=DIM; tx.lineWidth=1; tx.beginPath(); tx.moveTo(padL,padT); tx.lineTo(padL,H-padB); tx.lineTo(W-padR,H-padB); tx.stroke();
+    tx.fillStyle=MUTE; tx.font='9px sans-serif'; tx.fillText('miss',padL-32,padT+8); tx.fillText('1',padL-10,padT+4); tx.fillText('0',padL-10,H-padB+3); tx.fillText('beat →',W-56,H-8);
+    names.forEach(function(nc){ var cur=t.curves[nc[0]]||[]; if(!cur.length)return;
+      tx.strokeStyle=nc[1]; tx.lineWidth=1.8; tx.beginPath();
+      cur.forEach(function(c,i){ var x=X(c.beat), y=Y(c.miss_honest==null?1:c.miss_honest); if(i===0)tx.moveTo(x,y); else tx.lineTo(x,y); }); tx.stroke();
+      var last=cur[cur.length-1]; tx.fillStyle=nc[1]; tx.font='9px sans-serif'; tx.fillText(nc[0], X(last.beat)-40, Y(last.miss_honest==null?1:last.miss_honest)-4); });
+    tx.fillStyle=MUTE; tx.font='10px sans-serif';
+    tx.fillText('the knowledge-error curves (honest peers) — the write-back is knowledge; perceiving never converges', padL+4, padT+2);
+  }
+  var tlBtn=document.getElementById('tlb'), tlnote=document.getElementById('tlnote');
+  tlBtn.onclick=function(){
+    tlBtn.disabled=true; tlnote.textContent='running the population (four policies × honest/defector + the A-delegation test)…';
+    fetch('/rule-space/trust-ladder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({beats:1024})})
+      .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ tlnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var t=res.j.trust_ladder; drawTL(t);
+          var h12=t.verdict_h12, h11=t.verdict_h11, h9=t.verdict_h9_h10;
+          tlnote.innerHTML='<b>H12</b>: blind <b>'+h12.blind_aggregate+'</b> · verify <b>'+h12.verify_aggregate+'</b> (v2: '+h12.verify_v2_aggregate+') · believe <b>'+h12.believe_aggregate+'</b>.<br>'+
+            '<b>H11</b>: know <b style="color:#6ee7b7">'+h11.know_error+'</b> vs perceive <b style="color:#f0997b">'+h11.perceive_error+'</b> · A-local <b>'+h11.A_local_honest_error+'</b> vs A-delegated <b style="color:#f0997b">'+h11.A_delegated_honest_error+'</b> (the account fragments).<br>'+
+            '<b>H10</b>: blind false-knowledge <b style="color:#f0997b">'+h9.blind_false_knowledge+'</b> (caught: '+h9.blind_caught+') — the fluent lie. <b>H9</b>: believe false-knowledge <b style="color:#6ee7b7">'+h9.believe_false_knowledge+'</b> (caught: <b>'+h9.believe_caught+'</b>) at rate <b>'+h9.believe_aggregate_under_defection+'</b> — the Pareto policy.'; } })
+      .catch(function(){ tlnote.textContent='backend unavailable'; })
+      .then(function(){ tlBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/rule-space/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' sweep(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      (d.runs||[]).slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v){var c=document.createElement('td'); c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.budget); td(r.seed); td(r.n_rules); td(r.n_settled); td(r.top_rule); td(r.top_C); td(r.r110_C); td(r.r30_C); td(r.r110_s_bar);
+        tb.appendChild(tr); });
+    }).catch(function(){});
+  }
+  drawStrip(null); drawSpec(null); drawH7(null); drawDiode(null); drawMig(null); drawEB(null); drawTL(null); load();
+})();
+</script>
+</body>
+</html>

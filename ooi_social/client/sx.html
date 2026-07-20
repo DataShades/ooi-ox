@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>opendata.ly | SX — the Social Experience</title>
+<meta name="description" content="The OOI Social Experience — the publicly verifiable accord: personas, statements of intent over time, and their embodiments.">
+<style>
+:root { --bg:#0f1115; --card:#171a21; --ink:#e8e8e8; --dim:#9aa3ad; --line:#2a2f3a; --acc:#5ec8b7; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 Georgia,'Times New Roman',serif; padding:0 16px 64px; }
+header { display:flex; align-items:baseline; gap:12px; max-width:980px; margin:28px auto 8px; font-family:'Courier New',monospace; }
+header .sx { color:var(--acc); font-weight:bold; letter-spacing:2px; }
+header .mode { margin-left:auto; color:var(--dim); font-size:13px; }
+main { max-width:980px; margin:0 auto; }
+h1 { font-size:30px; margin:18px 0 6px; }
+.tag { color:var(--dim); margin-bottom:18px; }
+.note { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--acc); padding:12px 14px; margin:16px 0; font-size:14.5px; color:var(--dim); }
+.note b { color:var(--ink); }
+.note a { color:var(--acc); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:20px 0; }
+.card { background:var(--card); border:1px solid var(--line); padding:18px; }
+.card h2 { font-family:'Courier New',monospace; font-size:18px; color:var(--acc); margin-bottom:8px; }
+.card .dyn { color:var(--dim); font-size:12.5px; font-family:'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; }
+.card p { font-size:14.5px; color:#c9cfd6; margin:8px 0 14px; }
+.card a.button { display:inline-block; font-family:'Courier New',monospace; font-size:14px; color:var(--bg); background:var(--acc); padding:7px 14px; text-decoration:none; }
+footer { max-width:980px; margin:36px auto 0; color:var(--dim); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+footer a { color:var(--acc); }
+#counts { font-family:'Courier New',monospace; font-size:13px; color:var(--dim); }
+</style>
+</head>
+<body>
+<header><span class="sx">OOI · SX</span><span>opendata.ly — the Social Experience</span><span class="mode" id="mode">…</span></header>
+<main>
+  <h1>The publicly verifiable accord</h1>
+  <p class="tag">Personas publish <b>statements of intent over time</b>; their <b>constructs</b> are the
+  embodiments those intents cover. Three ways to orient the experience:</p>
+
+  <div class="note"><b>New here? Start with the understanding ladder.</b>
+  <a href="/sx/explainer">The OOI, explained without the vocabulary</a> — Experiment #1 of
+  the <b>SX understanding experiments</b>, an experiment held in the open: the page declares
+  itself, and in this build nothing you do there is recorded. Then the
+  <a href="/sx/outline">figurative outline</a>, then the three orientations below.</div>
+
+  <div class="note"><b>Good for contribution.</b> <a href="/sx/matters">The matters of note</a>
+  — the OOI&rsquo;s planned-but-unfinished business, presented openly so a participant can
+  generate a <b>statement of intent</b> to work on delivery. The ingress diode: reading is
+  free; the way across is an intent on the record.</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="dyn">being</div>
+      <h2>Atlas</h2>
+      <p>The map of personas and statements of intent — organised around the major areas of
+      work formed <i>from</i> the substance of what is <b>being</b>, toward <b>done</b>, in
+      the public space.</p>
+      <a class="button" href="/sx/atlas">Open the Atlas</a>
+    </div>
+    <div class="card">
+      <div class="dyn">knowing</div>
+      <h2>Observatory</h2>
+      <p>Orient to your own interests; admit the ingress of others&rsquo; — computed toward
+      your own <b>knowing</b>, or projection of knowing, via your capabilities of being.</p>
+      <a class="button" href="/sx/observatory">Open the Observatory</a>
+    </div>
+    <div class="card">
+      <div class="dyn">the projection</div>
+      <h2>Domicile</h2>
+      <p>A persona&rsquo;s own <b>embodiment</b> — the twin that projects from their local
+      domicile (OaOooa, a node server, or node memory): the 4&times;4 pre-projection, the
+      0&ndash;1 diode to other personas.</p>
+      <a class="button" href="/sx/domicile">Open the Domicile</a>
+    </div>
+  </div>
+
+  <div class="note"><b>A controlled web property.</b> This node runs the SX experience under
+  the RACI-oriented federation approach: the <b>Persona is Accountable</b> for what their
+  intents and embodiments say; the <b>operator is Responsible</b> for the surface; the wider
+  network is <b>Informed</b> through witnessing. The registry of record is the founding
+  sheet (recognition over replacement, v0); statements render from their Google-Doc source;
+  new publications will be witnessed at publish (<code>H_intent</code> → the FDV
+  <code>when</code>) — the accord never asserts an unwitnessed past.</div>
+
+  <div class="note" id="counts">loading the registry…</div>
+</main>
+<footer>
+  OOI — the Objective Observer Initiative &middot; SX alpha (LM-2 BUILD 1) &middot; the prior
+  art recognized: the founding personas&rsquo; statements of intent over time &middot; design:
+  <code>sx-prior-art-and-port-design.md</code> &middot; the OX node: <a href="/ox">/ox</a>
+</footer>
+<script>
+fetch('/sx/status').then(r=>r.json()).then(s=>{
+  document.getElementById('mode').textContent = 'node mode: ' + s.mode;
+  const c = s.summary;
+  document.getElementById('counts').innerHTML =
+    '<b>The registry:</b> ' + c.personas + ' personas · ' + c.sois +
+    ' statements of intent · ' + c.constructs + ' constructs (source: ' + c.source + ')';
+}).catch(()=>{ document.getElementById('counts').textContent = 'registry unavailable'; });
+</script>
+</body>
+</html>

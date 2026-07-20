@@ -1,0 +1,21 @@
+# EAS Build archive excludes.
+# This is a monorepo and EAS archives from the git root, so it does NOT honor the nested
+# ooi_oaooa/app/.gitignore -- without this file it sweeps in node_modules + the whole repo (~456 MB).
+# The Expo app build needs only ooi_oaooa/app (+ ooi_oaooa/core/src for the native build, M2).
+
+# dependencies + caches (installed fresh in the cloud)
+**/node_modules
+**/.expo
+**/dist
+.git
+
+# Rust core BUILD OUTPUTS (the source stays — the M2 cloud build compiles ooi_oaooa/core/src)
+ooi_oaooa/core/target
+ooi_oaooa/core/pkg-node
+ooi_oaooa/core/jniLibs
+ooi_oaooa/core/bindings
+
+# the OOI server / dashboard / sims / docs — not part of the mobile app build
+ooi_network
+dashboard.py
+swarm_simulator.py

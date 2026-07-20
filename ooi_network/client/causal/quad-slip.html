@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Quad Slip</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 820px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:760px; height:auto; display:block; }
+    #scene { cursor:grab; touch-action:none; }
+    #scene:active { cursor:grabbing; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    .controls input[type=range]{ accent-color:var(--ooi-accent); width:110px; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    .legend { display:flex; flex-wrap:wrap; gap:13px; font-size:11px; color:var(--ooi-muted); margin:6px 0 4px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .dt { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .ln { width:15px; border-top:3px solid; display:inline-block; }
+    .stat { display:inline-block; } .stat b { color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:40px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    select.num { width:auto; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                 border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .twocol { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+    .twocol .g2 { flex:0 0 auto; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Quad Slip</h1>
+    <div class="sub">oxexp-quad-slip · four slips, two gaps, one centre</div>
+  </header>
+
+  <div class="card">
+    <h2>Four slips in 3D &mdash; drag to orbit</h2>
+    <p class="cap">The double-slip x-pair (Slip 1/2, in the x-y plane) plus a z-pair (Slip 3/4 = Slip 1/2
+      rotated 90&deg; about the y-axis, in the y-z plane), all converging on the centre <code>(12.5, 0, 0)</code>
+      and the shared vertical y-axis. Two gaps now &mdash; the <b>x-gap</b> and the <b>z-gap</b> &mdash; lifted
+      onto the central gauge as heights in <b>y</b>. <i>Drag the scene to rotate; the hypothesis is that x and z
+      confine y into a projected differential &mdash; watch for it.</i></p>
+    <div class="legend">
+      <span><span class="ln" style="border-color:#6ee7b7"></span>A · triadic</span>
+      <span><span class="ln" style="border-color:#c8a96a;border-top-style:dashed"></span>B · dyadic bus</span>
+      <span><span class="dt" style="background:#6ee7b7"></span>x-gap catch</span>
+      <span><span class="dt" style="background:#7F77DD"></span>z-gap catch</span>
+      <span><span class="ln" style="border-color:#9a8f80"></span>y gauge / axes</span>
+    </div>
+    <canvas id="scene" width="1520" height="900"
+      aria-label="A 3D scene of four figure-2 slips forming a cross — two facing along x, two along z — with a vertical y gauge plotting the x-gap and z-gap as heights. Drag to orbit."></canvas>
+    <div class="controls">
+      <button id="pp">pause</button>
+      <label class="f">speed <input type="range" id="spd" min="0.5" max="6" step="0.5" value="2.5"></label>
+      <span id="spdt">2.5&times;</span>
+      <button id="reset">reset view</button>
+      <span style="flex:1"></span>
+      <span class="stat">laps <b id="laps">0</b></span>
+      <span class="stat">catches <b id="ncatch">0</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The 2D confinement &amp; the y-differential</h2>
+    <p class="cap">The gauge plane <code>(x-gap, z-gap)</code> &mdash; each catch a point. Congruent placement puts
+      them on the <b>diagonal</b> (x-gap = z-gap, the differential <code>x&minus;z = 0</code>); divergence spreads
+      them off it. The <b>y-projection</b> is that differential &mdash; flat now, the emergent signal to come.</p>
+    <div class="twocol">
+      <canvas id="g2d" class="g2" width="440" height="440"
+        aria-label="The (x-gap, z-gap) plane: catch points on the diagonal."></canvas>
+      <div class="note" id="g2dnote" style="flex:1;min-width:200px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The y-projection over laps &mdash; the recurring flip</h2>
+    <p class="cap">The y-differential <code>x&minus;z</code> at each catch, over laps. Congruent &rarr; flat at 0;
+      under <b>z-detune</b> it <b>oscillates</b>, each point coloured by the z-confinement's state &mdash;
+      <span style="color:#6ee7b7">facing</span> (z&gt;0) vs <span style="color:#f0997b">crossed</span> (z&lt;0). The
+      colour flips are the inversions &mdash; the tennis-racket tumble, the intermediate axis flipping.</p>
+    <canvas id="ytrace" width="1520" height="520"
+      aria-label="The y-projection (x-gap minus z-gap) versus lap, oscillating, points coloured facing vs crossed."></canvas>
+  </div>
+
+  <div class="card">
+    <h2>The pre-spacetime baseline &mdash; the sub-spacetime calibration</h2>
+    <p class="cap">The <b>result</b> of the slip &rarr; double-slip &rarr; quad-slip series. At one calibration the
+      y-projection becomes an <b>ontologically pure &lsquo;is&rsquo;</b> &mdash; a featureless coherence ramp read
+      through the 4-dp floor as a <b>pre-spacetime ground</b>: an <b>a-priori origin + 5 zeros</b> (the 6&times;6
+      pre-spacetime), after which the onto-epistemic <b>bit</b> resolves (~10 segments per epoch).
+      <i>Hypothesis:</i> this is the OOI&rsquo;s functional <b>sub-spacetime calibration</b> &mdash; the
+      &lsquo;is&rsquo; onto which the time/space epistemics anchor (<code>1 = 1 hour</code>, in the
+      ideal / aught / actual modes).</p>
+    <p class="cap"><b>Calibration (pinned):</b> mask <code>2,0,3,1</code> &middot; x-sep = z-sep <code>1.575</code> &middot;
+      z-detune <code>0.00000011</code> &middot; readout <code>4&nbsp;dp</code> &middot; laps <code>1024</code> &middot;
+      yellow <code>construct</code>. <i>The button runs this exact reference server-side &mdash; always the identical row.</i></p>
+    <button class="primary" id="loadbaseline">load &amp; run the baseline</button>
+    <div id="frameout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The Pi relationship &mdash; precision resolves the 'is' into the 'bit'</h2>
+    <p class="cap">How <b>Pi</b> (<code>readout_dp</code>, the precision) cuts the continuous 'is' into discrete bits.
+      <b>Top:</b> at Pi=4 the y-projection rises as a featureless ramp; the first <b>6 nodes</b> sit below the
+      <code>5&times;10&#8315;&#8309;</code> grid and read 0 (pre-spacetime), then the <b>bit resolves at lap 137</b>.
+      <b>Bottom:</b> bit-onset falls <b>~10&times; per +1&nbsp;dp</b> (1178 &rarr; 137 &rarr; 12 &rarr; 2) &mdash; the
+      precision/time law. <i>Not Euclidean &pi; &mdash; the substrate is polygonal; this is the defined Pi =
+      precision/time.</i></p>
+    <svg viewBox="0 0 680 540" width="100%" style="max-width:680px;height:auto;display:block" role="img"
+         aria-label="Top: the continuous y-projection ramp with the first 6 nodes below the Pi=4 grid reading zero, then the bit resolving at lap 137. Bottom: bit-onset falling tenfold per decimal place of precision.">
+      <text x="6" y="20" fill="#e8e2d6" font-size="14">Pi = 4: the precision grid cuts the continuous 'is' into discrete bits</text>
+      <rect x="70" y="50" width="312" height="200" fill="#6ee7b7" opacity="0.08"/>
+      <line x1="70" y1="250" x2="640" y2="250" stroke="#9a8f80" stroke-width="1"/>
+      <line x1="70" y1="50" x2="70" y2="250" stroke="#9a8f80" stroke-width="1"/>
+      <line x1="70" y1="159" x2="640" y2="159" stroke="#9a8f80" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="636" y="153" text-anchor="end" fill="#9a8f80" font-size="11">Pi grid: 5&times;10&#8315;&#8309; (the 0 &rarr; 0.0001 step)</text>
+      <line x1="382" y1="50" x2="382" y2="250" stroke="#f0997b" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="388" y="62" fill="#f0997b" font-size="11">bit onset &middot; lap 137</text>
+      <text x="80" y="242" fill="#9a8f80" font-size="11">pre-spacetime &mdash; 6 nodes read 0</text>
+      <polyline points="72,249 95,241 175,214 198,206 280,178 303,170 382,143 405,135 485,108 508,100 590,72 610,65" fill="none" stroke="#9a8f80" stroke-width="1.5"/>
+      <circle cx="72" cy="249" r="4" fill="#6ee7b7"/><circle cx="95" cy="241" r="4" fill="#6ee7b7"/>
+      <circle cx="175" cy="214" r="4" fill="#6ee7b7"/><circle cx="198" cy="206" r="4" fill="#6ee7b7"/>
+      <circle cx="280" cy="178" r="4" fill="#6ee7b7"/><circle cx="303" cy="170" r="4" fill="#6ee7b7"/>
+      <circle cx="382" cy="143" r="4" fill="#f0997b"/><circle cx="405" cy="135" r="4" fill="#f0997b"/>
+      <circle cx="485" cy="108" r="4" fill="#f0997b"/><circle cx="508" cy="100" r="4" fill="#f0997b"/>
+      <circle cx="590" cy="72" r="4" fill="#f0997b"/><circle cx="610" cy="65" r="4" fill="#f0997b"/>
+      <text x="64" y="254" text-anchor="end" fill="#9a8f80" font-size="11">0</text>
+      <text x="64" y="163" text-anchor="end" fill="#9a8f80" font-size="11">5</text>
+      <text x="64" y="72" text-anchor="end" fill="#9a8f80" font-size="11">10</text>
+      <text x="30" y="162" fill="#9a8f80" font-size="11" transform="rotate(-90 30 162)">raw |y| &times;10&#8315;&#8309;</text>
+      <text x="70" y="266" text-anchor="middle" fill="#9a8f80" font-size="11">0</text>
+      <text x="382" y="266" text-anchor="middle" fill="#9a8f80" font-size="11">137</text>
+      <text x="636" y="266" text-anchor="end" fill="#9a8f80" font-size="11">250 laps</text>
+      <text x="6" y="310" fill="#e8e2d6" font-size="14">The law: each +1 dp of precision &rArr; ~10&times; sooner ingress</text>
+      <line x1="120" y1="490" x2="610" y2="490" stroke="#9a8f80" stroke-width="1"/>
+      <line x1="120" y1="320" x2="120" y2="490" stroke="#9a8f80" stroke-width="1"/>
+      <text x="44" y="412" fill="#9a8f80" font-size="11" transform="rotate(-90 44 412)">bit-onset (log, laps)</text>
+      <polyline points="140,327 287,376 433,433 580,474" fill="none" stroke="#f0997b" stroke-width="2"/>
+      <circle cx="140" cy="327" r="5" fill="#f0997b"/><circle cx="287" cy="376" r="5" fill="#f0997b"/>
+      <circle cx="433" cy="433" r="5" fill="#f0997b"/><circle cx="580" cy="474" r="5" fill="#f0997b"/>
+      <text x="140" y="318" text-anchor="middle" fill="#e8e2d6" font-size="12">1178</text>
+      <text x="297" y="372" fill="#e8e2d6" font-size="12">137</text>
+      <text x="443" y="429" fill="#e8e2d6" font-size="12">12</text>
+      <text x="590" y="470" fill="#e8e2d6" font-size="12">2</text>
+      <text x="140" y="506" text-anchor="middle" fill="#9a8f80" font-size="11">dp 3</text>
+      <text x="287" y="506" text-anchor="middle" fill="#6ee7b7" font-size="11">dp 4 (baseline)</text>
+      <text x="433" y="506" text-anchor="middle" fill="#9a8f80" font-size="11">dp 5</text>
+      <text x="580" y="506" text-anchor="middle" fill="#9a8f80" font-size="11">dp 6</text>
+      <text x="365" y="526" text-anchor="middle" fill="#9a8f80" font-size="11">Pi (precision, decimal places) &rarr;</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Run &rarr; record</h2>
+    <p class="cap">Each run computes the four slips server-side (each its own figure-2 pass) and records the gaps
+      at every catch. <code>x-gap</code> and <code>z-gap</code> are congruent until the placements diverge &mdash;
+      <b>x-sep</b> / <b>z-sep</b> set the Slip&nbsp;1&harr;2 and Slip&nbsp;3&harr;4 separations (25 each = congruent;
+      <i>placement</i> diffs &mdash; the y-projection's constant offset is <code>x-sep&minus;z-sep</code>),
+      <b>z-detune</b> a <i>dynamics</i> diff (the oscillation); <b>Pi (dp)</b> the readout precision at which the
+      y-projection resolves to <i>discrete</i> &mdash; it sets the pre-spacetime depth (4 = the baseline ground).</p>
+    <div class="controls">
+      <label class="f">mask
+        <input class="num" id="m0" value="2"><input class="num" id="m1" value="0">
+        <input class="num" id="m2" value="3"><input class="num" id="m3" value="1"></label>
+      <label class="f">yellow
+        <select class="num" id="yellow"><option>construct</option><option>origin</option>
+          <option>apex</option><option>node</option></select></label>
+      <label class="f">laps <input class="num" id="runlaps" placeholder="beat"></label>
+      <label class="f">x-sep <input class="num" id="xsepc" value="25"></label>
+      <label class="f">z-sep <input class="num" id="zsepc" value="25"></label>
+      <label class="f">z-detune <input class="num" id="zdet" value="0"></label>
+      <label class="f">Pi (dp) <input class="num" id="pidp" value="4"></label>
+      <button class="primary" id="run">run &rarr; record</button>
+    </div>
+    <div id="runout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The z-detune sweep &mdash; the winding ratio</h2>
+    <p class="cap">Sweep <b>z-detune</b> (over the composer's mask / laps / x-sep / z-sep above) and read, at each
+      step, the <b style="color:#6ee7b7">winding ratio</b> z/x (the catch-count ratio &mdash; the dynamical
+      "winding number") and the <b style="color:#f0997b">y-projection amplitude</b> (max |x&minus;z|). The two pairs
+      are <i>independent</i> (no coupling), so the prediction is the <b>null</b> one &mdash; a <i>smooth descent</i>,
+      not a mode-locked staircase. The shaded band marks the widest equal-ratio plateau: a wide lock would mean a
+      privileged ratio (e.g. the golden mean); a thin one means the ratio just slides. <i>Seen in the data.</i></p>
+    <div class="controls">
+      <label class="f">z-detune <input class="num" id="swa" value="0"> &rarr; <input class="num" id="swb" value="1.2"></label>
+      <label class="f">steps <input class="num" id="swn" value="80"></label>
+      <button class="primary" id="sweep">sweep</button>
+    </div>
+    <canvas id="swcv" width="1520" height="520"
+      aria-label="The winding ratio z/x (teal) and the y-projection amplitude (coral) versus z-detune."></canvas>
+    <div id="swnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded run (oxexp-quad-slip · local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th class="l">mask</th><th>laps</th><th>slip</th>
+        <th>x-sep</th><th>z-sep</th><th>z-detune</th><th title="Pi: readout precision (dp)">Pi</th><th class="l" title="Slip 1,2,3,4 catches">catches</th>
+        <th>x-gap</th><th>z-gap</th><th title="max |x-gap − z-gap|">y-proj</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-quad-slip · physics_engine <code>causal_set</code>). Each slip reuses
+    <code>figure2_coincidence.py</code> independently; the dataset is local-first. Two perpendicular confinements
+    sharing a centre &mdash; the kernel for the y-projection of differentiality.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('scene'), ctx=cv.getContext('2d'); ctx.scale(2,2);
+  var CW=760, CH=450;
+  var TEAL='#6ee7b7', GOLDB='#c8a96a', PURP='#7F77DD', GOLD='#fde68a', MUTE='#9a8f80', INK='#e8e2d6';
+
+  // base loops in (a,b) [a = along-facing, b = +y height]
+  var A=[[0,0],[5,2],[11,1],[0,0]], B=[[0,0],[11.5,0.5],[0,0]];
+  function segs(loop){var o=[],tot=0;for(var i=0;i<loop.length-1;i++){var p=loop[i],q=loop[i+1];
+    var L=Math.hypot(q[0]-p[0],q[1]-p[1]);o.push({p:p,q:q,L:L,s0:tot});tot+=L;}return {segs:o,len:tot};}
+  function ptAt(LL,s){s=((s%LL.len)+LL.len)%LL.len;for(var i=0;i<LL.segs.length;i++){var g=LL.segs[i];
+    if(s<=g.s0+g.L){var f=g.L?(s-g.s0)/g.L:0;return [g.p[0]+(g.q[0]-g.p[0])*f, g.p[1]+(g.q[1]-g.p[1])*f];}}
+    return LL.segs[LL.segs.length-1].q;}
+  var LA=segs(A), LB=segs(B), T=LA.len, Dd=LB.len;
+
+  // the four 3D placements: (a,b) -> [x,y,z]. xsep = Slip 1<->Slip 2 x-distance (cross re-centres at
+  // cx = xsep/2); zsep = Slip 3<->Slip 4 separation (origins at ±hz = ±zsep/2). The scene tracks both.
+  var xsep=25, cx=12.5, zsep=25, hz=12.5;
+  var XF={
+    slip1:function(a,b){return [a, b, 0];},
+    slip2:function(a,b){return [xsep-a, b, 0];},
+    slip3:function(a,b){return [cx, b, hz-a];},
+    slip4:function(a,b){return [cx, b, -hz+a];}
+  };
+
+  // orbit camera
+  var az=0.7, el=0.45, CX=12.5, CY=7, CZ=0, SC=12.6;
+  function proj(p){
+    var x=p[0]-CX, y=p[1]-CY, z=p[2]-CZ;
+    var ca=Math.cos(az), sa=Math.sin(az);
+    var hx=x*ca - z*sa, dep=x*sa + z*ca;
+    var ce=Math.cos(el), se=Math.sin(el);
+    return [CW/2 + hx*SC, CH*0.60 + (dep*se - y*ce)*SC];
+  }
+  function line3(a,b,color,w,dash){var p=proj(a),q=proj(b);ctx.beginPath();ctx.setLineDash(dash||[]);
+    ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);}
+  function dot3(p,r,color,fill){var s=proj(p);ctx.beginPath();ctx.arc(s[0],s[1],r,0,7);
+    if(fill===false){ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();}else{ctx.fillStyle=color;ctx.fill();}}
+  function loop3(xf, LL, color, dash){
+    ctx.beginPath();ctx.setLineDash(dash||[]);
+    for(var i=0;i<LL.segs.length;i++){var g=LL.segs[i];var a=proj(xf(g.p[0],g.p[1])),b=proj(xf(g.q[0],g.q[1]));
+      if(i===0)ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
+  function label3(p,txt,color){var s=proj(p);ctx.fillStyle=color;ctx.font='11px sans-serif';ctx.fillText(txt,s[0]+4,s[1]-4);}
+
+  var run=null;   // {gap_points:[{lap,x_gap,z_gap,direction}], laps, slip, beat, x_gap_max,...}
+  var t=0, playing=true, speed=2.5, last=0, UPS=10;
+  function gaugeTop(){ return run ? Math.max(2, (parseFloat(run.x_gap_max)||21)) : 21; }
+
+  function frame(now){
+    if(!last)last=now; var dt=(now-last)/1000; last=now;
+    if(playing) t+=speed*UPS*dt;
+    var animLaps = run? run.laps : Math.round(Dd/Math.abs(Dd-T));
+    if(t > animLaps*T) t=0;
+    ctx.clearRect(0,0,CW,CH);
+
+    // ground axes through the centre: x (to xsep), z (±12.5) at cx, and the vertical y gauge at cx
+    line3([0,0,0],[xsep,0,0],'rgba(154,143,128,0.35)',1,[]);          // x axis
+    line3([cx,0,-hz],[cx,0,hz],'rgba(154,143,128,0.35)',1,[]);        // z axis
+    var gtop=gaugeTop()*1.05;
+    line3([cx,0,0],[cx,gtop,0],'rgba(154,143,128,0.5)',1,[3,4]);      // y gauge
+    [10,20].forEach(function(gv){ if(gv<=gtop){ line3([cx-0.3,gv,0],[cx+0.3,gv,0],MUTE,1,[]);
+      var s=proj([cx+0.3,gv,0]); ctx.fillStyle=MUTE; ctx.font='10px sans-serif'; ctx.fillText(gv,s[0]+3,s[1]+3);} });
+    var sgt=proj([cx,gtop,0]); ctx.fillStyle=MUTE; ctx.font='10px sans-serif'; ctx.fillText('gap (y)',sgt[0]-10,sgt[1]-6);
+
+    // the four slips
+    ['slip1','slip2','slip3','slip4'].forEach(function(name){
+      var xf=XF[name];
+      loop3(xf,LA,TEAL,[]); loop3(xf,LB,GOLDB,[7,5]);
+      var pa=ptAt(LA,t%T), pb=ptAt(LB,t%Dd);
+      dot3(xf(pa[0],pa[1]),4,TEAL); dot3(xf(pb[0],pb[1]),4,GOLDB);
+    });
+    label3(XF.slip1(11,1),'1',MUTE); label3(XF.slip2(11,1),'2',MUTE);
+    label3(XF.slip3(11,1),'3',MUTE); label3(XF.slip4(11,1),'4',MUTE);
+
+    // catch gauge: x-gap dots (offset +x, x-y plane) and z-gap dots (offset +z, y-z plane)
+    var lap=Math.floor(t/T), nlit=0;
+    if(run){ run.points.forEach(function(p){ if(p.lap<=lap){
+      dot3([cx+0.4, p.x_gap, 0], 3.5, TEAL);        // x-gap, lifted into y
+      dot3([cx, p.z_gap, 0.6], 3.5, PURP, false);   // z-gap, lifted into y (ring)
+      nlit++;
+    }});}
+    document.getElementById('laps').textContent=lap;
+    document.getElementById('ncatch').textContent=nlit;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?'pause':'play';};
+  document.getElementById('spd').oninput=function(){speed=parseFloat(this.value);document.getElementById('spdt').textContent=this.value+'×';};
+  document.getElementById('reset').onclick=function(){az=0.7;el=0.45;};
+
+  // drag-to-orbit
+  var dragging=false, lx=0, ly=0;
+  function down(e){dragging=true; var t=e.touches?e.touches[0]:e; lx=t.clientX; ly=t.clientY; e.preventDefault();}
+  function move(e){ if(!dragging)return; var t=e.touches?e.touches[0]:e;
+    az += (t.clientX-lx)*0.01; el += (t.clientY-ly)*0.01;
+    el=Math.max(0.05, Math.min(1.5, el)); lx=t.clientX; ly=t.clientY; e.preventDefault();}
+  function up(){dragging=false;}
+  cv.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',down); cv.addEventListener('touchmove',move); cv.addEventListener('touchend',up);
+
+  // the 2D (x-gap, z-gap) gauge
+  var g2=document.getElementById('g2d'), gx=g2.getContext('2d'); gx.scale(2,2);
+  function draw2d(){
+    var W=220, H=220, pad=30; gx.clearRect(0,0,W,H);
+    var lo=10, hi=22;
+    if(run && run.points.length){ var allg=run.points.reduce(function(m,p){return [Math.min(m[0],p.x_gap,p.z_gap),Math.max(m[1],p.x_gap,p.z_gap)];},[1e9,-1e9]);
+      lo=Math.floor(allg[0]-1); hi=Math.ceil(allg[1]+1); }
+    function X(v){return pad+(v-lo)/((hi-lo)||1)*(W-pad-8);}
+    function Y(v){return H-pad-(v-lo)/((hi-lo)||1)*(H-pad-8);}
+    gx.strokeStyle='var(--ooi-border)'; // axes
+    gx.strokeStyle='#3a3128'; gx.lineWidth=1;
+    gx.beginPath(); gx.moveTo(pad,8); gx.lineTo(pad,H-pad); gx.lineTo(W-8,H-pad); gx.stroke();
+    // diagonal x=z
+    gx.strokeStyle='rgba(154,143,128,0.5)'; gx.setLineDash([3,3]);
+    gx.beginPath(); gx.moveTo(X(lo),Y(lo)); gx.lineTo(X(hi),Y(hi)); gx.stroke(); gx.setLineDash([]);
+    gx.fillStyle=MUTE; gx.font='10px sans-serif';
+    gx.fillText('x-gap', W/2-12, H-8); gx.save(); gx.translate(10,H/2+12); gx.rotate(-Math.PI/2); gx.fillText('z-gap',0,0); gx.restore();
+    gx.fillText('x = z', X(hi)-26, Y(hi)+12);
+    if(run){ run.points.forEach(function(p){ gx.fillStyle = (p.direction==='approaching')?TEAL:'#f0997b';
+      gx.beginPath(); gx.arc(X(p.x_gap),Y(p.z_gap),3,0,7); gx.fill(); }); }
+  }
+
+  var tcv=document.getElementById('ytrace'), tx=tcv.getContext('2d'); tx.scale(2,2);
+  function drawTrace(){
+    var W=760, H=260, pad=40; tx.clearRect(0,0,W,H);
+    if(!run || !run.points || !run.points.length){ tx.fillStyle=MUTE; tx.font='12px sans-serif';
+      tx.fillText('run with a z-detune to see the y-projection oscillate.', pad, H/2); return; }
+    var P=run.points.slice().sort(function(a,b){return a.lap-b.lap;});
+    var laps=P.map(function(p){return p.lap;}), diffs=P.map(function(p){return p.diff;});
+    var x0=Math.min.apply(null,laps), x1=Math.max.apply(null,laps);
+    var ylo=Math.min.apply(null,[0].concat(diffs)), yhi=Math.max.apply(null,[0].concat(diffs));
+    var pd=(yhi-ylo)*0.1||1; ylo-=pd; yhi+=pd;
+    function X(l){return pad+(l-x0)/((x1-x0)||1)*(W-pad-12);}
+    function Y(v){return H-pad-(v-ylo)/((yhi-ylo)||1)*(H-pad-14);}
+    var yz=Y(0);
+    tx.strokeStyle='rgba(232,226,214,0.5)'; tx.lineWidth=1; tx.beginPath(); tx.moveTo(pad,yz); tx.lineTo(W-10,yz); tx.stroke();
+    tx.fillStyle=MUTE; tx.font='10px sans-serif'; tx.fillText('y = 0 (locked)', W-78, yz-4);
+    tx.strokeStyle='rgba(154,143,128,0.6)'; tx.lineWidth=1.3; tx.beginPath();
+    P.forEach(function(p,i){ var x=X(p.lap),y=Y(p.diff); if(i)tx.lineTo(x,y); else tx.moveTo(x,y); }); tx.stroke();
+    P.forEach(function(p){ tx.fillStyle=(p.z_gap<0)?'#f0997b':'#6ee7b7';
+      tx.beginPath(); tx.arc(X(p.lap),Y(p.diff),3,0,7); tx.fill(); });
+    tx.fillStyle=MUTE; tx.fillText('lap '+x0+' → '+x1, pad, H-5);
+    tx.save(); tx.translate(12,pad+44); tx.rotate(-Math.PI/2); tx.fillText('y-projection (x−z)', 0,0); tx.restore();
+  }
+
+  function applyRun(o){
+    run={points:o.gap_points, laps:o.laps, slip:o.slip, beat:o.beat,
+         x_gap_max:o.x_gap_max, x_gap_min:o.x_gap_min, z_gap_max:o.z_gap_max, z_gap_min:o.z_gap_min};
+    xsep=(o.x_sep!=null)?parseFloat(o.x_sep):25; cx=xsep/2; CX=cx;   // the cross re-centres at xsep/2
+    zsep=(o.z_sep!=null)?parseFloat(o.z_sep):25; hz=zsep/2;          // the z-pair widens/narrows about z=0
+    t=0; draw2d(); drawTrace();
+    var diff=(o.diff_abs_max!=null)?parseFloat(o.diff_abs_max):0;
+    document.getElementById('g2dnote').innerHTML='x-sep <b>'+(o.x_sep||25)+'</b> · z-sep <b>'+(o.z_sep||25)+'</b> · z-detune <b>'+(o.z_detune||0)+'</b> · x-gap '+o.x_gap_min+'–'+o.x_gap_max+
+      ' · z-gap '+o.z_gap_min+'–'+o.z_gap_max+' · <b>y-projection</b> max |x−z| = <b>'+diff.toFixed(4)+
+      '</b> ('+(diff<1e-6?'<b>0</b> — congruent, the pairs locked':'<b>lifted</b> — the symmetry is broken')+').';
+    var fo=document.getElementById('frameout'), f=o.frame;
+    if(fo){ if(f){ var dp=(o.readout_dp!=null?o.readout_dp:4), isBase=(f.zero_nodes===6 && f.segments_first_epoch===10 && dp==4);
+      fo.innerHTML='<b>Pi (dp) '+dp+'</b> · <b>pre-spacetime depth '+f.zero_nodes+'</b> (a-priori + '+
+        f.pre_spacetime_zeros+' zeros) · <b>bit onset</b> (&lsquo;is&rsquo;&rarr;&lsquo;bit&rsquo;) lap <b>'+
+        (f.bit_onset_lap!=null?f.bit_onset_lap:'—')+'</b> · <b>'+f.segments_first_epoch+'</b> segments / epoch'+
+        (isBase?' — <b style="color:#6ee7b7">baseline ground</b> (Pi 4: 1 a-priori + 5 zeros, 10/epoch).':'.');
+      } else fo.textContent=''; }
+  }
+
+  function curMask(){return ['m0','m1','m2','m3'].map(function(id){return parseFloat(document.getElementById(id).value);});}
+  var runBtn=document.getElementById('run'), runout=document.getElementById('runout');
+  runBtn.onclick=function(){
+    var body={mask:curMask(), yellow:document.getElementById('yellow').value};
+    var lp=document.getElementById('runlaps').value; if(lp!=='') body.laps=parseInt(lp,10);
+    body.z_detune=parseFloat(document.getElementById('zdet').value)||0;
+    body.x_sep=parseFloat(document.getElementById('xsepc').value)||25;
+    body.z_sep=parseFloat(document.getElementById('zsepc').value)||25;
+    body.readout_dp=parseInt(document.getElementById('pidp').value,10)||4;
+    runBtn.disabled=true; runout.textContent='running…';
+    fetch('/quad-slip/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var o=res.j.run; applyRun(o);
+          runout.innerHTML='recorded seq '+res.j.seq+' — x-sep '+o.x_sep+', z-sep '+o.z_sep+', z-detune '+o.z_detune+', catches '+
+            o.catches_each.slip1+'/'+o.catches_each.slip2+'/'+o.catches_each.slip3+'/'+o.catches_each.slip4+
+            ', x-gap '+o.x_gap_min+'–'+o.x_gap_max+', z-gap '+o.z_gap_min+'–'+o.z_gap_max+', y-projection '+o.diff_abs_max+'.';
+          load(); } })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  // run the PINNED canonical baseline (server-defined) — always the identical reference row — and
+  // reflect the pinned calibration in the composer
+  var blBtn=document.getElementById('loadbaseline');
+  if(blBtn) blBtn.onclick=function(){
+    blBtn.disabled=true; runout.textContent='running the pinned baseline…';
+    fetch('/quad-slip/baseline',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var o=res.j.run, B=res.j.baseline||{};
+          if(B.mask){ ['m0','m1','m2','m3'].forEach(function(id,i){ document.getElementById(id).value=B.mask[i]; }); }
+          if(B.yellow) document.getElementById('yellow').value=B.yellow;
+          document.getElementById('xsepc').value=B.x_sep; document.getElementById('zsepc').value=B.z_sep;
+          document.getElementById('zdet').value=B.z_detune; document.getElementById('pidp').value=B.readout_dp;
+          document.getElementById('runlaps').value=B.laps;
+          applyRun(o);
+          runout.innerHTML='recorded seq '+res.j.seq+' — <b>pinned baseline</b> (laps '+B.laps+', Pi '+B.readout_dp+
+            ', detune '+B.z_detune+'), y-projection '+o.diff_abs_max+'.';
+          load(); } })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ blBtn.disabled=false; });
+  };
+
+  // the z-detune sweep: winding ratio z/x (teal) + y-projection amplitude (coral) vs z-detune
+  var swcv=document.getElementById('swcv'), sw=swcv.getContext('2d'); sw.scale(2,2);
+  function drawSweep(s){
+    var W=760, H=260, pad=46; sw.clearRect(0,0,W,H);
+    if(!s || !s.points || !s.points.length){ sw.fillStyle=MUTE; sw.font='12px sans-serif';
+      sw.fillText('run a sweep to map the winding ratio vs z-detune.', pad, H/2); return; }
+    var P=s.points, x0=s.detune_start, x1=s.detune_end;
+    function X(d){ return pad+(d-x0)/((x1-x0)||1)*(W-pad-52); }
+    var rs=P.map(function(p){return p.ratio;});
+    var rlo=Math.min(0.8, Math.min.apply(null,rs)), rhi=1.02;
+    function Yr(v){ return H-pad-(v-rlo)/((rhi-rlo)||1)*(H-pad-16); }
+    var ymax=s.y_amp_max||1;
+    function Ya(v){ return H-pad-(v/ymax)*(H-pad-16); }
+    // widest plateau band
+    if(s.widest_rung){ var w=s.widest_rung; sw.fillStyle='rgba(110,231,183,0.10)';
+      sw.fillRect(X(w.from), 8, Math.max(1.5, X(w.to)-X(w.from)), H-pad-8); }
+    // axes
+    sw.strokeStyle='#3a3128'; sw.lineWidth=1; sw.beginPath(); sw.moveTo(pad,8); sw.lineTo(pad,H-pad); sw.lineTo(W-48,H-pad); sw.stroke();
+    // y-amplitude curve (coral)
+    sw.strokeStyle='#f0997b'; sw.lineWidth=1.4; sw.beginPath();
+    P.forEach(function(p,i){ var x=X(p.z_detune),y=Ya(p.y_amp); if(i)sw.lineTo(x,y); else sw.moveTo(x,y); }); sw.stroke();
+    // winding ratio (teal) + points
+    sw.strokeStyle=TEAL; sw.lineWidth=1.6; sw.beginPath();
+    P.forEach(function(p,i){ var x=X(p.z_detune),y=Yr(p.ratio); if(i)sw.lineTo(x,y); else sw.moveTo(x,y); }); sw.stroke();
+    sw.fillStyle=TEAL; P.forEach(function(p){ sw.beginPath(); sw.arc(X(p.z_detune),Yr(p.ratio),2,0,7); sw.fill(); });
+    // labels + ratio ticks
+    sw.fillStyle=MUTE; sw.font='10px sans-serif';
+    sw.fillStyle=TEAL; sw.fillText('z/x ratio', pad+4, 16);
+    sw.fillStyle='#f0997b'; sw.fillText('y-amp 0–'+ymax.toFixed(1), W-92, 16);
+    sw.fillStyle=MUTE; sw.fillText('z-detune '+x0+' → '+x1, pad, H-6);
+    [rlo,(rlo+rhi)/2,rhi].forEach(function(rv){ sw.fillText(rv.toFixed(2), 8, Yr(rv)+3); });
+  }
+
+  var sweepBtn=document.getElementById('sweep'), swnote=document.getElementById('swnote');
+  sweepBtn.onclick=function(){
+    var body={ mask:curMask(), yellow:document.getElementById('yellow').value,
+               detune_start:parseFloat(document.getElementById('swa').value)||0,
+               detune_end:parseFloat(document.getElementById('swb').value)||1.2,
+               steps:parseInt(document.getElementById('swn').value,10)||80,
+               x_sep:parseFloat(document.getElementById('xsepc').value)||25,
+               z_sep:parseFloat(document.getElementById('zsepc').value)||25 };
+    var lp=document.getElementById('runlaps').value; if(lp!=='') body.laps=parseInt(lp,10);
+    sweepBtn.disabled=true; swnote.textContent='sweeping…';
+    fetch('/quad-slip/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ swnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var s=res.j.sweep; drawSweep(s); var w=s.widest_rung||{};
+          var span=(s.detune_end-s.detune_start)||1, locked=(w.width!=null && w.width >= 0.30*span);
+          swnote.innerHTML='laps <b>'+s.laps+'</b> · x-catches <b>'+s.x_catches+'</b> (constant) · z/x <b>'+
+            s.ratio_first+' → '+s.ratio_last+'</b> over '+s.distinct_ratios+' distinct ratios · widest plateau <b>z/x='+
+            (w.ratio!=null?w.ratio:'—')+'</b> (Δdetune '+(w.width!=null?w.width:'—')+'). '+
+            (locked ? '<b>A wide plateau</b> — a candidate lock; inspect the ratio.'
+                    : '<b>No wide lock</b> — the ratio slides smoothly. The pairs are independent (no coupling), so no mode-locking / no φ-privileged plateau: the y-projection is a linear beat between two uncoupled clocks.'); }
+      })
+      .catch(function(){ swnote.textContent='backend unavailable'; })
+      .then(function(){ sweepBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/quad-slip/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      var runs=(d.runs||[]);
+      runs.slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.mask,'l'); td(r.laps); td(r.slip);
+        td(r.x_sep); td(r.z_sep); td(r.z_detune); td(r.readout_dp);
+        td([r.s1_catches,r.s2_catches,r.s3_catches,r.s4_catches].join(','),'l');
+        td((r.x_gap_min||'')+'–'+(r.x_gap_max||'')); td((r.z_gap_min||'')+'–'+(r.z_gap_max||''));
+        td(r.diff_abs_max);
+        tb.appendChild(tr); });
+      if(!run && runs.length){ var L=runs[runs.length-1]; if(L.gap_points){ try{ applyRun({
+        gap_points:JSON.parse(L.gap_points), laps:L.laps, slip:L.slip, beat:L.beat,
+        x_gap_min:L.x_gap_min, x_gap_max:L.x_gap_max, z_gap_min:L.z_gap_min, z_gap_max:L.z_gap_max,
+        x_sep:L.x_sep, z_sep:L.z_sep, z_detune:L.z_detune, diff_abs_max:L.diff_abs_max,
+        catches_each:{slip1:L.s1_catches,slip2:L.s2_catches,slip3:L.s3_catches,slip4:L.s4_catches}}); }catch(e){} } }
+    }).catch(function(){});
+  }
+  draw2d(); drawTrace(); drawSweep(); load();
+})();
+</script>
+</body>
+</html>

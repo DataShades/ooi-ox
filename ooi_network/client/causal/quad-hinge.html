@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Quad Hinge</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 820px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:760px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    .legend { display:flex; flex-wrap:wrap; gap:13px; font-size:11px; color:var(--ooi-muted); margin:6px 0 4px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .dt { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:60px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; }
+    .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Quad Hinge</h1>
+    <span class="sub">oxexp-quad-hinge &middot; two folded double-hinges</span>
+  </header>
+
+  <div class="card">
+    <h2>Two folded pairs &mdash; mutually assured</h2>
+    <p class="cap">Two <b>folded double-hinges</b> (A, B), each with its own relational difference. Each folds to the
+      ground's coherent precision &mdash; the <b style="color:#6ee7b7">shared 0</b> (<code>knowing = being</code>,
+      &asymp;&nbsp;4.23) &mdash; and reaches its <b>witness horizon</b>, the <b>1</b> (<code>knowing = 2&middot;being</code>,
+      one half-life up). Both are <b>grounded in the same immutable prior</b> (the pinned baseline) &mdash; the
+      <b>a priori foundation</b>, not negotiated and <i>not a tolerance</i>. <b>Identity</b> of stance
+      (<code>rate A = rate B</code>) &rarr; an <i>identical</i> fold, exactly, at any value; a <b>relational
+      difference</b> is <i>measured</i> (the fold-slip), never <b>captured</b> by a range. v1 co-measures in
+      <b>parallel</b> (an <b>XOR</b> match: agree / differ per Pi). <i>(Hypothesis for v2: a witness is more a
+      <b>sponge</b> &mdash; absorptive, a kind of indifference &mdash; than a concurrent XOR match.)</i></p>
+    <div class="legend">
+      <span><span class="dt" style="background:#6ee7b7"></span>agree (XOR 0)</span>
+      <span><span class="dt" style="background:#f0997b"></span>differ (XOR 1)</span>
+      <span>&middot; grounded in the shared prior = a priori (identity &rarr; exact)</span>
+    </div>
+    <canvas id="quad" width="1520" height="560"
+      aria-label="Two folded double-hinges sharing a fold (the 0) despite different beings, both reaching a witness horizon (the 1), with the per-Pi XOR agreement strip."></canvas>
+    <div class="controls">
+      <label class="f">rate-eps A <input class="num" id="ra" value="1.0"></label>
+      <label class="f">rate-eps B <input class="num" id="rb" value="3.0"></label>
+      <label class="f">laps <input class="num" id="laps" value="262144"></label>
+      <button class="primary" id="run">run &rarr; record</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>rate-eps A / B</b> &mdash; the two folded double-hinges' relational differences. They may
+        differ freely (that's the point &mdash; different beings, <i>same</i> fold). Keep both <b>moderate</b>
+        (well-resolved). <i>Try A 1, B 3.</i></span>
+      <span class="fld"><b>laps</b> &mdash; how far each double-hinge observes; must exceed each witness horizon to
+        settle its fold. <i>Leave at 262144.</i></span>
+      <span class="fld look"><b>What to look for:</b> A and B have <i>different</i> beings but the <b>same fold</b>
+        (fold-slip &asymp; 0) and each reaches its 1 &rarr; <b>mutually assured</b>, XOR agreeing at every Pi.</span>
+    </div>
+    <div id="runout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Why folded pairs, not a third hinge &mdash; the chaos contrast</h2>
+    <p class="cap">Sweep the difference and read two things. The <b style="color:#6ee7b7">fold</b> (the 0) is a
+      <b>fixed point</b> &mdash; every rate lands &asymp;&nbsp;4.2, a tiny spread &mdash; so folded pairs can agree on
+      it. The raw <b style="color:#f0997b">being</b> is a <b>moving target</b> (<code>&prop; 1/rate</code>, a wide
+      spread), so a <b>bare, unfolded third hinge</b> &mdash; which only has its being &mdash; offers no shared 0:
+      the double-pendulum chaos. <b>Compose folded pairs</b> (share the fixed point), never a bare being. <i>(Push the
+      range extreme and the fold itself drifts &mdash; the regime caution: over-extending the difference is its own
+      instability.)</i></p>
+    <div class="controls">
+      <label class="f">rate-eps from <input class="num" id="cmin" value="0.7"></label>
+      <label class="f">to <input class="num" id="cmax" value="3"></label>
+      <label class="f">points <input class="num" id="cn" value="9"></label>
+      <button class="primary" id="chaosb">sweep the contrast</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>rate-eps from / to</b> &mdash; the difference range to sweep (log-spaced). Stay
+        <b>well-resolved</b> for the clean fixed point; widen to watch the fold begin to drift. <i>Try 0.7 &rarr; 3.</i></span>
+      <span class="fld"><b>points</b> &mdash; samples across the range. <i>9 typical.</i></span>
+      <span class="fld look"><b>What to look for:</b> the <b style="color:#6ee7b7">fold</b> stays flat (a fixed point,
+        agreeable) while the <b style="color:#f0997b">being</b> scatters wildly (a moving target) &mdash; that gap is
+        why a bare hinge brings chaos.</span>
+    </div>
+    <canvas id="chaos" width="1520" height="640"
+      aria-label="Top: the fold precision versus rate, nearly flat (a fixed point). Bottom: the being versus rate, scattering widely (a moving target)."></canvas>
+    <div id="chaosnote" class="note"></div>
+    <div class="dials">
+      <span class="fld"><b>Recorded readings (measured).</b></span>
+      <span class="fld"><b>&#9312; Stability windows &mdash; beat-harmonic plateaus.</b> As you sweep, the
+        <b style="color:#f0997b">being</b> doesn't glide &mdash; it holds on <b>beat-harmonic plateaus</b>
+        (<code>46, 92, 137</code> = 1&times;, 2&times;, 3&times; the beat) and steps between them, while the
+        <b style="color:#6ee7b7">fold</b> stays fixed through the jumps. The widest window is <code>being = 46</code>
+        (the beat itself) across rate-eps &asymp; 2.5&ndash;9.5. These are <b>catch-landmark plateaus</b> (a
+        quantization staircase), <i>not</i> a period-doubling cascade &mdash; the plateau-width ratios scatter with
+        no convergence to the Feigenbaum constant <b>&delta; &asymp; 4.669</b> (tested and excluded).</span>
+      <span class="fld"><b>&#9313; Extreme-range convergence &mdash; the 0 meets the 1.</b> Push the sweep to
+        <code>rate-eps 1 &rarr; 2<sup>16</sup></code> and read the endgame: the <b style="color:#f0997b">being</b>
+        resolves to <b>1</b> by <code>2<sup>8</sup></code> (<code>137 &rarr; 46 &rarr; 11 &rarr; 2 &rarr; 1</code>).
+        From that point the <b style="color:#6ee7b7">fold</b> decays as a <b>dead-straight line</b> &mdash; exactly
+        <b>&minus;log&#8321;&#8320;(4)</b> per &times;4 step (once the being floors, the residual &prop; rate-eps, so
+        <code>fold = const &minus; log&#8321;&#8320;(rate-eps)</code>). The fold meets the being at <b>1</b> near
+        <code>2<sup>17.8</sup></code> &mdash; the shared <b>'0'</b> converging onto the actual <b>'1'</b> &mdash; then
+        keeps dropping to <b>0</b> at &asymp; <code>2<sup>21</sup></code>: total decoherence, no shared 0, chaos.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded quad (oxexp-quad-hinge &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th>rate A</th><th>rate B</th>
+        <th title="A's / B's ontological onset">being A/B</th>
+        <th title="the shared 0 — both fold here">fold A/B</th>
+        <th title="|fold_a − fold_b|">fold-slip</th>
+        <th title="parallel XOR: fraction of Pi where regimes agree">XOR</th>
+        <th title="mutually assured?">assured</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-quad-hinge &middot; physics_engine <code>causal_set</code>). Two folded
+    <code>double_hinge</code> units share the ground's fold (the 0) and the witness horizon (the 1); parallel XOR
+    co-measure (v1) &mdash; the sponge / absorptive witness is the next iteration. Compose only folded pairs.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', MUTE='#9a8f80';
+
+  // ---- the quad view: two folded pairs, shared fold (0) + witness horizons (1) + the XOR strip ----
+  var qcv=document.getElementById('quad'), qx=qcv.getContext('2d'); qx.scale(2,2);
+  function foldedCross(x,y,r){ qx.strokeStyle=TEAL; qx.lineWidth=1.5;
+    qx.beginPath(); qx.arc(x,y,r,0,7); qx.stroke();
+    qx.beginPath(); qx.moveTo(x,y-r+4); qx.lineTo(x,y+r-4); qx.moveTo(x-r+4,y); qx.lineTo(x+r-4,y); qx.stroke();
+    qx.fillStyle=TEAL; qx.beginPath(); qx.arc(x,y,2.6,0,7); qx.fill(); }
+  function drawQuad(o){
+    var W=760,H=280,pad=40; qx.clearRect(0,0,W,H);
+    if(!o || !o.actor_a){ qx.fillStyle=MUTE; qx.font='12px sans-serif';
+      qx.fillText('run the quad to see two folded pairs share the 0.', pad, H/2); return; }
+    var A=o.actor_a, B=o.actor_b;
+    var ax=210, bx=550, cy=96, r=24;
+    // the 1 (witness horizons) note
+    qx.fillStyle=MUTE; qx.font='11px sans-serif'; qx.textAlign='center';
+    qx.fillText("the 1 — knowing = 2·being   (A: "+A.witness_horizon+"   B: "+B.witness_horizon+")", W/2, 34);
+    // folded crosses
+    foldedCross(ax,cy,r); foldedCross(bx,cy,r);
+    qx.fillStyle=TEAL; qx.font='12px sans-serif';
+    qx.fillText('DH A', ax, cy-r-8); qx.fillText('DH B', bx, cy-r-8);
+    qx.fillStyle=MUTE; qx.font='10.5px sans-serif';
+    qx.fillText('being '+A.being+' · fold '+A.fold_pi, ax, cy+r+16);
+    qx.fillText('being '+B.being+' · fold '+B.fold_pi, bx, cy+r+16);
+    // the shared 0 (fold line)
+    var fy=176;
+    qx.strokeStyle=(o.grounded?TEAL:CORAL); qx.lineWidth=1.6; qx.setLineDash([6,3]);
+    qx.beginPath(); qx.moveTo(150,fy); qx.lineTo(610,fy); qx.stroke(); qx.setLineDash([]);
+    qx.strokeStyle='rgba(110,231,183,0.4)'; qx.lineWidth=1;
+    qx.beginPath(); qx.moveTo(ax,cy+r); qx.lineTo(ax,fy); qx.moveTo(bx,cy+r); qx.lineTo(bx,fy); qx.stroke();
+    qx.fillStyle=(o.grounded?TEAL:CORAL);
+    var rel = o.identical ? 'identical stance — exact a priori agreement (fold-slip 0)'
+                          : 'relational difference — fold-slip '+o.fold_slip+' (real, measured, not captured)';
+    qx.fillText('shared 0 — the immutable prior (both grounded)   ·   '+rel, W/2, fy+16);
+    // the XOR strip
+    var sx=W/2-7*22, sy=220;
+    qx.textAlign='left'; qx.fillStyle=MUTE; qx.fillText('parallel XOR co-measure (Pi 1–7):', sx, sy-6);
+    (o.xor||[]).forEach(function(c,i){ qx.fillStyle=(c.agree?TEAL:CORAL);
+      qx.fillRect(sx+i*30, sy, 26, 16);
+      qx.fillStyle=MUTE; qx.font='9px sans-serif'; qx.fillText(c.pi, sx+i*30+9, sy+28); qx.font='10.5px sans-serif'; });
+    // verdict — assured / under-observed (raise laps) / genuine disagreement
+    qx.textAlign='center'; qx.font='13px sans-serif';
+    if(o.assured && o.identical){ qx.fillStyle=TEAL; qx.fillText('✓ A PRIORI AGREEMENT — identical stance → identical fold, exactly (fold-slip 0)', W/2, sy+52); }
+    else if(o.assured){ qx.fillStyle=TEAL; qx.fillText('✓ GROUNDED in the shared prior (a priori) — relational difference measured, not captured', W/2, sy+52); }
+    else if(o.under_observed){ qx.fillStyle=GOLD; qx.fillText('⧗ under-observed — a party not yet folded on the prior; raise laps', W/2, sy+52); }
+    else { qx.fillStyle=CORAL; qx.fillText('✗ not grounded on the shared prior', W/2, sy+52); }
+    qx.textAlign='left';
+  }
+
+  function applyRun(o){
+    drawQuad(o);
+    var un=[]; if(o.actor_a && o.actor_a.settled===false) un.push('A'); if(o.actor_b && o.actor_b.settled===false) un.push('B');
+    var verdict = o.assured ? (o.identical
+        ? '<b style="color:#6ee7b7">A PRIORI AGREEMENT</b> — identical stance → identical fold, exactly (the shared prior founds it; the value is irrelevant)'
+        : '<b style="color:#6ee7b7">grounded in the shared prior</b> (a priori) — the fold-slip <b>'+o.fold_slip+'</b> is their real relational difference: measured, never captured by a tolerance')
+      : (o.under_observed ? '<b style="color:#d9b36a">under-observed</b>'+(un.length?' ('+un.join(' & ')+' not folded)':'')+
+                            ' — raise <b>laps</b> past its witness horizon (~2·being) to fold it on the prior'
+                          : '<b style="color:#f0997b">not grounded on the shared prior</b>');
+    document.getElementById('runout').innerHTML='rate A <b>'+o.rate_a+'</b> (being '+o.actor_a.being+', fold '+o.actor_a.fold_pi+
+      ') · rate B <b>'+o.rate_b+'</b> (being '+o.actor_b.being+', fold '+o.actor_b.fold_pi+') · fold-slip '+o.fold_slip+
+      ' · '+verdict+'.';
+  }
+
+  var runBtn=document.getElementById('run'), runout=document.getElementById('runout');
+  runBtn.onclick=function(){
+    var body={ rate_a:parseFloat(document.getElementById('ra').value)||1.0,
+               rate_b:parseFloat(document.getElementById('rb').value)||3.0 };
+    var lp=document.getElementById('laps').value; if(lp!=='') body.laps=parseInt(lp,10);
+    runBtn.disabled=true; runout.textContent='folding two double-hinges…';
+    fetch('/quad-hinge/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { applyRun(res.j.run); load(); } })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  // ---- the chaos contrast: fold (fixed point, top) vs being (moving target, bottom) ----
+  var ccv=document.getElementById('chaos'), cx=ccv.getContext('2d'); cx.scale(2,2);
+  function drawChaos(c){
+    var W=760,H=320,pad=48; cx.clearRect(0,0,W,H);
+    if(!c || !c.points || !c.points.length){ cx.fillStyle=MUTE; cx.font='12px sans-serif';
+      cx.fillText('sweep to see the fold (fixed point) vs the being (moving target).', pad, H/2); return; }
+    var P=c.points, LN2=Math.LN2;
+    var lr=P.map(function(p){return Math.log(p.rate_eps)/LN2;});
+    var r0=Math.min.apply(null,lr), r1=Math.max.apply(null,lr);
+    function X(v){ return pad+(v-r0)/((r1-r0)||1)*(W-pad-16); }
+    // top panel: fold_pi (fixed Y so flatness is visible)
+    var t0=28,t1=150, flo=3.7, fhi=4.5;
+    function Yf(f){ return t1-(f-flo)/(fhi-flo)*(t1-t0); }
+    cx.strokeStyle='rgba(154,143,128,0.3)'; cx.lineWidth=1; cx.strokeRect(pad,t0,W-pad-14,t1-t0);
+    cx.fillStyle=TEAL; cx.font='11px sans-serif'; cx.fillText('the FOLD (the shared 0) — a fixed point', pad+4, t0-6);
+    cx.strokeStyle=TEAL; cx.lineWidth=1.6; cx.beginPath();
+    P.forEach(function(p,i){ if(p.fold_pi==null)return; var x=X(Math.log(p.rate_eps)/LN2),y=Yf(p.fold_pi); if(i)cx.lineTo(x,y); else cx.moveTo(x,y); }); cx.stroke();
+    P.forEach(function(p){ if(p.fold_pi==null)return; cx.fillStyle=TEAL; cx.beginPath(); cx.arc(X(Math.log(p.rate_eps)/LN2),Yf(p.fold_pi),3,0,7); cx.fill(); });
+    cx.fillStyle=MUTE; cx.font='9px sans-serif'; cx.fillText('4.5',pad-16,t0+4); cx.fillText('3.7',pad-16,t1+3);
+    // bottom panel: being (auto Y)
+    var b0=196,b1=300;
+    var bs=P.map(function(p){return p.being||0;}); var bmax=Math.max.apply(null,bs), bmin=Math.min.apply(null,bs);
+    function Yb(b){ return b1-(b-0)/((bmax)||1)*(b1-b0); }
+    cx.strokeStyle='rgba(154,143,128,0.3)'; cx.lineWidth=1; cx.strokeRect(pad,b0,W-pad-14,b1-b0);
+    cx.fillStyle=CORAL; cx.font='11px sans-serif'; cx.fillText('the raw BEING — a moving target (∝ 1/rate)', pad+4, b0-6);
+    cx.strokeStyle=CORAL; cx.lineWidth=1.6; cx.beginPath();
+    P.forEach(function(p,i){ var x=X(Math.log(p.rate_eps)/LN2),y=Yb(p.being); if(i)cx.lineTo(x,y); else cx.moveTo(x,y); }); cx.stroke();
+    P.forEach(function(p){ cx.fillStyle=CORAL; cx.beginPath(); cx.arc(X(Math.log(p.rate_eps)/LN2),Yb(p.being),3,0,7); cx.fill(); });
+    cx.fillStyle=MUTE; cx.font='9px sans-serif'; cx.fillText(bmax,pad-24,b0+4); cx.fillText(bmin,pad-20,b1+3);
+    cx.fillText('rate-eps '+P[0].rate_eps+' → '+P[P.length-1].rate_eps+' (log)', pad, H-4);
+  }
+
+  var chaosBtn=document.getElementById('chaosb'), chaosnote=document.getElementById('chaosnote');
+  chaosBtn.onclick=function(){
+    var body={ rate_min:parseFloat(document.getElementById('cmin').value)||0.7,
+               rate_max:parseFloat(document.getElementById('cmax').value)||3,
+               n:parseInt(document.getElementById('cn').value,10)||9 };
+    chaosBtn.disabled=true; chaosnote.textContent='sweeping the contrast…';
+    fetch('/quad-hinge/chaos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ chaosnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var c=res.j.chaos; drawChaos(c);
+          chaosnote.innerHTML='<b style="color:#6ee7b7">fold</b> spread <b>'+(c.fold_spread_rel!=null?(c.fold_spread_rel*100).toFixed(1)+'%':'—')+
+            '</b> (fixed point '+c.fold_is_fixed_point+') · <b style="color:#f0997b">being</b> spread <b>'+
+            (c.being_spread_rel!=null?(c.being_spread_rel*100).toFixed(0)+'%':'—')+'</b> (moving target '+c.being_is_moving_target+
+            ') · being scatters <b>'+c.scatter_ratio+'×</b> more. A bare hinge has only its being — no shared 0 — chaos.'; }
+      })
+      .catch(function(){ chaosnote.textContent='backend unavailable'; })
+      .then(function(){ chaosBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/quad-hinge/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      var runs=(d.runs||[]);
+      runs.slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.rate_a); td(r.rate_b); td((r.being_a||'')+'/'+(r.being_b||'')); td((r.fold_a||'')+'/'+(r.fold_b||''));
+        td(r.fold_slip); td(r.assurance_frac); td(r.assured==='true'?'✓':'—', r.assured==='true'?null:'l');
+        tb.appendChild(tr); });
+      if(runs.length){ var L=runs[runs.length-1]; if(L.xor){ try{ applyRun({
+        rate_a:L.rate_a, rate_b:L.rate_b, fold_slip:L.fold_slip, grounded:(L.grounded==='true'),
+        identical:(L.identical==='true'),
+        one_match:(L.one_match==='true'), assured:(L.assured==='true'), under_observed:(L.under_observed==='true'),
+        assurance_frac:parseFloat(L.assurance_frac), xor:JSON.parse(L.xor),
+        actor_a:{being:L.being_a, fold_pi:L.fold_a, witness_horizon:L.witness_a, settled:(L.settled_a==='true')},
+        actor_b:{being:L.being_b, fold_pi:L.fold_b, witness_horizon:L.witness_b, settled:(L.settled_b==='true')}}); }catch(e){} } }
+    }).catch(function(){});
+  }
+  drawQuad(null); drawChaos(null); load();
+})();
+</script>
+</body>
+</html>

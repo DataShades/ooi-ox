@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Server Console</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 60px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:14px; }
+    h1 { font-size:18px; margin:0; }
+    h2 { font-size:12px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em; margin:0 0 10px; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:14px; margin-bottom:16px; }
+    .tokbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    input, select { background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                    border-radius:8px; padding:8px 10px; font-family:var(--ooi-font); font-size:13px; }
+    input.tok { flex:1; min-width:220px; }
+    .btn { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+           border-radius:8px; padding:7px 12px; font-family:var(--ooi-font); font-weight:700; cursor:pointer; }
+    .btn.primary { background:var(--ooi-accent); color:#1a1410; border-color:var(--ooi-accent); }
+    .btn:hover { border-color:var(--ooi-accent); }
+    .btn:disabled { opacity:.4; cursor:default; }
+    .exp { border-top:1px solid var(--ooi-border-2); padding:12px 0; }
+    .exp:first-of-type { border-top:none; }
+    .exp .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .exp .nm { font-weight:700; }
+    .slug { color:var(--ooi-muted); font-size:11px; }
+    .pill { font-size:10px; padding:2px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; }
+    .on { background:var(--ooi-success); color:#06210f; }
+    .off { background:var(--ooi-surface-2); color:var(--ooi-muted); }
+    .grants { margin-top:10px; display:none; }
+    .grants.open { display:block; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--ooi-border-2); vertical-align:middle; }
+    th { color:var(--ooi-muted); font-weight:400; }
+    td .hint { color:var(--ooi-muted); font-size:10px; }
+    .row2 { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .row2 input { width:78px; }
+    label.fld { display:flex; flex-direction:column; gap:3px; font-size:11px; color:var(--ooi-muted); }
+    .msg { font-size:12px; margin-top:8px; }
+    .ok { color:var(--ooi-success); } .err { color:var(--ooi-danger); } .muted { color:var(--ooi-muted); }
+    a { color:var(--ooi-gold); }
+    .foot { color:var(--ooi-muted); font-size:10.5px; margin-top:18px; text-align:center; line-height:1.5; }
+  </style>
+</head>
+<body class="ooi-body">
+  <div class="wrap">
+    <header>
+      <h1>OOI Server Console</h1>
+      <span class="slug">Settings &amp; Grants · [EXO] gated</span>
+    </header>
+
+    <div class="card">
+      <h2>Boundary token</h2>
+      <div class="tokbar">
+        <input class="tok" id="tok" type="password" placeholder="OOI_BOUNDARY_TOKEN (held in this tab only)">
+        <button class="btn primary" id="save-tok">Use token</button>
+        <span class="msg" id="tok-msg"></span>
+      </div>
+      <div class="hint" style="margin-top:6px;color:var(--ooi-muted)">Stored in this browser tab's
+        sessionStorage only — never sent anywhere but this server's SoA. Clears when the tab closes.</div>
+    </div>
+
+    <div class="card">
+      <h2>CKAN portal (server-owner)</h2>
+      <div id="ckan-profile"><span class="muted">enter the token, then Use token…</span></div>
+      <button class="btn" id="ckan-doctor-btn" style="margin-top:10px" disabled>Run doctor</button>
+      <div class="msg" id="ckan-doctor"></div>
+      <div class="hint" style="margin-top:6px;color:var(--ooi-muted)">Config + role tokens live in the
+        server's <code>[EXO]</code> EnvironmentFile (never shown here). Doctor is non-mutating.</div>
+    </div>
+
+    <div class="card">
+      <h2>Experiments &amp; grants (server-owner)</h2>
+      <div id="experiments"><span class="muted">enter the token, then Use token…</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Launch an experiment (genesis)</h2>
+      <div class="row2">
+        <label class="fld">experiment
+          <select id="gen-slug"></select></label>
+        <button class="btn" id="gen-refresh">↻</button>
+      </div>
+      <div id="gen-form" style="margin-top:10px"></div>
+      <button class="btn primary" id="gen-go" style="margin-top:10px" disabled>Genesis</button>
+      <div class="msg" id="gen-msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Active experiments</h2>
+      <div id="active"><span class="muted">—</span></div>
+    </div>
+
+    <div class="foot">This console is gated on the [EXO] boundary token (interim). The device-localised
+      key is the eventual tighter gate. Restrict <code>/console</code> in nginx for defence in depth.</div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var TKEY = "ooi_admin_token";
+    var el = function (id) { return document.getElementById(id); };
+    var token = function () { return sessionStorage.getItem(TKEY) || ""; };
+    var H = function () {
+      var h = { "Content-Type": "application/json" };
+      if (token()) h["Authorization"] = "Bearer " + token();
+      return h;
+    };
+    var esc = function (s) { return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+    function api(method, path, body) {
+      var opt = { method: method, headers: H() };
+      if (body !== undefined) opt.body = JSON.stringify(body);
+      return fetch(path, opt).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; })
+          .catch(function () { return { ok: r.ok, status: r.status, j: {} }; });
+      });
+    }
+    function detail(res) {
+      if (res.status === 401) return "token required or invalid";
+      return (res.j && res.j.detail) ? res.j.detail : ("error " + res.status);
+    }
+
+    var AVAIL = [], GRANTS = {};   // slug -> envelope
+
+    function envOf(slug) { return GRANTS[slug] || { slug: slug, enabled: false, grants: {} }; }
+
+    // ── Grant editor inputs per setting ──────────────────────────────────────
+    function grantRow(slug, s) {
+      var g = (envOf(slug).grants || {})[s.name] || { mode: "denied", bounds: {}, value: null };
+      var numeric = (s.kind === "int" || s.kind === "float");
+      var modes = ["denied", "open", "bounded", "locked"];
+      var opts = modes.map(function (m) {
+        return '<option value="' + m + '"' + (g.mode === m ? " selected" : "") + ">" + m + "</option>";
+      }).join("");
+      var bnd = "";
+      if (numeric) {
+        bnd = '<span class="bounded" hidden><input type="number" class="gmin" placeholder="min" value="' +
+          (g.bounds && g.bounds.min != null ? g.bounds.min : (s.bounds.min != null ? s.bounds.min : "")) +
+          '"><input type="number" class="gmax" placeholder="max" value="' +
+          (g.bounds && g.bounds.max != null ? g.bounds.max : (s.bounds.max != null ? s.bounds.max : "")) + '"></span>';
+      } else if (s.kind === "enum") {
+        var ch = (g.bounds && g.bounds.choices) ? g.bounds.choices : (s.bounds.choices || []);
+        bnd = '<span class="bounded" hidden><input type="text" class="gchoices" placeholder="choices (comma)" value="' +
+          esc(ch.join(",")) + '" style="width:160px"></span>';
+      }
+      var lockVal = g.value != null ? esc(g.value) : "";
+      var lock = '<span class="locked" hidden><input type="text" class="gval" placeholder="locked value" value="' +
+        lockVal + '" style="width:120px"></span>';
+      return '<tr data-name="' + esc(s.name) + '" data-kind="' + esc(s.kind) + '">' +
+        '<td>' + esc(s.name) + '<div class="hint">' + esc(s.kind) +
+        (s.bounds && (s.bounds.min != null || s.bounds.max != null)
+          ? " · ceiling " + (s.bounds.min != null ? s.bounds.min : "") + ".." + (s.bounds.max != null ? s.bounds.max : "")
+          : (s.bounds && s.bounds.choices ? " · " + s.bounds.choices.join("|") : "")) + '</div></td>' +
+        '<td><select class="gmode">' + opts + '</select></td>' +
+        '<td class="row2">' + bnd + lock + '</td></tr>';
+    }
+
+    function wireModeToggles(box) {
+      box.querySelectorAll("tr").forEach(function (tr) {
+        var sel = tr.querySelector(".gmode");
+        var sync = function () {
+          var b = tr.querySelector(".bounded"), l = tr.querySelector(".locked");
+          if (b) b.hidden = sel.value !== "bounded";
+          if (l) l.hidden = sel.value !== "locked";
+        };
+        sel.addEventListener("change", sync); sync();
+      });
+    }
+
+    function collectGrants(box) {
+      var grants = {};
+      box.querySelectorAll("tr").forEach(function (tr) {
+        var name = tr.dataset.name, kind = tr.dataset.kind, mode = tr.querySelector(".gmode").value;
+        var gb = { mode: mode };
+        if (mode === "bounded") {
+          if (kind === "int" || kind === "float") {
+            var mn = tr.querySelector(".gmin").value, mx = tr.querySelector(".gmax").value, b = {};
+            if (mn !== "") b.min = kind === "int" ? parseInt(mn, 10) : parseFloat(mn);
+            if (mx !== "") b.max = kind === "int" ? parseInt(mx, 10) : parseFloat(mx);
+            gb.bounds = b;
+          } else if (kind === "enum") {
+            gb.bounds = { choices: tr.querySelector(".gchoices").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean) };
+          }
+        } else if (mode === "locked") {
+          var v = tr.querySelector(".gval").value;
+          gb.value = kind === "int" ? parseInt(v, 10) : kind === "float" ? parseFloat(v)
+            : kind === "bool" ? (v === "true" || v === "1") : v;
+        }
+        grants[name] = gb;
+      });
+      return grants;
+    }
+
+    function renderExperiments() {
+      var box = el("experiments");
+      if (!AVAIL.length) { box.innerHTML = '<span class="muted">no installed experiments</span>'; return; }
+      box.innerHTML = AVAIL.map(function (m) {
+        var en = envOf(m.slug).enabled;
+        var rows = (m.settings || []).map(function (s) { return grantRow(m.slug, s); }).join("");
+        var grantsBlock = (m.settings && m.settings.length)
+          ? '<div class="grants" id="g-' + m.slug + '"><table><thead><tr><th>setting</th><th>mode</th><th>bounds / value</th></tr></thead><tbody>' +
+            rows + '</tbody></table><button class="btn primary save-grants" data-slug="' + m.slug + '" style="margin-top:8px">Save grants</button> <span class="msg gmsg" id="gmsg-' + m.slug + '"></span></div>'
+          : '<div class="grants" id="g-' + m.slug + '"><span class="muted">no configurable settings</span></div>';
+        return '<div class="exp"><div class="top">' +
+          '<span class="nm">' + esc(m.title || m.slug) + '</span>' +
+          (m.contrib ? '<span class="contrib-chip" title="' + esc((m.contrib.canon_statement || "") + (m.contrib.provenance ? " — " + m.contrib.provenance : "")) + '">contrib · ' + esc(m.contrib.contributor || "?") + '</span>' : "") +
+          '<span class="slug">' + esc(m.slug) + (m.kind === "augmentation" ? " · augmentation" : "") + '</span>' +
+          '<span class="pill ' + (en ? "on" : "off") + '">' + (en ? "enabled" : "disabled") + '</span>' +
+          '<button class="btn toggle" data-slug="' + m.slug + '" data-en="' + en + '">' + (en ? "Disable" : "Enable") + '</button>' +
+          ((m.settings && m.settings.length) ? '<button class="btn gtoggle" data-slug="' + m.slug + '">Grants ▾</button>' : "") +
+          '</div>' + grantsBlock + '</div>';
+      }).join("");
+
+      box.querySelectorAll(".toggle").forEach(function (b) {
+        b.onclick = function () {
+          var slug = b.dataset.slug, act = b.dataset.en === "true" ? "disable" : "enable";
+          b.disabled = true;
+          api("POST", "/console/experiments/" + slug + "/" + act).then(function (res) {
+            b.disabled = false;
+            if (!res.ok) { alert(detail(res)); return; }
+            loadAll();
+          });
+        };
+      });
+      box.querySelectorAll(".gtoggle").forEach(function (b) {
+        b.onclick = function () { el("g-" + b.dataset.slug).classList.toggle("open"); };
+      });
+      box.querySelectorAll(".grants").forEach(wireModeToggles);
+      box.querySelectorAll(".save-grants").forEach(function (b) {
+        b.onclick = function () {
+          var slug = b.dataset.slug, grants = collectGrants(el("g-" + slug));
+          b.disabled = true;
+          api("POST", "/console/experiments/" + slug + "/grants", { grants: grants }).then(function (res) {
+            b.disabled = false;
+            var m = el("gmsg-" + slug);
+            m.className = "msg gmsg " + (res.ok ? "ok" : "err");
+            m.textContent = res.ok ? "saved" : detail(res);
+            if (res.ok) loadAll();
+          });
+        };
+      });
+    }
+
+    // ── Genesis form (schema ∩ envelope) ─────────────────────────────────────
+    function renderGenSelect() {
+      var sel = el("gen-slug");
+      var enabled = AVAIL.filter(function (m) { return envOf(m.slug).enabled && m.kind !== "augmentation"; });
+      sel.innerHTML = enabled.length
+        ? enabled.map(function (m) { return '<option value="' + m.slug + '">' + esc(m.title || m.slug) + "</option>"; }).join("")
+        : '<option value="">(enable an experiment first)</option>';
+      renderGenForm();
+    }
+    function renderGenForm() {
+      var slug = el("gen-slug").value;
+      var m = AVAIL.find(function (x) { return x.slug === slug; });
+      var form = el("gen-form"); el("gen-go").disabled = !slug;
+      if (!m) { form.innerHTML = ""; return; }
+      var env = envOf(slug).grants || {};
+      form.innerHTML = (m.settings || []).map(function (s) {
+        var g = env[s.name] || { mode: "denied" };
+        if (g.mode === "denied") return '<div class="hint">' + esc(s.name) + ' — locked to default (' + esc(s.default) + ')</div>';
+        if (g.mode === "locked") return '<div class="hint">' + esc(s.name) + ' — locked to ' + esc(g.value) + '</div>';
+        var b = (g.mode === "bounded" && g.bounds) ? g.bounds : (s.bounds || {});
+        var input;
+        if (s.kind === "enum") {
+          var ch = b.choices || s.bounds.choices || [];
+          input = '<select class="gi" data-name="' + esc(s.name) + '" data-kind="enum">' +
+            ch.map(function (c) { return '<option' + (c === s.default ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>";
+        } else if (s.kind === "bool") {
+          input = '<select class="gi" data-name="' + esc(s.name) + '" data-kind="bool"><option>true</option><option>false</option></select>';
+        } else if (s.kind === "int" || s.kind === "float") {
+          input = '<input class="gi" data-name="' + esc(s.name) + '" data-kind="' + s.kind + '" type="number" value="' +
+            (s.default != null ? esc(s.default) : "") + '"' +
+            (b.min != null ? ' min="' + b.min + '"' : "") + (b.max != null ? ' max="' + b.max + '"' : "") + ">";
+        } else {
+          input = '<input class="gi" data-name="' + esc(s.name) + '" data-kind="' + s.kind + '" type="text" value="' +
+            (s.default != null ? esc(s.default) : "") + '">';
+        }
+        return '<label class="fld" style="margin-bottom:8px">' + esc(s.name) +
+          ' <span class="hint">' + esc(s.description || "") + (g.mode === "bounded" ? " · bounded" : "") + '</span>' + input + "</label>";
+      }).join("") || '<span class="muted">no settable settings</span>';
+    }
+    function collectGenSettings() {
+      var out = {};
+      el("gen-form").querySelectorAll(".gi").forEach(function (i) {
+        var k = i.dataset.kind, v = i.value;
+        if (v === "") return;
+        out[i.dataset.name] = k === "int" ? parseInt(v, 10) : k === "float" ? parseFloat(v)
+          : k === "bool" ? (v === "true") : v;
+      });
+      return out;
+    }
+
+    function renderActive(list) {
+      var box = el("active");
+      if (!list || !list.length) { box.innerHTML = '<span class="muted">none</span>'; return; }
+      box.innerHTML = '<table><thead><tr><th>experiment</th><th>id</th><th></th><th></th></tr></thead><tbody>' +
+        list.map(function (e) {
+          return '<tr><td>' + esc(e.title || e.slug) +
+            (e.contrib ? ' <span class="contrib-chip" title="' + esc(e.contrib.canon_statement || "") + '">contrib · ' + esc(e.contrib.contributor || "?") + '</span>' : "") + '</td><td class="slug">' + esc(e.experiment_id) + '</td>' +
+            '<td><a href="' + esc(e.capture_route) + '" target="_blank">open ↗</a></td>' +
+            '<td><button class="btn ret" data-id="' + esc(e.experiment_id) + '">Retire</button></td></tr>';
+        }).join("") + "</tbody></table>";
+      box.querySelectorAll(".ret").forEach(function (b) {
+        b.onclick = function () {
+          b.disabled = true;
+          api("POST", "/console/experiment/" + b.dataset.id + "/retire").then(function (res) {
+            b.disabled = false; if (!res.ok) { alert(detail(res)); return; } loadAll();
+          });
+        };
+      });
+    }
+
+    function renderCkan(p) {
+      var box = el("ckan-profile");
+      if (!p || p.configured === undefined) {
+        box.innerHTML = '<span class="muted">unavailable (token required)</span>';
+        el("ckan-doctor-btn").disabled = true; return;
+      }
+      var pill = function (r) {
+        var on = p.roles && p.roles[r], who = (p.users && p.users[r]) ? " " + esc(p.users[r]) : "";
+        return '<span class="pill ' + (on ? "on" : "off") + '">' + r + (on ? who : " —") + '</span>';
+      };
+      box.innerHTML = '<table><tbody>' +
+        '<tr><th>portal</th><td>' + (p.url ? esc(p.url) : '<span class="err">not set</span>') + '</td></tr>' +
+        '<tr><th>org</th><td>' + (p.org ? esc(p.org) : '<span class="muted">(none)</span>') + '</td></tr>' +
+        '<tr><th>auth header</th><td><code>' + esc(p.auth_header) + '</code></td></tr>' +
+        '<tr><th>license</th><td><code>' + esc(p.license) + '</code></td></tr>' +
+        '<tr><th>roles</th><td>' + ["admin", "editor", "member"].map(pill).join(" ") + '</td></tr>' +
+        '</tbody></table><div class="hint" style="margin-top:6px">' +
+        (p.configured ? 'configured — publishes as <b>' + esc(p.publish_role) + '</b>'
+                      : '<span class="err">not configured</span> — set OOI_CKAN_URL + a publish token') + '</div>';
+      el("ckan-doctor-btn").disabled = false;
+    }
+
+    function loadAll() {
+      api("GET", "/console/ckan/profile").then(function (r) { renderCkan(r.ok ? r.j : null); });
+      Promise.all([api("GET", "/console/available"), api("GET", "/console/grants"), api("GET", "/console/active")])
+        .then(function (r) {
+          var av = r[0], gr = r[1], ac = r[2];
+          AVAIL = (av.ok && Array.isArray(av.j)) ? av.j : [];
+          GRANTS = {};
+          if (gr.ok && Array.isArray(gr.j)) gr.j.forEach(function (e) { GRANTS[e.slug] = e; });
+          var tm = el("tok-msg");
+          if (!gr.ok) { tm.className = "msg err"; tm.textContent = detail(gr); }
+          else { tm.className = "msg ok"; tm.textContent = "authorised"; }
+          renderExperiments();
+          renderGenSelect();
+          renderActive(ac.ok && Array.isArray(ac.j) ? ac.j : []);
+        });
+    }
+
+    el("save-tok").onclick = function () {
+      sessionStorage.setItem(TKEY, el("tok").value.trim());
+      loadAll();
+    };
+    el("ckan-doctor-btn").onclick = function () {
+      var out = el("ckan-doctor");
+      out.className = "msg muted"; out.textContent = "running…";
+      el("ckan-doctor-btn").disabled = true;
+      api("GET", "/console/ckan/doctor").then(function (res) {
+        el("ckan-doctor-btn").disabled = false;
+        if (!res.ok) { out.className = "msg err"; out.textContent = detail(res); return; }
+        var d = res.j; out.className = "msg";
+        out.innerHTML = (d.checks || []).map(function (c) {
+          return '<div class="' + (c.ok ? "ok" : "err") + '">' + (c.ok ? "✓ " : "✗ ") +
+            esc(c.step) + ' — <span class="muted">' + esc(c.detail) + '</span></div>';
+        }).join("") + '<div class="' + (d.ok ? "ok" : "err") + '" style="margin-top:4px">' +
+          (d.ok ? "all checks passed" : "see the failing check above") + '</div>';
+      });
+    };
+    el("gen-slug").onchange = renderGenForm;
+    el("gen-refresh").onclick = loadAll;
+    el("gen-go").onclick = function () {
+      var slug = el("gen-slug").value; if (!slug) return;
+      el("gen-go").disabled = true;
+      api("POST", "/console/genesis", { slug: slug, settings: collectGenSettings() }).then(function (res) {
+        el("gen-go").disabled = false;
+        var m = el("gen-msg");
+        if (!res.ok) { m.className = "msg err"; m.textContent = detail(res); return; }
+        m.className = "msg ok";
+        m.innerHTML = "genesis " + esc(res.j.experiment_id) +
+          ' — <a href="' + esc(res.j.capture_route) + '" target="_blank">open ↗</a>';
+        loadAll();
+      });
+    };
+
+    if (token()) { el("tok").value = token(); loadAll(); }
+  })();
+  </script>
+</body>
+</html>

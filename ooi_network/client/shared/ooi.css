@@ -1,0 +1,94 @@
+/* OOI shared design tokens — the canonical aesthetic for ALL participant
+   experiences (CR LDD-Alpha8-003).
+
+   Single source of truth for the "Earthen Night" palette, mirroring the dark
+   theme of the dashboard's assets/theme.css. Every client page (capture, grid,
+   chat, OaOooa) links this so the whole product reads as one OOI surface — change
+   a colour here and it changes everywhere.
+
+   Served by the dashboard at /shared/ooi.css. */
+
+:root {
+    --ooi-bg:        #211D1A;   /* warm-dark background          */
+    --ooi-surface:   #2A2420;   /* panels / cards               */
+    --ooi-surface-2: #3E2723;   /* raised / secondary surface   */
+    --ooi-border:    rgba(198, 172, 142, 0.30);
+    --ooi-border-2:  rgba(198, 172, 142, 0.15);
+    --ooi-text:      #C6AC8E;   /* primary body text            */
+    --ooi-muted:     #988B7E;   /* secondary / labels           */
+    --ooi-accent:    #E2725B;   /* OOI ember accent             */
+    --ooi-accent-2:  #CC5500;   /* deeper accent / hover        */
+    --ooi-gold:      #fde68a;   /* highlight / values           */
+    --ooi-success:   #22c55e;
+    --ooi-warn:      #f59e0b;
+    --ooi-danger:    #ef4444;
+    --ooi-font:      "Courier New", Courier, monospace;
+}
+
+/* ── Base resets shared across experiences ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+.ooi-body {
+    margin: 0;
+    background: var(--ooi-bg);
+    color: var(--ooi-text);
+    font-family: var(--ooi-font);
+}
+
+/* Primary action button (shutter, send, retry, start…) */
+.ooi-btn {
+    background: var(--ooi-accent);
+    color: #1a1410;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--ooi-font);
+    font-weight: 700;
+    cursor: pointer;
+}
+.ooi-btn:hover { background: var(--ooi-accent-2); color: #fff; }
+.ooi-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Themed scrollbar — consistent with the dashboard chrome */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ooi-border); border-radius: 4px; }
+
+/* ── Contrib experiments — the visible register (docs/contrib-experiments-design.md) ──
+   Magenta is the contrib accent: distinct from every core accent (teal/gold/coral/blue).
+   The banner heads every contributed page; the chip marks contributed entries in listings. */
+.contrib-banner {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    border: 1px solid #d06ac0;
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: rgba(208, 106, 192, 0.08);
+    color: var(--ooi-text);
+    padding: 9px 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.contrib-banner .k {
+    color: #d06ac0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 11px;
+}
+.contrib-banner .who { color: #d06ac0; font-weight: 700; }
+.contrib-banner .note { color: var(--ooi-muted); }
+.contrib-chip {
+    display: inline-block;
+    border: 1px solid #d06ac0;
+    color: #d06ac0;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    vertical-align: middle;
+    white-space: nowrap;
+}

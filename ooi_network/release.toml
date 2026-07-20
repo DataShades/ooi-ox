@@ -1,0 +1,37 @@
+# OOI release designation -- the DEFAULT major release a persona's dev pushes to its public codebase.
+# Each area is either PUBLISHED (in clear) or SIGNED (one signal per folder, source confined).
+# The release is taken from a clean git export (tracked files only -> .gitignore respected in full) and
+# excludes the entire .claude/ (the local-persona tooling -- behind the verifiability diode).
+# Design: docs/alpha-12-13-public-edition-design.md (private origin).  Read by
+# `ooi-code-anchor release` and `ooi-code-anchor release-public`.
+#
+# REVISION 2026-07-17 (the Alpha-12 public edition -- the posture revision, design section 4):
+# the code goes CLEAR; the prior designation (the eight ooi_network/* folders SIGNED/CONFINED,
+# version alpha-13.0.0) stands as the sealed history in git.  The restricted design corpus
+# (ooi_network/docs) and the ops runbooks (ooi_network/deploy) are EXCLUDED from any release --
+# they stay on the private origin; the public accountability record is the code-anchor signal +
+# lineage at mldata.  Per-folder signing remains available via a persona spec's [allowances].
+
+version = "alpha-12.1.0"
+
+[exclude]
+respect_gitignore = true        # the release is a clean git export -- gitignored files are absent
+also = [".claude"]              # the local persona's context never crosses the diode
+dirs = [
+  "ooi_network/logs",           # tracked runtime placeholder -- not code, not part of the release
+  "ooi_network/docs",           # the restricted design corpus -- private origin only (2026-07-17)
+  "ooi_network/deploy",         # ops runbooks / infrastructure topology -- private origin only (2026-07-17)
+]
+
+[publish]
+# directories whose DIRECT (non-recursive) files are public:
+public_files_at = [".", "ooi_network"]
+# whole subtrees published in clear (the Alpha-12 cut: the code itself is public):
+public_tree = [
+  "assets", "ooi_brand", "ooi_ckan", "ooi_docs", "ooi_oaooa", "ooi_social",
+  "ooi_network/bin", "ooi_network/client", "ooi_network/daemon",
+  "ooi_network/experiments", "ooi_network/soa", "ooi_network/tests",
+]
+# one signed signal per folder (source CONFINED) -- EMPTY under the public-edition posture
+# (2026-07-17); a persona's [allowances] may re-designate folders signed for a confined release.
+signed = []

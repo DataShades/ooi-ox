@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Onto-epistemic charts</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <script src="/shared/chart.umd.js"></script>
+  <style>
+    .wrap { max-width: 820px; margin: 0 auto; padding: 18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2);
+            border-radius:10px; padding:16px; margin-bottom:18px; position:relative; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    .legend { display:flex; flex-wrap:wrap; gap:13px; font-size:11px; color:var(--ooi-muted); margin-bottom:10px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .sw { width:11px; height:11px; border-radius:2px; display:inline-block; }
+    .dt { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .ln { width:15px; height:0; border-top:2px solid; display:inline-block; }
+    .ld { width:15px; height:0; border-top:2px dashed; display:inline-block; }
+    .chart-box { position:relative; width:100%; height:300px; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px 0; font-size:12px; color:var(--ooi-muted); }
+    .controls input[type=range] { flex:1; accent-color:var(--ooi-accent); }
+    .readout { color:var(--ooi-gold); font-weight:700; white-space:nowrap; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; margin-top:6px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+    .fbtn { position:absolute; top:10px; right:10px; z-index:6; background:var(--ooi-surface-2);
+            color:var(--ooi-text); border:1px solid var(--ooi-border); border-radius:6px;
+            padding:5px 8px; cursor:pointer; opacity:.65; display:flex; }
+    .fbtn:hover { opacity:1; }
+    .scroll-box { overflow-x:auto; overflow-y:hidden; width:100%;
+            border:1px solid var(--ooi-border-2); border-radius:8px; }
+    .chart-box:fullscreen, .scroll-box:fullscreen { width:100vw; height:100vh;
+            background:var(--ooi-bg); padding:24px 18px; box-sizing:border-box; }
+    .scroll-box:fullscreen { overflow-y:auto; }
+    .zoomc { display:inline-flex; align-items:center; gap:5px; margin-left:6px; white-space:nowrap; }
+    .zoomc button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+            border-radius:6px; width:26px; height:26px; font-size:15px; line-height:1; cursor:pointer; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Onto-epistemic charts</h1>
+    <div class="sub">the live §7 companion · observation only</div>
+  </header>
+
+  <div class="card">
+    <h2>7.3 · The complement</h2>
+    <p class="cap">Read from the holographic externality, the substrate's <b>decoherence</b> (endo) becomes
+      <b>coherence</b> (exo = 1 &minus; endo). The map x &rarr; 1 &minus; x reflects about the fold at
+      y = 0.5; the dyad (2) is its single fixed point &mdash; the one value both frames read alike.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:#7F77DD"></span>exo (coherence)</span>
+      <span><span class="ld" style="border-color:#D85A30"></span>endo (decoherence)</span>
+      <span><span class="dt" style="background:#BA7517"></span>dyad fixed point</span>
+      <span><span class="ld" style="border-color:#9b958a"></span>the fold (0.5)</span>
+    </div>
+    <div class="chart-box"><canvas id="c1" role="img" aria-label="The exo coherence curve and the endo decoherence curve, mirror images about the fold at 0.5, crossing at the dyad."></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>7.4 · The alignment</h2>
+    <p class="cap">The epistemic projection registers not at the origin but at the <b>5th wall</b>: a +4 drift
+      seats the axiom (1.0) on value 5. Values 1&ndash;4 are pre-epistemic; the projection overhangs to 68,
+      four past the 8&times;8 ceiling.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:#7F77DD"></span>exo (axiom at 5)</span>
+      <span><span class="ld" style="border-color:#D85A30"></span>endo (true positions)</span>
+      <span><span class="ld" style="border-color:#9a93e8"></span>5th wall</span>
+      <span><span class="ld" style="border-color:#9b958a"></span>the fold (0.5)</span>
+    </div>
+    <div class="chart-box"><canvas id="c2" role="img" aria-label="The exo projection re-seated plus four, axiom on the 5th wall at value 5, overhanging to 68."></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>7.5 · The thick present</h2>
+    <p class="cap">In real physics the present has duration, so the substrate re-emits from <b>every node</b>
+      (each a dyadic lock). Since decoherence never exceeds the dyad (0.5), the thick present fills the whole
+      subspacetime below the fold; the thin curve is only its knife-edge idealization.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:rgba(216,90,48,0.5)"></span>thick present</span>
+      <span><span class="dt" style="background:#D85A30"></span>dyadic origin / node</span>
+      <span><span class="ld" style="border-color:#D85A30"></span>idealized present</span>
+      <span><span class="sw" style="background:#7F77DD"></span>exo</span>
+      <span><span class="ld" style="border-color:#9b958a"></span>fold (0.5)</span>
+    </div>
+    <div class="chart-box"><canvas id="c3" role="img" aria-label="The thick present fills the region below the fold; a dyadic origin sits on the fold at every node; the exo projection sits above."></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>7.6 · The exo scaling</h2>
+    <p class="cap">Stretch the projection &times;1&hellip;&times;k from the origin (x &rarr; k&middot;x). The
+      x=12 feature (the exo of value 8) walks 12, 24, 36, 48, 60&hellip; &mdash; at &times;5 it lands on 60 = 64 &minus; 4,
+      flanking the ceiling opposite the 68 overhang. Sweep k to read the landings.</p>
+    <div class="legend">
+      <span><span class="ln" style="border-color:#7F77DD"></span>exo &times;1&hellip;&times;k</span>
+      <span><span class="dt" style="background:#BA7517"></span>x=12 feature</span>
+      <span><span class="ln" style="border-color:#d8d2c6"></span>ceiling 64</span>
+      <span><span class="ld" style="border-color:#BA7517"></span>landing</span>
+      <span><span class="ld" style="border-color:#9b958a"></span>overhang 68 · conv 24</span>
+    </div>
+    <div class="chart-box"><canvas id="c4" role="img" aria-label="The exo projection drawn at scales 1 through k from the origin, with the x equals 12 feature walking right by 12 each scale."></canvas></div>
+    <div class="controls">
+      <label>scale &times;1 &rarr; &times;<b id="kval">5</b></label>
+      <input type="range" id="kmax" min="1" max="8" value="5" step="1" aria-label="maximum scale">
+      <span class="readout" id="kout"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7.7 · The thick present, scaled — with the §7.6 overlay</h2>
+    <p class="cap">The thick-present dots projected outward (x = Z&middot;v) and lifted (cumulative &rarr; 0.75),
+      overlaid with all of §7.6 (the exo curves, the x=12 trajectory, the 60·64·68 references). Scale 8 reaches
+      512 (dots) / 544 (exo) — the bit-length of the P field. <b>17</b> &amp; <b>19</b> are the two domain-column
+      channels (the gaps): 19 establishes the domain column; 17 is locked, subject to its externality.
+      Scroll right &rarr;.</p>
+    <div class="legend">
+      <span><span class="dt" style="background:#D85A30"></span>thick present (x=Z·v)</span>
+      <span><span class="ln" style="border-color:#7F77DD"></span>exo curves §7.6</span>
+      <span><span class="dt" style="background:#BA7517"></span>anchors + x=12 traj</span>
+      <span><span class="ld" style="border-color:#A32D2D"></span>17/19 channels</span>
+      <span><span class="ld" style="border-color:#9b958a"></span>fold · 0.75 · refs</span>
+    </div>
+    <div class="scroll-box">
+      <div id="inner5" style="width:660px; height:340px; position:relative;">
+        <canvas id="c5" role="img" aria-label="Figure 7.6 overlaid on 7.7: the exo coherence curves and the endo thick-present dots both fan outward by scale; scrollable to the full width 544 at scale 8."></canvas>
+      </div>
+    </div>
+    <div class="controls">
+      <label>scale &times;1 &rarr; &times;<b id="kv5">5</b></label>
+      <input type="range" id="km5" min="1" max="8" value="5" step="1" aria-label="maximum scale">
+      <span class="zoomc"><button id="z5o" aria-label="zoom width out" title="zoom width">&minus;</button>↔<button id="z5i" aria-label="zoom width in" title="zoom width">+</button></span>
+      <span class="zoomc"><button id="z5yo" aria-label="zoom height out" title="zoom height (full screen)">&minus;</button>↕<button id="z5yi" aria-label="zoom height in" title="zoom height (full screen)">+</button></span>
+      <span class="readout" id="ko5"></span>
+    </div>
+  </div>
+
+  <footer>
+    Companion to <code>docs/onto-epistemic-number.md</code> §7. Data: the fixed 64-slip table the apparatus
+    emits over the 8&times;8 state space (phase 1, static). Phase 2 will feed the live <code>/signature</code>
+    metric so the charts track the running, pluggable slip. Observation only &mdash; nothing here writes the
+    substrate.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var VALS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,21,24,25,28,30,32,35,36,40,42,48,49,56,64];
+  var ENDO=[0,0.5,0.3333,0.25,0.4,0.3333,0.2857,0.25,0.3333,0.4,0.4545,0.4167,0.3846,0.3571,0.4,0.375,
+            0.3889,0.4,0.4286,0.4167,0.4,0.3571,0.4,0.4062,0.4286,0.4167,0.425,0.4286,0.4583,0.449,0.4286,0.4531];
+  var EXO=ENDO.map(function(s){return Math.round((1-s)*10000)/10000;});
+  var CORAL='#D85A30', PURPLE='#7F77DD', PURPLE_D='#9a93e8', AMBER='#BA7517',
+      FOLDC='#9b958a', CEILC='#d8d2c6', GRIDC='rgba(255,255,255,0.07)', TICKC='#9b958a', TITLEC='#c9c2b5';
+
+  function axes(xt,yt,xmin,xmax,ymin,ymax,xstep){
+    return {
+      x:{type:'linear',min:xmin,max:xmax,title:{display:true,text:xt,color:TITLEC,font:{size:11}},
+         ticks:{stepSize:xstep,color:TICKC},grid:{color:GRIDC}},
+      y:{min:ymin,max:ymax,title:{display:true,text:yt,color:TITLEC,font:{size:11}},
+         ticks:{color:TICKC},grid:{color:GRIDC}}
+    };
+  }
+  function base(scales){
+    return {responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:function(c){return 'x '+c.parsed.x+' · '+c.parsed.y;}}}},
+      scales:scales};
+  }
+  function line(data,color,w,dash){
+    return {data:data,showLine:true,borderColor:color,borderWidth:w,tension:0,
+            borderDash:dash||[],pointRadius:0};
+  }
+
+  // 7.3 complement
+  new Chart(document.getElementById('c1'), {type:'scatter', data:{datasets:[
+    line(VALS.map(function(v,i){return {x:v,y:EXO[i]};}),PURPLE,2),
+    line(VALS.map(function(v,i){return {x:v,y:ENDO[i]};}),CORAL,1.2,[4,3]),
+    line([{x:1,y:0.5},{x:64,y:0.5}],FOLDC,1,[5,4]),
+    {data:[{x:2,y:0.5}],pointRadius:6,pointBackgroundColor:AMBER,pointBorderColor:AMBER}
+  ]}, options:base(axes('result value (1 → 64)','coherence (exo) / decoherence (endo)',1,66,0,1.05,8))});
+
+  // 7.4 alignment
+  var emph=function(x){return x===5||x===8||x===12;};
+  new Chart(document.getElementById('c2'), {type:'scatter', data:{datasets:[
+    line(VALS.map(function(v,i){return {x:v,y:ENDO[i]};}),CORAL,1.2,[4,3]),
+    line([{x:5,y:0},{x:5,y:1.02}],PURPLE_D,1.4,[5,4]),
+    {data:VALS.map(function(v,i){return {x:v+4,y:EXO[i]};}),showLine:true,borderColor:PURPLE,borderWidth:2,
+     tension:0,pointRadius:VALS.map(function(v){return emph(v+4)?5:0;}),
+     pointBackgroundColor:PURPLE,pointBorderColor:PURPLE},
+    line([{x:0,y:0.5},{x:70,y:0.5}],FOLDC,1,[5,4])
+  ]}, options:base(axes('subspacetime position (5th wall at 5, ceiling at 64)','coherence / decoherence',0,70,0,1.05,8))});
+
+  // 7.5 thick present
+  new Chart(document.getElementById('c3'), {type:'scatter', data:{datasets:[
+    {data:[{x:1,y:0.5},{x:64,y:0.5}],showLine:true,fill:'start',
+     backgroundColor:'rgba(216,90,48,0.13)',borderColor:'rgba(216,90,48,0)',borderWidth:0,pointRadius:0},
+    {data:VALS.map(function(v){return {x:v,y:0.5};}),pointRadius:2.5,pointBackgroundColor:CORAL,pointBorderColor:CORAL},
+    line(VALS.map(function(v,i){return {x:v,y:ENDO[i]};}),CORAL,1.2,[4,3]),
+    line([{x:5,y:0},{x:5,y:1.02}],PURPLE_D,1.4,[5,4]),
+    line(VALS.map(function(v,i){return {x:v+4,y:EXO[i]};}),PURPLE,2),
+    line([{x:0,y:0.5},{x:70,y:0.5}],FOLDC,1,[5,4])
+  ]}, options:base(axes('subspacetime position','coherence / decoherence',0,70,0,1.05,8))});
+
+  // 7.6 scaling (interactive: sweep k)
+  var c4 = new Chart(document.getElementById('c4'), {type:'scatter', data:{datasets:[]},
+    options:base(axes('scaled position (60·64·68 flank the ceiling by ±4)','coherence (exo)',0,72,0.4,1.05,12))});
+  var ops=[0.95,0.72,0.55,0.42,0.32,0.26,0.22,0.18];
+  function buildScaling(kmax){
+    var ds=[];
+    var xmax=Math.max(72, 12*kmax+12);
+    for(var k=1;k<=kmax;k++){
+      var pts=[];
+      for(var i=0;i<VALS.length;i++){var x=k*(VALS[i]+4); if(x<=xmax) pts.push({x:x,y:EXO[i]});}
+      ds.push({data:pts,showLine:true,borderColor:'rgba(127,119,221,'+ops[k-1]+')',
+               borderWidth:k===1?2:1.2,tension:0,pointRadius:0});
+    }
+    var traj=[]; for(var k2=1;k2<=kmax;k2++) traj.push({x:12*k2,y:0.75});
+    ds.push({data:traj,showLine:true,borderColor:AMBER,borderWidth:1.5,borderDash:[5,4],tension:0,
+             pointRadius:4.5,pointBackgroundColor:AMBER,pointBorderColor:AMBER});
+    ds.push(line([{x:24,y:0.4},{x:24,y:1.04}],FOLDC,1,[2,4]));
+    ds.push(line([{x:60,y:0.4},{x:60,y:1.04}],AMBER,1,[4,4]));
+    ds.push(line([{x:64,y:0.4},{x:64,y:1.04}],CEILC,1.6));
+    ds.push(line([{x:68,y:0.4},{x:68,y:1.04}],FOLDC,1,[5,4]));
+    ds.push(line([{x:0,y:0.5},{x:xmax,y:0.5}],FOLDC,1,[5,4]));
+    c4.data.datasets=ds;
+    c4.options.scales.x.max=xmax;
+    c4.update();
+    var land=12*kmax, d=land-64;
+    var rel = d===0 ? '= 64' : (d<0 ? '= 64 − '+(-d) : '= 64 + '+d);
+    document.getElementById('kval').textContent=kmax;
+    document.getElementById('kout').textContent='x=12 → '+land+'  ('+rel+')';
+  }
+  document.getElementById('kmax').addEventListener('input',function(e){buildScaling(parseInt(e.target.value,10));});
+  buildScaling(5);
+
+  // 7.7 combined — thick-present dots (x=Z·v, y lifts) + the full §7.6 overlay; scrollable; sweep scale
+  var Y=[0.5]; for(var Z=2;Z<=8;Z++){ Y.push(Math.round((Y[Z-2]+0.5/Math.pow(2,Z))*1e6)/1e6); }
+  var DOUBLES=[24,25,35,36,48,49], oOp=[0.95,0.78,0.64,0.52,0.43,0.36,0.30,0.26],
+      pOp=[0.9,0.7,0.55,0.42,0.33,0.27,0.22,0.18], PPU=4, VZ=1, curSm=5,
+      inner5=document.getElementById('inner5'), sbox=inner5.parentElement;
+  var c5=new Chart(document.getElementById('c5'),{type:'scatter',data:{datasets:[]},
+    options:base(axes('projected position (dots x=Z·v → 512 · exo x=k·(v+4) → 544)','coherence (exo) · lift (endo)',0,80,0.46,1.05,64))});
+  c5.options.animation=false;
+  function sizeInner(){
+    var fs=(document.fullscreenElement===sbox);
+    var baseH=fs?Math.max(300,window.innerHeight-58):340;
+    var xm=curSm*68+12;
+    inner5.style.width=Math.max(660,Math.round(xm*PPU))+'px';
+    inner5.style.height=Math.round(baseH*VZ)+'px';
+    c5.resize(); c5.update();
+  }
+  function build77(sm){
+    curSm=sm; var ds=[];
+    for(var k=1;k<=sm;k++){ ds.push({data:VALS.map(function(v,i){return {x:k*(v+4),y:EXO[i]};}),showLine:true,
+      borderColor:'rgba(127,119,221,'+pOp[k-1]+')',borderWidth:k===1?2:1.1,tension:0,pointRadius:0}); }
+    for(var s=1;s<=sm;s++){ ds.push({data:VALS.map(function(v){return {x:s*v,y:Y[s-1]};}),pointRadius:2.3,
+      pointBackgroundColor:'rgba(216,90,48,'+oOp[s-1]+')',pointBorderColor:'rgba(216,90,48,'+oOp[s-1]+')'}); }
+    ds.push({data:DOUBLES.map(function(v){return {x:v,y:0.5};}),pointRadius:4.5,pointBackgroundColor:AMBER,pointBorderColor:'#854F0B'});
+    var traj=[]; for(var t=1;t<=sm;t++) traj.push({x:12*t,y:0.75});
+    ds.push({data:traj,showLine:true,borderColor:AMBER,borderWidth:1.4,borderDash:[5,4],tension:0,pointRadius:3.5,pointBackgroundColor:AMBER,pointBorderColor:AMBER});
+    [17,19].forEach(function(g){ var ray=[]; for(var Z=1;Z<=sm;Z++) ray.push({x:g*Z,y:Y[Z-1]}); ds.push({data:ray,showLine:true,borderColor:'#A32D2D',borderWidth:1.1,borderDash:[4,3],pointRadius:0}); });
+    ds.push(line([{x:64,y:0.46},{x:64,y:1.04}],CEILC,1.5));
+    ds.push(line([{x:68,y:0.46},{x:68,y:1.04}],FOLDC,1,[5,4]));
+    ds.push(line([{x:60,y:0.46},{x:60,y:1.04}],AMBER,1,[4,4]));
+    ds.push(line([{x:24,y:0.46},{x:24,y:1.04}],FOLDC,1,[2,4]));
+    var xm=sm*68+12;
+    ds.push(line([{x:0,y:0.5},{x:xm,y:0.5}],FOLDC,1,[5,4]));
+    ds.push(line([{x:0,y:0.75},{x:xm,y:0.75}],FOLDC,1,[5,4]));
+    c5.options.scales.x.max=xm; c5.data.datasets=ds; sizeInner();
+    document.getElementById('kv5').textContent=sm;
+    document.getElementById('ko5').textContent='dots → '+(sm*64)+'  ·  exo → '+(sm*68);
+  }
+  document.getElementById('km5').addEventListener('input',function(e){build77(parseInt(e.target.value,10));});
+  build77(5);
+  function zoomX(d){ PPU=Math.max(2,Math.min(16,PPU+d)); sizeInner(); }
+  function zoomY(d){ VZ=Math.max(1,Math.min(5,Math.round((VZ+d)*10)/10)); sizeInner(); }
+  document.getElementById('z5o').addEventListener('click',function(){zoomX(-2);});
+  document.getElementById('z5i').addEventListener('click',function(){zoomX(2);});
+  document.getElementById('z5yo').addEventListener('click',function(){zoomY(-0.5);});
+  document.getElementById('z5yi').addEventListener('click',function(){zoomY(0.5);});
+
+  // Full screen for any figure (desktop / tablet). Esc exits; charts refit on change.
+  var FS_ICON='<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>';
+  document.querySelectorAll('.card').forEach(function(card){
+    var box=card.querySelector('.chart-box, .scroll-box'); if(!box) return;
+    var b=document.createElement('button'); b.className='fbtn'; b.innerHTML=FS_ICON;
+    b.title='Full screen (Esc to exit)'; b.setAttribute('aria-label','Toggle full screen for this figure');
+    b.addEventListener('click',function(){
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else if(box.requestFullscreen){ var p=box.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); }
+    });
+    card.appendChild(b);
+  });
+  document.addEventListener('fullscreenchange',function(){
+    setTimeout(function(){ sizeInner(); ['c1','c2','c3','c4'].forEach(function(id){ var ch=Chart.getChart(id); if(ch) ch.resize(); }); },80);
+  });
+})();
+</script>
+</body>
+</html>

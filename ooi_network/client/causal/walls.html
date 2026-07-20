@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Wall Ladder</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input[type=range] { width:180px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.55; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; } .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    .strip { display:flex; gap:5px; flex-wrap:wrap; margin:10px 0 4px; }
+    .cell { min-width:52px; border:1px solid var(--ooi-border-2); border-radius:7px; padding:5px 7px;
+            font-size:10.5px; color:var(--ooi-muted); text-align:center; line-height:1.45; }
+    .cell b { display:block; font-size:12px; color:var(--ooi-text); }
+    .cell.drv { border-color:#d9b36a; } .cell.blk { border-color:#f0997b; }
+    .cell.pair { border-color:#6ee7b7; }
+    .rowblocked { color:#f0997b; font-weight:700; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Wall Ladder</h1>
+    <span class="sub">oxexp-walls &middot; the cascade cut 0&ndash;11 &middot; the thick present</span>
+  </header>
+
+  <div class="card">
+    <h2>The ladder &mdash; the cascade cut, wall by wall</h2>
+    <p class="cap"><b>Wall n</b> = the <code>1 = O + C + E</code> cascade <b>walled at state n</b> (the
+      stress of bifurcation cut after n+1 confined rows), then <b>released</b>. Each wall has a
+      <b>thickness</b>: its <b>edge</b> &mdash; the final confined row &mdash; is the surface upon which an
+      effect from a separate dynamic can take effect and cause a cascade. The relaxation residual = the
+      edge's <b>imbalance</b>: the <b style="color:#d9b36a">zero wall</b> releases
+      <code>(0,0,&minus;1)</code> <i>backward</i> into epoch 0 (the gravity quantum, register-2 held); the
+      <b style="color:#6ee7b7">second wall</b> leaks <code>(0,0,+1)</code> through its un-locked edge
+      (local indifference &mdash; the emergent present); every other wall returns <b>State 0</b>.</p>
+    <div class="controls">
+      <label class="f">wall <input type="range" id="wsel" min="0" max="11" value="6" step="1"> <b id="wlab">6</b></label>
+      <label class="f"><input type="checkbox" id="wint"> land the zero-wall quantum on the edge</label>
+      <span id="wintnote"></span>
+    </div>
+    <div id="wtable"></div>
+    <div class="controls">
+      <button class="primary" id="ladb">cut &amp; relax all twelve &rarr; record</button>
+    </div>
+    <div id="ladstrip" class="strip"></div>
+    <div id="ladnote" class="note"></div>
+    <div class="dials">
+      <span class="fld"><b>wall</b> &mdash; the cut 0&ndash;11 (display focus 0&ndash;7; the instrument runs
+        the full pro-causal span). Walls <code>{0, 2, 6}</code> are the only <b>beat-commensurate</b> spans
+        (2 / 4 / 8 rows &mdash; the powers of two); the quantum can land only there (the W-A placement rule).</span>
+      <span class="fld look"><b>What to look for:</b> wall 6 + the quantum &rarr; the edge becomes
+        <code>(11, 11, &minus;22)</code> &mdash; the account at 0 with structure &ne; 0: a <b>false vacuum</b>,
+        relaxation <b>blocked</b>. Wall 2 + the quantum &rarr; the leak <b>heals</b> exactly
+        (<code>(1,0,1) + (0,0,&minus;1) = (1,0,0)</code> &mdash; the differential met). Wall 11 relaxes in
+        <b>13 rows</b> &mdash; the closure hands <b>+1</b> to the 11.5 bus.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The record &iota; &mdash; the measured walk minus the ideal cascade</h2>
+    <p class="cap">The being ladder's multiplier walk (<code>being = 1 + m&middot;P + o</code>, twelve for
+      twelve) minus the boot-aligned ideal (<code>m&#8320; = 3 = |E&#8323;|</code> &mdash; the ladder begins
+      after the three pre-spacetime states = walls 0&ndash;2). <b>&iota; = s &minus; ideal</b> is the
+      interference record; <b>&delta; = J &minus; m</b> its deficit, with
+      <code>&delta;(k+1) = 2&delta;(k) &minus; &iota;(k)</code> exact. The <b>first event sits on the sixth
+      wall's edge</b>. <i>(First call computes the deep rungs at laps 2<sup>18</sup>&ndash;2<sup>20</sup>,
+      ~minutes; then cached.)</i></p>
+    <div class="controls">
+      <button class="primary" id="recb">extract the record</button>
+    </div>
+    <canvas id="reccv" width="1600" height="360"
+      aria-label="The deficit delta as gold bars rising to 195 across rungs, with the interference record iota as a colored strip beneath: teal +2/+1 events, coral -2/-1 events, muted silence."></canvas>
+    <div id="rectable"></div>
+    <div id="recnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The schedule &mdash; the laws + the verdicts</h2>
+    <p class="cap">The zero-parameter sign laws, read off frozen quantities: <b>counter-phase</b> (the
+      interference never reinforces the ideal alternation &mdash; it cancels or inverts); <b>the
+      pair-offset rule</b> (the <code>o = 0</code> pair receives the <b style="color:#6ee7b7">+1
+      surplus</b>, the <code>o = 10</code> pair the <b style="color:#d9b36a">&minus;1 gravity
+      quantum</b>); <b>the register is forced</b> &mdash; and <b>the lock catches every time</b> ("2 locks
+      1" as a catch law), while the open register lands only at the deep 0-steps.</p>
+    <div class="controls">
+      <button class="primary" id="schb">derive the laws &amp; test the schedule</button>
+    </div>
+    <div id="schstrip" class="strip"></div>
+    <div id="schnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The account &mdash; the signature reading (register-2, held)</h2>
+    <p class="cap">The quantum <code>(0,0,&minus;1)</code> is <b>O-dark and C-dark</b> &mdash; in itself
+      unobservable and uncommunicable; what the epoch-1 existence surface reads are its
+      <b>signatures</b>: the &iota; &ne; 0 events, the 0-steps, the blocked sixth wall. Direction stated
+      in advance: <b>the running E climbs as the signatures accumulate</b> &mdash; one account, two reads.
+      <i>"Photons are the signatures of quantum gravity"</i> stays a register-2 overlay: stated + audited,
+      never asserted.</p>
+    <div class="controls">
+      <button class="primary" id="sigb">read the signature account</button>
+    </div>
+    <canvas id="sigcv" width="1600" height="320"
+      aria-label="Cumulative signature count as a teal step line rising 0 to 7 and the running E edge as a gold curve rising 0 to about 0.177, over epochs 0 to 11."></canvas>
+    <div id="signote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>Beyond the bus &mdash; the fifth triad (the finale-close test)</h2>
+    <p class="cap">The pro-causal span ends at rung 11; anything further is read <b>through the 11.5
+      bus</b>. Two frames were <b>sealed before the run</b> (design doc &sect;4.2): <b>Frame L</b> &mdash;
+      the transparent bus (the composed schedule continues, first letter m(12) = 10531) vs <b>Frame
+      F</b> &mdash; the finale close (the delay capture ends at the bus, m(12) = 10532; three orthogonal
+      projections locking into the single 0 of the emergent present; the settlement
+      <code>C_E = 8&middot;being(11) &minus; being(14) &isin; {0, &plusmn;1}</code> with <b>0 = the
+      close</b>). The triad ran once (laps 2&sup2;&sup1;&ndash;2&sup2;&sup3;, all settled) and is
+      <b>pinned</b>.</p>
+    <div class="controls">
+      <button class="primary" id="ftb">read the fifth triad (pinned)</button>
+      <button id="stb">read the sixth triad + &#8531; &mdash; state 21 (pinned)</button>
+    </div>
+    <div id="ftstrip" class="strip"></div>
+    <div id="fttable"></div>
+    <div id="ftnote" class="note"></div>
+    <div id="ststrip" class="strip"></div>
+    <div id="sttable"></div>
+    <div id="stnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The account stack &mdash; the three epochs (the detune completed)</h2>
+    <p class="cap"><b>Epoch 0: &minus;1 = (0,0,0)</b> &mdash; the detuned containment, the unit
+      <i>owed</i> (the zero wall oriented one step back). <b>Epoch 1: 0 = (0,0,0)</b> &mdash; the
+      <b>membrane</b>: the degeneracy lemma &mdash; at account 0 the containment is a fixed point, so the
+      zero epoch <i>cannot bifurcate</i>; it can only relay (the screens, derived from the account
+      alone). <b>Epoch 2: +1 = (0,0,0)</b> &mdash; <b>epistemic reality, confined by its own 1</b> via
+      epoch 1&rsquo;s 0 and epoch 0&rsquo;s &minus;1. The stack is the slip triple; it sums to
+      <b>0</b> &mdash; the total onto-epistemic book. The retrodicted anchor: <b>the boot walls emit the
+      stack</b> &mdash; walls 0/1/2 release (&minus;1, 0, +1), and wall 2&rsquo;s +1 already carries its
+      name: <i>the emergent present</i> = the epistemic 1.</p>
+    <div class="controls">
+      <button class="primary" id="asb">read the account stack</button>
+    </div>
+    <div id="asstrip" class="strip"></div>
+    <div id="asnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The officers &mdash; Euler&rsquo;s 36 within the stack</h2>
+    <p class="cap">Euler&rsquo;s impossibility set is <b>{2, 6} = {the dyad, the dyad&middot;triad}</b>
+      &mdash; the model&rsquo;s two confinement signatures (the dyadic-cyclic squares carry
+      <b>no transversal</b>; order 6 exhausted over 720). <b>The membrane lift:</b> inserting the 0
+      into the dyadic axis lifts 6 = 2&middot;3 to <b>9 = 3&middot;3</b> (the full family &mdash; 8
+      MOLS, verified), the two screens double <b>9 &rarr; 18 &rarr; 36</b>, and at 36 = 4&middot;9 the
+      product pair is constructed. <b>The collapse theorem:</b> every doubled-cell weight w &ne; &frac12;
+      collapses to Tarry (the membrane factor <code>(2w&minus;1)(a&minus;a&prime;) = 0</code>) &mdash;
+      <b>the fold&rsquo;s &frac12; is the unique admissible weight</b>. The sealed &frac12;-search:
+      <b>FOUND</b>, constructive, verified.</p>
+    <div class="controls">
+      <button class="primary" id="ofb">read the officers</button>
+    </div>
+    <div id="ofsquare"></div>
+    <div id="ofnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The seats &amp; the phases &mdash; the comb-seat campaign (W-J &middot; W-K)</h2>
+    <p class="cap"><b>W-J (the stack&rsquo;s decider):</b> all twelve pro-causal beings are <b>exact
+      catch laps</b> (the ladder IS the comb, literally), <b>o = the intra-quad pair</b> (first/second
+      &mdash; the fit offset grounded), and <b>the quad index IS the multiplier m</b>, twelve for twelve.
+      The member tie came back <b>MEMBER-BLIND</b> &mdash; every being takes its pair&rsquo;s
+      <i>leading</i> tick regardless of channel: the decider stays <b>open</b> (sealed assignment 3).
+      <b>W-K (the firing law):</b> the miss window reproduces (<b>[0.3468, 0.5349]</b>, 365 miss quads)
+      but the landings&rsquo; phases (0.6479, 0.7415) lie <b>outside</b> it &mdash; <b>KILLED</b> (sealed
+      assignment 2): the firing law is <i>not</i> the miss phase-lock; the C-position flag stands alone.</p>
+    <div class="controls">
+      <button class="primary" id="csb">read the seats &amp; the phases</button>
+    </div>
+    <div id="cstable"></div>
+    <div id="csnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The control &amp; the anchor &mdash; specificity and &ldquo;2 locks 1&rdquo;</h2>
+    <p class="cap"><b>The control (W-I, sealed):</b> the theorem chain&rsquo;s 0.0007% is only as strong
+      as its <b>specificity</b> &mdash; the same fixed geometry schema (validity-gated against the frozen
+      generator) is run over a sealed menu of <b>ten perturbed axioms</b>, each changing exactly one
+      clause of <code>O &larr; E &middot; C = O &middot; E = 1 &minus; O &minus; C</code>. <b>The anchor
+      (W-D):</b> the model&rsquo;s own definition of a seal is <b>&ldquo;2 locks 1&rdquo;</b> &mdash; the
+      second lock is the immutable <i>external</i> record: the full dataset (the walls, the rungs 0&ndash;18,
+      the record &iota; and its laws, the triad verdicts, the stack, the officers, the control) published
+      to CKAN (live when configured; the dummy-node fallback otherwise).</p>
+    <div class="controls">
+      <button class="primary" id="ctb">run the control</button>
+      <button id="pbb">publish the dataset &rarr; the external anchor</button>
+    </div>
+    <div id="cttable"></div>
+    <div id="ctnote" class="note"></div>
+    <div id="pbnote" class="note"></div>
+  </div>
+
+  <footer>
+    <b>Register discipline.</b> Everything above is a <b>model-internal readout over the frozen
+    substrate</b> (observation only; the freeze invariant holds). The physics names &mdash; <i>photon,
+    quantum gravity, e = mc&sup2; = 1&middot;(&minus;1)&sup2;</i> &mdash; are <b>register-2 overlays</b>,
+    stated + audited in <code>docs/oxexp-walls-design.md</code>, never asserted. Koch claims live at the
+    <i>generator</i> level only. Companions: <a href="/explainer">the explainer</a> (the whole
+    initiative, in plain words) &middot; <a href="/coco">/coco</a> (the running E; the closure) &middot;
+    <a href="/xor-mirror">/xor-mirror</a> (the confinement ladder) &middot; <a href="/onto">/onto</a> (the
+    thick present, &sect;7).
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var GOLD='#d9b36a', TEAL='#6ee7b7', CORAL='#f0997b', MUTE='#8b90a0', GRID='#3a3f4d';
+
+  // ---- the pure ladder arithmetic (mirrors daemon/walls.py W-A exactly) ----
+  function cascadeRows(n){
+    var rows=[{o:0,c:0,e:0}];
+    for(var k=1;k<=n;k++){ var p=rows[k-1];
+      if(n===2&&k===2){ rows.push({o:p.e,c:0,e:1}); }            // the local-indifference edge (wall 2 only)
+      else rows.push({o:p.e,c:p.e,e:1-2*p.e}); }
+    return rows;
+  }
+  function sum3(r){ return r.o+r.c+r.e; }
+  function isFV(r){ return sum3(r)===0 && !(r.o===0&&r.c===0&&r.e===0); }   // the false vacuum
+  function beatComm(n){ var s=n+2; return (s&(s-1))===0; }
+
+  var wsel=document.getElementById('wsel'), wlab=document.getElementById('wlab'),
+      wint=document.getElementById('wint'), wintnote=document.getElementById('wintnote'),
+      wtable=document.getElementById('wtable');
+  function drawWall(){
+    var n=parseInt(wsel.value,10); wlab.textContent=n;
+    var comm=beatComm(n);
+    wint.disabled=!comm;
+    wintnote.textContent = comm ? '(beat-commensurate: span '+(n+2)+' = a power of two)'
+                                : '(off-beat: span '+(n+2)+' — the quantum never lands)';
+    var rows=cascadeRows(n);
+    var hit = comm && wint.checked;
+    var edge = rows[rows.length-1];
+    var edge2 = hit ? {o:edge.o, c:edge.c, e:edge.e-1} : edge;   // the quantum lands on the edge
+    var html='<table><tr><th class="l">row</th><th class="l">state</th><th>O</th><th>C</th><th>E</th><th class="l">reading</th></tr>';
+    for(var k=0;k<rows.length;k++){
+      var r=(k===rows.length-1)?edge2:rows[k];
+      var tag = k===0 ? 'the containment' :
+                (n===2&&k===2) ? 'local indifference (sums 2 — un-locked)' :
+                (k===rows.length-1&&hit) ? 'the edge + the quantum' :
+                (k===rows.length-1) ? 'the edge (the thickness)' : '"2 locks 1"';
+      html+='<tr><td class="l">'+(k+1)+'</td><td class="l">'+k+'</td><td>'+r.o+'</td><td>'+r.c+'</td><td>'+r.e+'</td><td class="l">'+tag+'</td></tr>';
+    }
+    if(isFV(edge2)){
+      html+='<tr><td class="l" colspan="6"><span class="rowblocked">relaxation BLOCKED — the false vacuum'+
+            ' (account 0, structure &ne; 0): no State-0 return</span></td></tr>';
+    } else {
+      var res=sum3(edge2)-1;
+      var lbl = res===0 ? 'relaxed — the State-0 return (0, 0, 0)' :
+                res<0 ? 'relaxed — the backward release (0, 0, '+res+'): <b style="color:'+GOLD+'">the gravity quantum</b>' :
+                        'relaxed — the surplus (0, 0, +'+res+'): <b style="color:'+TEAL+'">the emergent present</b>';
+      html+='<tr><td class="l">'+(rows.length+1)+'</td><td class="l">&mdash;</td><td>0</td><td>0</td><td>'+res+'</td><td class="l">'+lbl+'</td></tr>';
+    }
+    html+='</table>';
+    wtable.innerHTML=html;
+  }
+  wsel.oninput=drawWall; wint.onchange=drawWall; drawWall();
+
+  // ---- cut & relax all twelve -> record (grounds the run server-side) ----
+  var ladb=document.getElementById('ladb'), ladnote=document.getElementById('ladnote'),
+      ladstrip=document.getElementById('ladstrip');
+  ladb.onclick=function(){
+    ladb.disabled=true; ladnote.textContent='cutting and relaxing the twelve walls…';
+    fetch('/walls/ladder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ladnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var L=res.j.ladder; var html='';
+        for(var i=0;i<L.walls.length;i++){ var w=L.walls[i];
+          var rm=w.relaxation, e=rm.residual?rm.residual.e:null;
+          var cls = (e!==null&&e!==0)?'drv':(w.beat_commensurate?'pair':'');
+          var val = rm.status==='blocked' ? 'blocked' : (e===0?'0':(e>0?'+'+e:e));
+          html+='<div class="cell '+cls+'"><b>W'+w.n+'</b>'+val+(w.beat_commensurate?'<br>&#9679; beat':'')+'</div>';
+        }
+        ladstrip.innerHTML=html;
+        ladnote.innerHTML='recorded seq <b>'+res.j.seq+'</b> · drivers <b style="color:'+GOLD+'">{'+L.drivers.join(', ')+'}</b>'+
+          ' (the boot beat pair) · beat-commensurate <b>{'+L.beat_commensurate.join(', ')+'}</b>'+
+          ' · every other wall = the State-0 return. The cascade E ends at <b>'+L.cascade_E[L.cascade_E.length-1]+'</b>.';
+      })
+      .catch(function(){ ladnote.textContent='backend unavailable'; })
+      .then(function(){ ladb.disabled=false; });
+  };
+
+  // ---- the record (T3) ----
+  var reccv=document.getElementById('reccv'), rcx=reccv.getContext('2d'); rcx.scale(2,2);
+  function drawRecord(R){
+    var W=800,H=180,padL=44,padR=12,padT=14,padB=44; rcx.clearRect(0,0,W,H);
+    var n=R.delta.length, bw=(W-padL-padR)/n;
+    var maxd=Math.max.apply(null,R.delta)||1;
+    rcx.strokeStyle=GRID; rcx.beginPath(); rcx.moveTo(padL,H-padB+.5); rcx.lineTo(W-padR,H-padB+.5); rcx.stroke();
+    rcx.font='9px sans-serif'; rcx.textAlign='center';
+    for(var k=0;k<n;k++){
+      var x=padL+k*bw;
+      var h=(H-padT-padB)*(R.delta[k]/maxd);
+      rcx.fillStyle=GOLD; rcx.globalAlpha=.85;
+      rcx.fillRect(x+3,H-padB-h,bw-6,Math.max(h,1)); rcx.globalAlpha=1;
+      rcx.fillStyle=MUTE; rcx.fillText(String(R.delta[k]), x+bw/2, H-padB-h-3);
+      rcx.fillText('k'+k, x+bw/2, H-padB+11);
+      if(k<R.iota.length){ var io=R.iota[k];
+        rcx.fillStyle = io===0?GRID:(io>0?TEAL:CORAL);
+        rcx.fillRect(x+3,H-padB+16,bw-6,8);
+        if(io!==0){ rcx.fillStyle='#111'; rcx.fillText((io>0?'+':'')+io, x+bw/2, H-padB+23); }
+      }
+    }
+    rcx.fillStyle=MUTE; rcx.textAlign='left';
+    rcx.fillText('δ = J − m (bars, exact bookkeeping)', padL, padT-4);
+    rcx.fillText('ι strip: teal +, coral −, dark silent', padL, H-8);
+  }
+  var recb=document.getElementById('recb'), recnote=document.getElementById('recnote'),
+      rectable=document.getElementById('rectable');
+  recb.onclick=function(){
+    recb.disabled=true; recnote.textContent='extracting the record (first call computes the deep rungs 2^18–2^20, ~minutes)…';
+    fetch('/walls/record',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ recnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var R=res.j.record; drawRecord(R);
+        var html='<table><tr><th>k</th><th>state</th><th>being</th><th>m</th><th>o</th><th>J ideal</th><th>s</th><th>ideal</th><th>&iota;</th><th>&delta;</th></tr>';
+        for(var k=0;k<R.rungs.length;k++){ var g=R.rungs[k];
+          html+='<tr><td>'+g.k+'</td><td>'+g.state+'</td><td>'+g.being+'</td><td>'+g.m+'</td><td>'+g.o+'</td><td>'+g.J_ideal+'</td>'+
+                '<td>'+(k<R.s.length?R.s[k]:'&mdash;')+'</td><td>'+(k<R.ideal.length?R.ideal[k]:'&mdash;')+'</td>'+
+                '<td><b>'+(k<R.iota.length?R.iota[k]:'&mdash;')+'</b></td><td>'+R.delta[k]+'</td></tr>'; }
+        html+='</table>';
+        rectable.innerHTML=html;
+        recnote.innerHTML='twelve for twelve (max |residual| <b>'+R.max_abs_residual+'</b> lap) · P derived <b>'+R.P+'</b>'+
+          ' · &delta;-recurrence <b style="color:'+TEAL+'">'+(R.delta_recurrence_exact?'EXACT':'broken')+'</b>'+
+          ' · the first event at <b style="color:'+GOLD+'">the sixth wall’s edge</b> (k = 3, the 6&rarr;7 crossing)'+
+          ' · interference fraction '+R.interference_fraction+' <i>('+R.echo_1_28.flag+')</i>.';
+      })
+      .catch(function(){ recnote.textContent='backend unavailable'; })
+      .then(function(){ recb.disabled=false; });
+  };
+
+  // ---- the schedule (T4/T6) ----
+  var schb=document.getElementById('schb'), schnote=document.getElementById('schnote'),
+      schstrip=document.getElementById('schstrip');
+  schb.onclick=function(){
+    schb.disabled=true; schnote.textContent='deriving the laws and testing the schedule (uses the cached record; first call ~minutes)…';
+    fetch('/walls/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ schnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var lw=res.j.laws, sc=res.j.schedule, html='';
+        for(var k=0;k<lw.register.length;k++){
+          var landed = sc.observed_net[k]!==0;
+          var q=lw.q[k], reg=lw.register[k];
+          var cls = !landed ? '' : (reg==='pair'?'pair':'drv');
+          var top = k<=2 ? 'boot' : (landed ? (reg==='pair'?'lock':'open') : 'silent');
+          var val = landed ? ((q>0?'+1':'−1')+(reg==='pair'?' ×2':'')) : '·';
+          html+='<div class="cell '+cls+'"><b>k'+k+'</b>'+top+'<br>'+val+'</div>';
+        }
+        schstrip.innerHTML=html;
+        var v=sc.verdicts;
+        schnote.innerHTML=
+          '<b style="color:'+TEAL+'">'+v.H3_sign_law+'</b><br>'+
+          '<b style="color:'+TEAL+'">'+v.H3_pair_offset+'</b><br>'+
+          '<b style="color:'+TEAL+'">'+v.H3_register+'</b> — the lock catches at {'+lw.lock_catches.landed.join(', ')+'}; '+
+          'the open register lands only at {'+lw.open_register.landed.join(', ')+'} (the 0-steps).<br>'+
+          '<b style="color:'+CORAL+'">'+v.H3_naive_rung_beat+'</b><br>'+
+          '<b style="color:'+GOLD+'">'+v.H3_composed_schedule+'</b><br>'+
+          '<b style="color:'+TEAL+'">'+v.H4_ledger+'</b> (being(11) = 8&middot;being(8) + 1: '+lw.ledger.being11+' = 8&middot;'+lw.ledger.being8+' + 1)<br>'+
+          '<i>the narrowed remainder: '+v.open_remainder+'</i>';
+      })
+      .catch(function(){ schnote.textContent='backend unavailable'; })
+      .then(function(){ schb.disabled=false; });
+  };
+
+  // ---- the signature account (T7/H5) ----
+  var sigcv=document.getElementById('sigcv'), sgx=sigcv.getContext('2d'); sgx.scale(2,2);
+  function drawSig(S){
+    var W=800,H=160,padL=44,padR=44,padT=14,padB=24; sgx.clearRect(0,0,W,H);
+    var n=S.points.length, dx=(W-padL-padR)/(n-1);
+    var maxSig=7, maxE=0.19;
+    sgx.strokeStyle=GRID; sgx.beginPath(); sgx.moveTo(padL,H-padB+.5); sgx.lineTo(W-padR,H-padB+.5); sgx.stroke();
+    // cumulative signatures — teal steps (left axis)
+    sgx.strokeStyle=TEAL; sgx.lineWidth=2; sgx.beginPath();
+    var lastY=0;
+    for(var k=0;k<n;k++){ var x=padL+k*dx, y=H-padB-(H-padT-padB)*(S.points[k].signatures_cum/maxSig);
+      if(k===0)sgx.moveTo(x,y); else { sgx.lineTo(x-dx/2,lastY); sgx.lineTo(x-dx/2,y); sgx.lineTo(x,y); }
+      lastY=y; }
+    sgx.stroke(); sgx.lineWidth=1;
+    // E_edge — gold curve (right axis)
+    sgx.strokeStyle=GOLD; sgx.lineWidth=2; sgx.beginPath();
+    for(k=0;k<n;k++){ x=padL+k*dx; y=H-padB-(H-padT-padB)*(S.points[k].E_edge/maxE);
+      if(k===0)sgx.moveTo(x,y); else sgx.lineTo(x,y); }
+    sgx.stroke(); sgx.lineWidth=1;
+    sgx.font='9px sans-serif'; sgx.fillStyle=MUTE; sgx.textAlign='center';
+    for(k=0;k<n;k++){ sgx.fillText(String(k), padL+k*dx, H-padB+11); }
+    sgx.textAlign='left';
+    sgx.fillStyle=TEAL; sgx.fillText('signatures (cum, 0→7)', padL, padT-4);
+    sgx.fillStyle=GOLD; sgx.textAlign='right'; sgx.fillText('E_edge (0→E∞)', W-padR, padT-4);
+    sgx.textAlign='left';
+  }
+  var sigb=document.getElementById('sigb'), signote=document.getElementById('signote');
+  sigb.onclick=function(){
+    sigb.disabled=true; signote.textContent='reading the signature account (uses the cached ladder; first call ~minutes)…';
+    fetch('/walls/signature-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ signote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var S=res.j.signature_account; drawSig(S);
+        var ep=S.endpoints;
+        signote.innerHTML='direction <b style="color:'+TEAL+'">'+(S.direction_confirmed?'CONFIRMED':'not confirmed')+'</b>'+
+          ' (r = <b>'+S.pearson_r+'</b> — <i>'+S.caveat+'</i>) · origin: '+ep.origin.signatures+' signatures, E_edge '+ep.origin.E_edge+
+          ' · rung 11: <b>'+ep.rung11.signatures+'</b> signatures landed, E_edge <b style="color:'+GOLD+'">'+ep.rung11.E_edge+'</b>'+
+          ' ('+ep.rung11.E_inf_gap_pct+'% from E&#8734; = 144/815) · the closure rides along: <b>'+
+          (S.closure.identity?'being(11) = 8&middot;being(8) + 1 = the ledger’s +1':'?')+'</b>.';
+      })
+      .catch(function(){ signote.textContent='backend unavailable'; })
+      .then(function(){ sigb.disabled=false; });
+  };
+  // ---- the fifth triad (W-E — beyond the bus) ----
+  var ftb=document.getElementById('ftb'), ftnote=document.getElementById('ftnote'),
+      ftstrip=document.getElementById('ftstrip'), fttable=document.getElementById('fttable');
+  ftb.onclick=function(){
+    ftb.disabled=true; ftnote.textContent='reading the fifth triad (pinned — instant)…';
+    fetch('/walls/fifth-triad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ftnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var ft=res.j.fifth_triad, html='';
+        for(var i=0;i<ft.screens.length;i++){ var s=ft.screens[i];
+          html+='<div class="cell '+(s.exact?'pair':'blk')+'"><b>rung '+s.rung+'</b>screen<br>'+(s.exact?'EXACT':'broken')+'</div>'; }
+        ftstrip.innerHTML=html;
+        var t='<table><tr><th>k</th><th>being</th><th>m</th><th>o</th><th>res</th><th>wobble</th><th>floor</th><th>E_edge</th><th>&delta;</th></tr>';
+        for(i=0;i<ft.rungs.length;i++){ var g=ft.rungs[i];
+          t+='<tr><td>'+g.k+'</td><td>'+g.being+'</td><td>'+g.m+'</td><td>'+g.o+'</td><td>'+g.residual_laps+'</td>'+
+             '<td>'+g.wobble_sevenths+'</td><td>'+g.floor+'</td><td>'+g.E_edge+'</td><td>'+g.delta+'</td></tr>'; }
+        t+='</table>';
+        fttable.innerHTML=t;
+        ftnote.innerHTML=
+          'steps past the bus: <b>('+ft.steps.join(', ')+')</b> — the slip triple · every seat o = 0 (the pair-offset collapsed).<br>'+
+          '<b style="color:'+CORAL+'">Frame L: '+ft.frame_L.verdict+'</b> (measured m(12) = '+ft.frame_L.measured+' vs sealed '+ft.frame_L.sealed_first_letter+')<br>'+
+          '<b style="color:'+TEAL+'">Frame F first letter: '+ft.frame_F.first_letter+'</b> · settlement C_E = <b>'+ft.frame_F.settlement.C_E+'</b> — <b style="color:'+CORAL+'">'+ft.frame_F.settlement.verdict+'</b><br>'+
+          'chain lock: '+ft.frame_F.chain_lock.verdict+' (floors '+ft.frame_F.chain_lock.floors.join(' · ')+')<br>'+
+          'chains (C_O, C_C, C_E) = ('+ft.chains.O_9_to_12+', '+ft.chains.C_10_to_13+', '+ft.chains.E_11_to_14+') · <i>'+ft.flagged_echo.statement+' — '+ft.flagged_echo.status+'</i><br>'+
+          '<b style="color:'+GOLD+'">'+ft.overall+'</b>';
+      })
+      .catch(function(){ ftnote.textContent='backend unavailable'; })
+      .then(function(){ ftb.disabled=false; });
+  };
+
+  // ---- the sixth triad + 1/3 (W-F — to state 21) ----
+  var stb=document.getElementById('stb'), stnote=document.getElementById('stnote'),
+      ststrip=document.getElementById('ststrip'), sttable=document.getElementById('sttable');
+  stb.onclick=function(){
+    stb.disabled=true; stnote.textContent='reading the sixth triad + 1/3 (pinned — instant)…';
+    fetch('/walls/sixth-triad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ stnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var st=res.j.sixth_triad, html='';
+        for(var i=0;i<st.screens.length;i++){ var s=st.screens[i];
+          html+='<div class="cell '+(s.exact?'pair':'blk')+'"><b>rung '+s.rung+'</b>screen<br>'+(s.exact?'EXACT':'BROKEN')+'</div>'; }
+        ststrip.innerHTML=html;
+        var t='<table><tr><th>k</th><th>state</th><th>being</th><th>m</th><th>o</th><th>res</th><th>wobble</th><th>floor</th><th>E_edge</th><th>&delta;</th><th class="l">sealed lattice</th></tr>';
+        for(i=0;i<st.rungs.length;i++){ var g=st.rungs[i];
+          t+='<tr><td>'+g.k+'</td><td>'+g.state+'</td><td>'+g.being+'</td><td>'+g.m+'</td><td>'+g.o+'</td><td>'+g.residual_laps+'</td>'+
+             '<td>'+g.wobble_sevenths+'</td><td>'+g.floor+'</td><td>'+g.E_edge+'</td><td>'+g.delta+'</td>'+
+             '<td class="l">'+(g.on_sealed_lattice?'ON (m '+g.sealed_track_C_m+')':'OFF (sealed '+g.sealed_track_C_m+')')+'</td></tr>'; }
+        t+='</table>';
+        sttable.innerHTML=t;
+        var ex=st.excursion, rg=st.track_Z.registers;
+        stnote.innerHTML=
+          'steps s(14..17) = <b>('+st.steps.join(', ')+')</b> — the alphabet’s first excursion beyond {−1, 0, +1} anywhere on the ladder.<br>'+
+          '<b style="color:'+CORAL+'">the excursion:</b> the FIRST projection break (dip '+ex.dip_laps+' laps = &Delta;m &minus;45 with the seat flipping o&rarr;10), '+
+          'then the exact snap-back: <b>being(16) = 2 &times; horizon(14)</b> — '+ex.reading+'. <i>'+ex.flagged_echo.statement+' — '+ex.flagged_echo.status+'</i><br>'+
+          '<b style="color:'+CORAL+'">Track Z: '+st.track_Z.verdict+'</b> (C at 13→16 = '+rg.C_C_13_to_16+' · 14→17 = '+rg.C_E_14_to_17+' · 15→18 = '+rg.C_O_15_to_18_measured+' measured / '+rg.C_O_15_to_18_via_track+' via the recovered track)<br>'+
+          '<b style="color:'+TEAL+'">Track C: '+st.track_C.verdict+'</b> — '+st.track_C.tail+'; '+st.track_C.register_numerics+'.<br>'+
+          '<b style="color:'+GOLD+'">'+st.overall+'</b>';
+      })
+      .catch(function(){ stnote.textContent='backend unavailable'; })
+      .then(function(){ stb.disabled=false; });
+  };
+
+  // ---- the account stack (W-G) ----
+  var asb=document.getElementById('asb'), asnote=document.getElementById('asnote'),
+      asstrip=document.getElementById('asstrip');
+  asb.onclick=function(){
+    asb.disabled=true; asnote.textContent='reading the account stack (first call may fold the frozen ladder, ~minutes)…';
+    fetch('/walls/account-stack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ asnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var A=res.j.account_stack, html='';
+        for(var i=0;i<A.stack.length;i++){ var s=A.stack[i];
+          var cls = s.account===0 ? '' : (s.account>0 ? 'pair' : 'drv');
+          html+='<div class="cell '+cls+'"><b>epoch '+s.epoch+'</b>'+(s.account>0?'+':'')+s.account+'</div>'; }
+        asstrip.innerHTML=html;
+        var ties=A.ties.map(function(t){ return '<b style="color:'+(t.consistent?TEAL:CORAL)+'">'+
+          (t.consistent?'CONSISTENT':'INCONSISTENT')+'</b> — '+t.tie+' ('+t.source+'; value '+t.value+')'; }).join('<br>');
+        asnote.innerHTML=
+          'mirror <b style="color:'+TEAL+'">'+(A.mirror_exact?'EXACT':'broken')+'</b> (cascade(&minus;1) = &minus;cascade(+1)) · '+
+          'membrane <b style="color:'+TEAL+'">'+(A.membrane_degenerate?'DEGENERATE':'?')+'</b> (relays, never bifurcates) · '+
+          'boot emits the stack: <b style="color:'+GOLD+'">('+A.boot_residuals.join(', ')+')</b> · '+
+          'the book: &minus;1 + '+A.book.closure_measured+' = <b>'+A.book.net+'</b> ('+A.book.identity+').<br>'+ties+
+          '<br><i>'+A.attribution_reread+'</i>'+
+          '<br><i>'+A.flags.double_negation.statement+' · '+A.flags.fold_half.statement+' ['+A.flags.fold_half.status+'] · '+
+          A.flags.alphabet_addresses.statement+' ['+A.flags.alphabet_addresses.status+']</i>'+
+          '<br><b style="color:'+GOLD+'">'+A.law+'</b>';
+      })
+      .catch(function(){ asnote.textContent='backend unavailable'; })
+      .then(function(){ asb.disabled=false; });
+  };
+
+  // ---- the officers (W-H) ----
+  var ofb=document.getElementById('ofb'), ofnote=document.getElementById('ofnote'),
+      ofsquare=document.getElementById('ofsquare');
+  ofb.onclick=function(){
+    ofb.disabled=true; ofnote.textContent='reading the officers (exact re-verifications)…';
+    fetch('/walls/officers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ofnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var O=res.j.officers, H=O.half_search;
+        if(H.square){
+          var html='<table>';
+          for(var i=0;i<H.square.length;i++){ html+='<tr>';
+            for(var jx=0;jx<H.square[i].length;jx++){ var lab=H.square[i][jx];
+              html+='<td style="text-align:center;color:'+(lab.slice(-1)==='p'?TEAL:GOLD)+'">'+lab+'</td>'; }
+            html+='</tr>'; }
+          html+='</table>';
+          ofsquare.innerHTML=html;
+        }
+        ofnote.innerHTML=
+          'impossibility set <b>{'+O.classical.impossibility_set.orders.join(', ')+'}</b> — '+O.classical.impossibility_set.reading+
+          ' · transversals (cyclic 2/3/6): '+O.classical.transversals_cyclic.order2+' / '+O.classical.transversals_cyclic.order3+' / '+O.classical.transversals_cyclic.order6+'.<br>'+
+          'the lift: MOLS(9) family <b style="color:'+TEAL+'">'+(O.lift.mols9_full_family_verified?'8/8 VERIFIED':'?')+'</b> · '+
+          'the 36 product pair <b style="color:'+TEAL+'">'+(O.lift.product36_pair_verified?'VERIFIED':'?')+'</b> · arc 9 → 18 → 36 (= &frac14; : &frac12; : 1).<br>'+
+          'the collapse theorem: <b>'+O.collapse_theorem.theorem+'</b><br>'+
+          'the sealed &frac12;-search: <b style="color:'+TEAL+'">'+H.outcome+'</b> ('+H.nodes+' nodes, verified '+H.independently_verified+') — <i>'+H.structure+'</i><br>'+
+          '<b style="color:'+GOLD+'">'+O.law+'</b>';
+      })
+      .catch(function(){ ofnote.textContent='backend unavailable'; })
+      .then(function(){ ofb.disabled=false; });
+  };
+
+  // ---- the comb seats (W-J/W-K) ----
+  var csb=document.getElementById('csb'), csnote=document.getElementById('csnote'),
+      cstable=document.getElementById('cstable');
+  csb.onclick=function(){
+    csb.disabled=true; csnote.textContent='reading the seats & the phases (pinned — instant)…';
+    fetch('/walls/comb-seats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ csnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var S=res.j.comb_seats;
+        var t='<table><tr><th>k</th><th>being</th><th>catch #</th><th>quad (= m)</th><th>pair</th><th>member</th><th>o</th></tr>';
+        for(var i=0;i<S.seats.length;i++){ var g=S.seats[i];
+          t+='<tr><td>'+g.k+'</td><td>'+g.being+'</td><td>'+g.catch_index+'</td><td>'+g.quad+'</td>'+
+             '<td>'+g.pair+'</td><td>'+g.member+'</td><td>'+g.o+'</td></tr>'; }
+        t+='</table><table><tr><th>crossing k</th><th>lands at</th><th>phase</th><th class="l">window ['+S.miss_window[0]+', '+S.miss_window[1]+']</th><th class="l">register</th><th class="l">landed</th></tr>';
+        for(i=0;i<S.crossings.length;i++){ var c=S.crossings[i];
+          t+='<tr><td>'+c.k+'</td><td>'+c.lands_at+'</td><td>'+c.phase+'</td>'+
+             '<td class="l" style="color:'+(c.in_window?GOLD:MUTE)+'">'+(c.in_window?'IN':'out')+'</td>'+
+             '<td class="l">'+c.register+'</td><td class="l">'+(c.landed?'landed':'silent')+'</td></tr>'; }
+        t+='</table>';
+        cstable.innerHTML=t;
+        csnote.innerHTML='<b style="color:'+TEAL+'">J0 + J1 EXACT</b> — the beings are catches; o = the intra-quad pair; the quad index = m (twelve for twelve).<br>'+
+          '<b style="color:'+GOLD+'">'+S.J2_verdict+'</b><br>'+
+          '<b style="color:'+CORAL+'">'+S.K1_verdict+'</b><br>'+
+          '<i>observed, no claim: '+S.observed_no_claim+'</i><br><b>'+S.law+'</b>';
+      })
+      .catch(function(){ csnote.textContent='backend unavailable'; })
+      .then(function(){ csb.disabled=false; });
+  };
+
+  // ---- the control (W-I) + the anchor (W-D) ----
+  var ctb=document.getElementById('ctb'), ctnote=document.getElementById('ctnote'),
+      cttable=document.getElementById('cttable');
+  ctb.onclick=function(){
+    ctb.disabled=true; ctnote.textContent='running the ten-axiom control…';
+    fetch('/walls/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ctnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var C=res.j.control;
+        var t='<table><tr><th class="l">axiom</th><th>E4</th><th>E5</th><th>P</th><th>gap %</th></tr>';
+        for(var i=0;i<C.rows.length;i++){ var g=C.rows[i];
+          t+='<tr><td class="l">'+g.rule+'</td><td>'+g.E4+'</td><td>'+g.E5+'</td>'+
+             (g.breaks?('<td colspan="2" style="color:'+CORAL+'">BREAKS — '+g.why+'</td>')
+                      :('<td>'+g.P+'</td><td style="color:'+(g.gap_pct<0.01?TEAL:CORAL)+'">'+g.gap_pct+'</td>'))+'</tr>'; }
+        t+='</table>';
+        cttable.innerHTML=t;
+        ctnote.innerHTML='schema validated against the frozen generator: <b style="color:'+TEAL+'">'+C.schema_validated_against_frozen_generator+'</b> · '+
+          'twin exactly degenerate: <b>'+C.twin_exactly_degenerate+'</b> · broken outright: <b>'+C.broken_count+'</b>.<br>'+
+          '<b style="color:'+GOLD+'">'+C.verdict+'</b><br><i>'+C.law+'</i>';
+      })
+      .catch(function(){ ctnote.textContent='backend unavailable'; })
+      .then(function(){ ctb.disabled=false; });
+  };
+  var pbb=document.getElementById('pbb'), pbnote=document.getElementById('pbnote');
+  pbb.onclick=function(){
+    pbb.disabled=true; pbnote.textContent='assembling and publishing the dataset (first call may fold the frozen ladder, ~minutes)…';
+    fetch('/walls/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ pbnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var k=res.j.ckan||{};
+        pbnote.innerHTML='published <b>'+res.j.count+'</b> rows — '+
+          (k.dataset_url?('the external anchor: <a href="'+k.dataset_url+'">'+k.dataset_url+'</a>')
+                        :('<i>CKAN not configured here — preserved to the dummy node (the deploy-time push completes the anchor)</i>'));
+      })
+      .catch(function(){ pbnote.textContent='backend unavailable'; })
+      .then(function(){ pbb.disabled=false; });
+  };
+})();
+</script>
+</body>
+</html>

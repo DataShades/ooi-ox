@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'ai.opendata.oaooa.ooicore'
+version = '0.1.0'
+
+android {
+  namespace "ai.opendata.oaooa.ooicore"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // The uniffi-generated Kotlin bindings (src/main/java/uniffi/ooi_core) call libooi_core.so via JNA.
+  // The .so files live in src/main/jniLibs/<abi>/ (produced by scripts/ooi-build-native.sh).
+  implementation "net.java.dev.jna:jna:5.14.0@aar"
+}

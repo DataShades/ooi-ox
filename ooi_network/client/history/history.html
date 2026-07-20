@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · Causal History</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:16px; }
+    h1 { font-size:18px; margin:0; color:var(--ooi-text); }
+    .stage { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em; }
+    .stage b { color:var(--ooi-gold); }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2);
+            border-radius:10px; padding:14px; margin-bottom:16px; }
+    .conf { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .conf .n { font-size:34px; font-weight:700; color:var(--ooi-gold); line-height:1; }
+    .conf .lbl { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.06em; }
+    .bar { flex:1 1 180px; height:8px; background:var(--ooi-surface-2); border-radius:999px; overflow:hidden; min-width:140px; }
+    .bar > span { display:block; height:100%; background:var(--ooi-accent); width:0; transition:width .4s; }
+    .badge { display:inline-block; font-size:11px; padding:3px 9px; border-radius:999px;
+             text-transform:uppercase; letter-spacing:.06em; }
+    .b-grow { background:var(--ooi-surface-2); color:var(--ooi-text); }
+    .b-confined { background:var(--ooi-success); color:#06210f; }
+    .b-verified { background:var(--ooi-success); color:#06210f; }
+    .b-degrading { background:var(--ooi-gold); color:#2a1e00; }
+    .b-expired { background:var(--ooi-danger); color:#fff; }
+    .trust { margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+             font-size:12px; color:var(--ooi-muted); }
+    .trust .k { color:var(--ooi-text); }
+    h2 { font-size:12px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--ooi-border-2); white-space:nowrap; }
+    th { color:var(--ooi-muted); font-weight:400; }
+    td.addr { font-family:var(--ooi-font); color:var(--ooi-gold); }
+    td.r { color:var(--ooi-text); font-weight:700; }
+    .prime { color:var(--ooi-danger); font-weight:700; }
+    .empty { color:var(--ooi-muted); font-size:12px; padding:8px 0; }
+    .err { color:var(--ooi-danger); font-size:12px; text-align:center; margin-top:8px; }
+    .foot { color:var(--ooi-muted); font-size:10.5px; line-height:1.5; margin-top:18px; text-align:center; }
+  </style>
+</head>
+<body class="ooi-body">
+  <div class="wrap">
+    <header>
+      <h1 id="title">Causal History</h1>
+      <div class="stage">operate · <b id="source">…</b></div>
+    </header>
+
+    <div class="card">
+      <div class="conf">
+        <div><div class="n" id="filled">0</div><div class="lbl">addressed / <span id="bound">16</span></div></div>
+        <div class="bar"><span id="prog"></span></div>
+        <div id="confWrap"></div>
+      </div>
+      <div id="trustWrap" class="trust"></div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button class="ooi-btn" id="vbtn" style="padding:7px 14px;font-size:13px;">Verify latest (FDV)</button>
+        <span id="vout" style="font-size:12px;color:var(--ooi-muted);"></span>
+        <button class="ooi-btn" id="rgbtn" style="padding:7px 14px;font-size:13px;display:none;">Re-ground (re-potentiate)</button>
+        <span id="rgout" style="font-size:12px;color:var(--ooi-muted);"></span>
+      </div>
+      <div class="err" id="err" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2>Honest topology — addressed nodes</h2>
+      <table>
+        <thead><tr><th>#</th><th>address</th><th>operation</th><th>regime</th><th>rem</th><th>impedance</th><th>fdv</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="empty">no nodes yet — run the paired Causal ALU</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="foot">Each node's <b>address</b> binds its causal lineage to the ALU's
+      proof-of-work witness (unforgeable); <b>impedance</b> is the cumulative drag —
+      the ontological distance from genesis. A non-zero <span class="prime">remainder</span>
+      marks an irreducible residue. The network <b>grows</b> by PoW; it <b>operates</b>
+      by Fast Delta Verification. The <b>trust</b> badge is the lineage's decay state — it
+      degrades as results cross the difference-of-squares checkpoints (25·36·49) and
+      <b>expires</b> at the granted budget; an expired re-arrival still verifies but is not
+      <b>accepted</b> until you <b>re-ground</b> it (re-potentiate).</div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var params = new URLSearchParams(location.search);
+    var EID = params.get("experiment_id") || "";
+    if (!EID) { location.href = "/o?state=notfound"; return; }
+    var el = function (id) { return document.getElementById(id); };
+    var latest = null;   // the newest accreted node — the FDV target
+
+    function shorten(a) { return (a && a.length > 12) ? a.slice(0, 12) + "…" : (a || ""); }
+
+    function render(d) {
+      var bound = d.bound || 16, filled = d.filled || 0;
+      el("bound").textContent = bound;
+      el("filled").textContent = filled;
+      el("prog").style.width = Math.min(100, Math.round(100 * filled / bound)) + "%";
+      el("confWrap").innerHTML = d.cycle_complete
+        ? '<span class="badge b-confined">confined @ ' + bound + '</span>'
+        : '<span class="badge b-grow">growing</span>';
+      var t = d.trust || {};
+      if (t.state) {
+        var tcls = t.state === "verified" ? "b-verified" : (t.state === "degrading" ? "b-degrading" : "b-expired");
+        var cps = (t.checkpoints_passed && t.checkpoints_passed.length) ? " · crossed " + t.checkpoints_passed.join(", ") : "";
+        el("trustWrap").innerHTML = 'trust <span class="badge ' + tcls + '">' + t.state + '</span>' +
+          '<span class="k">' + (t.strikes || 0) + " / " + (t.budget || 0) + " strikes" + cps + "</span>";
+        el("rgbtn").style.display = (t.state === "verified") ? "none" : "";   // surface re-ground when trust bites
+      } else {
+        el("trustWrap").innerHTML = "";
+        el("rgbtn").style.display = "none";
+      }
+      var nodes = d.nodes || [], body = el("rows");
+      if (!nodes.length) { body.innerHTML = '<tr><td colspan="7" class="empty">no nodes yet — run the paired Causal ALU</td></tr>'; latest = null; return; }
+      latest = nodes[nodes.length - 1];
+      body.innerHTML = "";
+      nodes.slice().reverse().forEach(function (n) {
+        var ops = n.operands || "[]";
+        var rem = n.prime ? '<span class="prime">' + n.remainder + '</span>' : (n.remainder || 0);
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + n.seq + '</td><td class="addr">' + shorten(n.address) +
+          "</td><td>" + (n.operator || "") + ops + ' = <span class="r">' + n.result +
+          "</span></td><td>" + (n.regime || "") + "</td><td>" + rem + "</td><td>" +
+          (n.impedance != null ? n.impedance : "") + "</td><td>" + (n.fdv_status || "ungated") + "</td>";
+        body.appendChild(tr);
+      });
+    }
+
+    function poll() {
+      fetch("/history-data?experiment_id=" + encodeURIComponent(EID))
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { el("err").style.display = "none"; render(d); })
+        .catch(function () { el("err").style.display = ""; el("err").textContent = "backend unavailable"; });
+    }
+
+    function verify() {
+      if (!latest) { el("vout").textContent = "no node yet"; return; }
+      el("vout").textContent = "verifying…";
+      fetch("/verify", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID, op_ref: latest.op_ref, result: latest.result,
+          remainder: latest.remainder, witness: latest.witness, address: latest.address,
+          causal_parents: latest.causal_parents }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var dist = (j.distance_from_genesis != null) ? " · distance " + j.distance_from_genesis : "";
+          if (j.verified && j.accepted) {
+            el("vout").innerHTML = '<span style="color:var(--ooi-success)">✓ ' + (j.reason || "verified") + " · accepted" + dist + "</span>";
+          } else if (j.verified) {
+            el("vout").innerHTML = '<span style="color:var(--ooi-gold)">⚠ re-arrives but NOT accepted — ' + (j.reason || "trust expired") + " · re-ground" + dist + "</span>";
+          } else {
+            el("vout").innerHTML = '<span style="color:var(--ooi-danger)">✗ ' + (j.reason || "rejected") + "</span>";
+          }
+        })
+        .catch(function () { el("vout").textContent = "verify unavailable"; });
+    }
+    el("vbtn").onclick = verify;
+
+    function reground() {
+      el("rgout").textContent = "re-grounding…";
+      fetch("/potentiate", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ experiment_id: EID }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.trust) {
+            el("rgout").innerHTML = '<span style="color:var(--ooi-success)">✓ re-grounded → ' + j.trust.state + "</span>";
+            poll();   // refresh the topology + the trust badge
+          } else {
+            el("rgout").innerHTML = '<span style="color:var(--ooi-danger)">' + ((j && (j.error || j.detail)) || "re-ground failed") + "</span>";
+          }
+        })
+        .catch(function () { el("rgout").textContent = "re-ground unavailable"; });
+    }
+    el("rgbtn").onclick = reground;
+
+    fetch("/experiment-info?experiment_id=" + encodeURIComponent(EID))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (exp) {
+        if (exp.slug !== "causal_history") { location.href = "/o?state=notfound"; return; }
+        el("title").textContent = exp.title || "Causal History";
+        document.title = "OOI · " + (exp.title || "Causal History");
+        var s = exp.settings || {};
+        el("source").textContent = "source " + (s.source || "all");
+        poll();
+        setInterval(poll, 4000);
+      })
+      .catch(function () {
+        location.href = "/o?experiment_id=" + encodeURIComponent(EID) + "&state=closed";
+      });
+  })();
+  </script>
+</body>
+</html>

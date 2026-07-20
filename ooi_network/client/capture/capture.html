@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capture</title>
+    <!-- CR LDD-Alpha7-002: served by dashboard.py at /capture; assets at /capture-assets/ -->
+    <!-- CR LDD-Alpha8-003: shared OOI palette first, then page styles consume the tokens. -->
+    <link rel="stylesheet" href="/shared/ooi.css">
+    <link rel="stylesheet" href="/capture-assets/css/capture.css">
+</head>
+<body>
+    <div id="app">
+        <div id="loading-screen" class="screen active">
+            <h1>Time Capture</h1>
+            <p>Prepare to observe the moment</p>
+            <button id="start-btn">Start Capture</button>
+        </div>
+
+        <div id="camera-screen" class="screen">
+            <div id="video-container">
+                <video id="video-preview" autoplay playsinline></video>
+            </div>
+            <div id="camera-controls">
+                <button id="capture-btn">Capture</button>
+                <span id="capture-hint">Tap the shutter to capture this minute</span>
+            </div>
+        </div>
+
+        <div id="upload-screen" class="screen">
+            <div id="preview-container">
+                <img id="captured-image" alt="Captured moment">
+            </div>
+            <div id="upload-status">
+                <p>Uploading your observation...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <div id="success-screen" class="screen">
+            <div class="success-content">
+                <h2>Your observation has been recorded</h2>
+                <p>The moment has been preserved in time.</p>
+                <img id="success-image" alt="Captured moment">
+            </div>
+        </div>
+
+        <div id="error-screen" class="screen">
+            <div class="error-content">
+                <h2>Capture Failed</h2>
+                <p id="error-message">An error occurred during capture</p>
+                <button id="retry-btn">Try Again</button>
+            </div>
+        </div>
+
+        <div id="already-filled-screen" class="screen">
+            <div class="already-filled-content">
+                <h2>This minute has already been observed</h2>
+                <p>Another observer has already captured this moment.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/capture-assets/js/camera.js"></script>
+    <script src="/capture-assets/js/app.js"></script>
+</body>
+</html>

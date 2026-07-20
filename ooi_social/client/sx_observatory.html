@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SX Observatory | opendata.ly</title>
+<meta name="description" content="Observatory — knowing: the persona oriented to their own interests; the ingress of others'.">
+<style>
+:root { --bg:#0f1115; --card:#171a21; --ink:#e8e8e8; --dim:#9aa3ad; --line:#2a2f3a; --acc:#5ec8b7; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 Georgia,serif; padding:0 16px 64px; }
+header { display:flex; align-items:baseline; gap:12px; max-width:1080px; margin:24px auto 8px; font-family:'Courier New',monospace; }
+header .sx { color:var(--acc); font-weight:bold; letter-spacing:2px; }
+header nav { margin-left:auto; font-size:14px; }
+header nav a { color:var(--dim); text-decoration:none; margin-left:14px; }
+header nav a.here { color:var(--acc); }
+main { max-width:1080px; margin:0 auto; }
+h1 { font-size:26px; margin:14px 0 2px; }
+.dyn { color:var(--dim); font-size:12.5px; font-family:'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; }
+.pick { margin:14px 0; font-family:'Courier New',monospace; font-size:14px; }
+select { background:var(--card); color:var(--ink); border:1px solid var(--line); padding:6px 10px; font:inherit; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:820px){ .cols { grid-template-columns:1fr; } }
+.panel { background:var(--card); border:1px solid var(--line); padding:16px 18px; }
+.panel h2 { font-family:'Courier New',monospace; font-size:16px; color:var(--acc); margin-bottom:8px; }
+.row { border-top:1px dashed var(--line); padding:7px 0; font-size:14px; }
+.row .t { color:var(--ink); }
+.row .m { color:var(--dim); font-size:12.5px; font-family:'Courier New',monospace; }
+.row a { color:var(--acc); text-decoration:none; }
+.cnote { color:var(--dim); font-size:13px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<header><span class="sx">OOI · SX</span><span>Observatory</span>
+<nav><a href="/sx">SX</a><a href="/sx/atlas">Atlas</a><a class="here" href="/sx/observatory">Observatory</a><a href="/sx/domicile">Domicile</a></nav></header>
+<main>
+  <div class="dyn">knowing</div>
+  <h1>Orient to your interests; admit the ingress of others&rsquo;</h1>
+  <p class="cnote">The selection membrane at persona scale: the persona&rsquo;s own intents
+  and embodiments on the left; the ingress — the others&rsquo; active intents — on the right,
+  to compute toward one&rsquo;s own <b>knowing</b>, or projection of knowing, via the
+  capabilities of <b>being</b>. (v0: a read-only orientation; the attenuations come with the
+  accord increments.)</p>
+  <div class="pick">persona: <select id="pick"></select></div>
+  <div class="cols">
+    <div class="panel"><h2>the persona&rsquo;s own</h2><div id="own">loading…</div></div>
+    <div class="panel"><h2>the ingress (others&rsquo; active intents)</h2><div id="ingress">…</div></div>
+  </div>
+</main>
+<script>
+let regAll = null;
+function render(pid){
+  fetch('/sx/persona/' + encodeURIComponent(pid)).then(r=>r.json()).then(d=>{
+    const own = document.getElementById('own'); own.innerHTML='';
+    (d.observatory.own_sois || []).forEach(s=>{
+      own.innerHTML += '<div class="row"><div class="t">' + s.title + '</div>' +
+        '<div class="m">' + s.soi_id + ' · ' + s.status + ' · ' + s.witness + '</div></div>';
+    });
+    (d.observatory.own_constructs || []).forEach(c=>{
+      own.innerHTML += '<div class="row"><div class="t"><a href="' + c.observable_url +
+        '" target="_blank" rel="noopener">' + c.embodiment + '</a></div>' +
+        '<div class="m">covers: ' + c.soi_id + ' · fitness: ' + c.fitness + '</div></div>';
+    });
+    const ing = document.getElementById('ingress'); ing.innerHTML='';
+    (d.observatory.ingress || []).forEach(o=>{
+      ing.innerHTML += '<div class="row"><div class="t">' + o.persona.display_name + '</div>' +
+        '<div class="m">' + o.persona.description + '</div></div>';
+      (o.active_sois || []).forEach(s=>{
+        ing.innerHTML += '<div class="row"><div class="t">' + s.title + '</div>' +
+          '<div class="m">' + s.soi_id + ' · active · <a href="' + s.edit_url +
+          '" target="_blank" rel="noopener">Google Docs</a></div></div>';
+      });
+    });
+    if (!ing.innerHTML) ing.textContent = 'no other personas yet';
+  });
+}
+fetch('/sx/personas').then(r=>r.json()).then(ps=>{
+  const pick = document.getElementById('pick');
+  ps.forEach(p=>{ const o=document.createElement('option'); o.value=p.persona_id;
+    o.textContent=p.display_name; pick.appendChild(o); });
+  pick.addEventListener('change', ()=>render(pick.value));
+  if (ps.length) render(ps[0].persona_id);
+});
+</script>
+</body>
+</html>

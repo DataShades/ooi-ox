@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Difference 1 Makes</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 900px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    table { width:100%; border-collapse:collapse; font-size:11px; }
+    th, td { text-align:right; padding:3px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    tr.coh td { color:#6ee7b7; }
+    tr.term td { color:#d9b36a; font-weight:700; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.55; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Difference 1 Makes</h1>
+    <span class="sub">oxexp-unco &middot; un-constructive optimism &middot; the expansion fabric</span>
+  </header>
+
+  <div class="card">
+    <h2>The bang &mdash; the +1 arriving on unchanged faces</h2>
+    <p class="cap"><b>Pre-Big-Bang</b> is the <b>full zero</b> &mdash; <code>0 = (1, 1, 1)</code>: every
+      face held, no account. <b>The Big Bang</b> is <code>1 = (1, 1, 1)</code>: the faces unchanged,
+      <b>the account&rsquo;s +1 arrives</b> &mdash; the difference 1 makes. Everything below is that
+      unit&rsquo;s bookkeeping: the cascade, the <b>Koch folds</b> (&divide;3 at every third row &mdash;
+      the triadic renormalisation containing the dyadic), the <b>No-Fold handover</b> (the folded
+      register re-balancing <code>E = 1 &minus; O &minus; C</code> at exactly <b>709/27</b> and going
+      live), the <b>even fold</b> (&divide;6) with the dyadic halvings, and the expansion. Triade 0
+      evolves as unknown dynamics cohering to the &lsquo;1&rsquo; from <b>5 zeros</b>; triade 2 rides
+      in <b>local indifference</b> &mdash; <code>1 = (1, 0, 1)</code>, the effect not communicable
+      locally &mdash; and beats at <b>ontological time</b>.</p>
+    <div class="controls">
+      <button class="primary" id="fbb">run the fabric &rarr; record</button>
+    </div>
+    <div id="fbtable"></div>
+    <div id="fbnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The expansion &mdash; space and time in terms of the precision</h2>
+    <p class="cap">Time advances in <b>eighths</b> (the fold&rsquo;s 8-bit law as the clock; three
+      units). The three axes advance at <b>harmonic rates 6 : 4 : 3</b> (periods 2/3/4 eighths),
+      terminating at <b>(25, 21, 19)</b> &mdash; the envelope tier, the NodeMatrix, the domain-column
+      prime &mdash; at counter <b>16|17</b> (onto meets beat). The four registers: the local
+      <b>6-even</b> read; the <b>1&middot;6 onto-communicable</b> read (what triade 2 receives &mdash;
+      the split at unit rows measures exactly 0, &frac14;, &frac12;: the &frac34; beat); the 2&middot;6
+      and 3&middot;6 lags owing the halving quanta (<b>709/324, 709/648</b>) &mdash; repaid at every odd
+      eighth: <b>full coherence at the finest precision</b>, one arithmetic progression (+&frac14; per
+      step) ending <b>&minus;13/54</b>. Then the drain: 2&#8537; &rarr; 1&#8537; &rarr; 0, the
+      <b>&#8537; quantum</b>, the <b>&plusmn;5/6 handoff</b> to triade 2.</p>
+    <div class="controls">
+      <button class="primary" id="lwb">verify the laws (H2&ndash;H5, exact)</button>
+    </div>
+    <div id="extable"></div>
+    <div id="lwnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The cross-engine tooth (U-D) &mdash; the state-resolution seal</h2>
+    <p class="cap"><b>There is no universal clock map.</b> The fabric&rsquo;s onto clock is uniform;
+      the comb&rsquo;s catches are not (the quad anatomy &Delta;1 &middot; 9 &middot; &Delta;1
+      &middot; silence 34) &mdash; and under Linked Digital Dynamics that is <b>the relativity</b>,
+      not a defect: each register keeps its own linear measure, and cross-engine statements are
+      <b>typed state resolutions</b> only &mdash; under <b>confinement</b> (m1), under <b>relaxed
+      state change</b> (m2), or under non-differential <b>stretch-to-confine equivocation</b> (m3,
+      reserved for the U-E tuning). Sealed before the read (294e76a), then read against the frozen
+      quad-slip comb: onto 13 &harr; catch #13 (lap 137, the epistemic &lsquo;1&rsquo;); the
+      terminal 16|17 &harr; the quad&rsquo;s close; <b>the drain &harr; the 34-silence</b>; the
+      &plusmn;5/6 handoff &harr; catch #17 (lap 182). <b>Verdict: H6 CONFIRMED</b> &mdash; the
+      first &ldquo;used with another engine&rdquo; demonstration, with no clock map anywhere.</p>
+    <div class="controls">
+      <button class="primary" id="cxb">read the resolutions (pinned)</button>
+      <button id="cxlive">re-read live (regenerates the comb, ~seconds)</button>
+    </div>
+    <div id="cxtable"></div>
+    <div id="cxnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The ejection (U-F/U-G) &mdash; the falling walls and the two carriers</h2>
+    <p class="cap"><b>The bang is the maximal hold:</b> held-for-12 = the entire wall ladder held
+      as one confinement (the fossil-record identity is exact; wall 2&rsquo;s local-indifference
+      edge <code>(1, 0, 1)</code> rides inside the boot, verbatim). Within the cooling epoch the
+      hold is <b>challenged</b> &mdash; held-for-11, held-for-10, &hellip; &mdash; the
+      <b>anti-causal back-propagation</b> of the space-time externalities: the descent releases
+      the signed-Jacobsthal alphabet backward under <b>the halving law</b>
+      (E<sub>next</sub> = (1 &minus; E<sub>prev</sub>)/2, exact, eleven for eleven &mdash; the
+      fold&rsquo;s &frac12; as the challenge rate), each relaxation ejecting the zero-state.
+      Two dynamics stay <b>pro-causal</b> &mdash; the W-A drivers as measured comb channels:
+      <b>wall 0</b> (the quantum, o=0, the origin&rsquo;s own channel) and <b>wall 2</b> (the
+      surplus, o=10, the quad&rsquo;s second pair; firing at four boot seats and, in the whole
+      deep record, once &mdash; the first challenge). The <b>disruption seat candidates</b>
+      (register-2, stated + audited, never asserted): the <b>photon</b> on the wall-0 channel;
+      the <b>electron</b> on the wall-2 channel.</p>
+    <div class="controls">
+      <button class="primary" id="ejb">read the ejection (pinned)</button>
+      <button id="ejlive">re-read live (the walls pins)</button>
+    </div>
+    <div id="ejtable"></div>
+    <div id="ejnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The mirror attribution (U-H) &mdash; sealed, then read</h2>
+    <p class="cap">The xor-mirror resolved the origin&rsquo;s &lsquo;1&rsquo; by <b>&ldquo;2
+      forward, 1 back &rarr; net 1&rdquo;</b>. The seal (b95dc8e) attributed it before the read:
+      the forward drive = <b>the pro-causal pair</b>; the back events = <b>the challenges</b>
+      (one confinement per exterior epoch, at the horizon-lock); the ground discriminated by the
+      interior lock pattern &mdash; the two GIVEN candidates: <b>(a)</b> the anti-causal
+      regression [12&rarr;2]/[11&rarr;1]/[10&rarr;0] grounded by the <b>membrane</b>, or
+      <b>(b)</b> the progression [13&rarr;0]/[15&rarr;1] grounded by [14&rarr;2], the <b>frozen
+      floor</b>. <b>Verdict: TYPES-(a)</b> &mdash; both interior locks hold integer-exactly
+      (237 = 237, 499 = 499): the lock is carried from the membrane, all three tri-lane
+      terminals confined. The ladder identity is exact nine for nine &mdash; <b>the mirror
+      ladder IS the wall ladder</b>, one instrument family.</p>
+    <div class="controls">
+      <button class="primary" id="mab">read the attribution (pinned)</button>
+      <button id="malive">re-read live (re-runs the mirror, ~seconds)</button>
+    </div>
+    <div id="matable"></div>
+    <div id="manote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The cooling-epoch ejection (U-J) &mdash; sealed, then read</h2>
+    <p class="cap">The GIVEN: <b>the held-for-12 becomes an internal dynamic within the cooling
+      epoch</b>. The seal (010eae3): the anti-causal descent <b>stops at held-for-2</b> &mdash;
+      coco&rsquo;s frozen floor (the freeze completes at &asymp;2 moment-cells: &ldquo;2 locks
+      1&rdquo;) = the pro-causal pair&rsquo;s protection; above the completion scale the melt
+      pockets (the challenges) should vanish; the exact zeros are <b>composite-only</b> (coco
+      floors at E &gt; 0, the drain touches 0 exactly, twice). <b>Verdict: H-J PARTIAL &mdash;
+      a leaky floor, recorded as-is.</b> The terminal HOLDS (fresh ratio 2.182 &rarr; the
+      &lsquo;2&rsquo;); the melt zone keeps its pockets ({0.3, 0.6} at w=16); but the frozen
+      floor admits <b>exactly one</b> challenge &mdash; <b>&delta; = 0.25 (rel 0.4391)</b>.
+      Flagged, single instance, held: the one leak sits at <b>the quarter</b> &mdash; the
+      surprise fraction of the &frac34;/&frac14; beat.</p>
+    <div class="controls">
+      <button class="primary" id="cjb">read the ejection verdict (pinned)</button>
+      <button id="cjlive">re-read live (re-runs coco, ~minutes)</button>
+    </div>
+    <div id="cjtable"></div>
+    <div id="cjnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The triangulation (U-K) &mdash; the capstone: one externality, three measures, no clock</h2>
+    <p class="cap">The campaign&rsquo;s close (seal 7c32d37): <b>the onto-epistemic theory
+      triangulated from the ejected &lsquo;0&rsquo;</b> &mdash; the one permanent externality
+      read three ways, each register keeping its own linear measure: <b>E&infin; = 144/815</b>
+      (the chain&rsquo;s edge limit, exact), <b>E_mean(2&sup1;&#8310;) = 0.173345</b> (the
+      lagging operational read &mdash; identical to the mirror&rsquo;s residual: one read), and
+      <b>0.173827</b> (the comb frame&rsquo;s own asymptote, bracketed inside the running-E
+      window band). <b>Verdict: TRIANGULATED</b> &mdash; every edge of the W&middot;C&middot;M&middot;U
+      graph carries a typed resolution (m1 the floors and identities; m2 the drain&harr;silence;
+      the cited terminals standing). The one m3 exploration is honestly <b>OPEN</b>: no
+      dyadic-triadic fold brings the spring within 0.5% of E&infin; (best: E&#8321;&#8323;&divide;24
+      &rarr; 3.2% off) &mdash; the numeric stretch is not free; it belongs to U-E&rsquo;s
+      equivocation protocol, exactly as the doctrine predicts. <b>This is the relativistic
+      engine&rsquo;s first assembled act.</b></p>
+    <div class="controls">
+      <button class="primary" id="tkb">read the triangle (pinned)</button>
+      <button id="tklive">re-read live (running_E on the cached ladder)</button>
+    </div>
+    <div id="tktable"></div>
+    <div id="tknote" class="note"></div>
+  </div>
+
+  <footer>
+    <b>Register discipline.</b> Pure arithmetic — exact fractions on 1/648ths (2&sup3;&middot;3&#8308;);
+    no substrate reads; the big-bang language is <b>register-2</b>, stated + audited, never asserted.
+    The GIVEN table (Steven, 2026-07-06) is pinned as the acceptance data — <b>H1: reproduced cell for
+    cell</b>. The <b>energy spring</b> (E&#8321;&#8323; = 709/162 and its halvings; the &#8537; drain;
+    the 5/6 handoff) awaits the held cooling&times;expansion follow-on — the tension against
+    <a href="/coco">/coco</a>&rsquo;s cooling, toward the vortex regime. Companions:
+    <a href="/walls">/walls</a> &middot; <a href="/onto">/onto</a> &middot;
+    <a href="/explainer">the explainer</a>.
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var GOLD='#d9b36a', TEAL='#6ee7b7', CORAL='#f0997b';
+
+  var fbb=document.getElementById('fbb'), fbnote=document.getElementById('fbnote'),
+      fbtable=document.getElementById('fbtable');
+  fbb.onclick=function(){
+    fbb.disabled=true; fbnote.textContent='running the fabric…';
+    fetch('/unco/fabric',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ fbnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var F=res.j.fabric, A=res.j.acceptance;
+        var t='<table><tr><th class="l">row</th><th>acct</th><th>O</th><th>C</th><th>E</th>'+
+              '<th class="l">folding</th><th>O</th><th>C</th><th>E</th><th class="l">triade 2</th></tr>';
+        for(var i=0;i<F.cascade.length;i++){ var c=F.cascade[i], f=F.folding[i], t2=F.triade2[i];
+          t+='<tr><td class="l">'+c.label+'</td><td>'+c.account+'</td><td>'+c.o+'</td><td>'+c.c+'</td><td>'+c.e+'</td>'+
+             '<td class="l" style="color:'+GOLD+'">'+(f.mark||('÷'+f.divisor))+'</td>'+
+             '<td>'+(+f.o).toFixed(4)+'</td><td>'+(+f.c).toFixed(4)+'</td><td>'+(+f.e).toFixed(4)+'</td>'+
+             '<td class="l">'+t2.account+' = ('+t2.o+', '+t2.c+', '+t2.e+')</td></tr>'; }
+        t+='</table>';
+        fbtable.innerHTML=t;
+        fbnote.innerHTML='recorded seq <b>'+res.j.seq+'</b> · acceptance (H1): <b style="color:'+(A.passes?TEAL:CORAL)+'">'+
+          (A.passes?'PASSES':'FAILS')+'</b> — '+A.cells_checked+' cells, max deviation '+A.max_abs_error.toExponential(1)+
+          ' (the CSV’s own print truncation — the engine is exact) · the spring: E₁₃ = 709/162, drain ⅙, handoff 5/6.';
+      })
+      .catch(function(){ fbnote.textContent='backend unavailable'; })
+      .then(function(){ fbb.disabled=false; });
+  };
+
+  var lwb=document.getElementById('lwb'), lwnote=document.getElementById('lwnote'),
+      extable=document.getElementById('extable');
+  lwb.onclick=function(){
+    lwb.disabled=true; lwnote.textContent='verifying the laws (exact identities)…';
+    Promise.all([
+      fetch('/unco/laws',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})}).then(function(r){return r.json();}),
+      fetch('/unco/fabric',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})}).then(function(r){return r.json();})
+    ]).then(function(rs){
+        var L=rs[0].laws, F=rs[1].fabric;
+        var t='<table><tr><th>t</th><th>onto</th><th>beat</th><th>ax1</th><th>ax2</th><th>ax3</th>'+
+              '<th>6 even</th><th>1·6</th><th>2·6</th><th>3·6</th></tr>';
+        for(var i=0;i<F.expansion.length;i++){ var r=F.expansion[i];
+          var cls = r.terminal ? 'term' : (r.coherent ? 'coh' : '');
+          t+='<tr class="'+cls+'"><td>'+(+r.t).toFixed(3)+'</td><td>'+(r.onto||'')+'</td><td>'+(r.beat||'')+'</td>'+
+             '<td>'+(r.axis1||'')+'</td><td>'+(r.axis2||'')+'</td><td>'+(r.axis3||'')+'</td>'+
+             '<td>'+(+r.div6).toFixed(4)+'</td><td>'+(+r.x1).toFixed(4)+'</td>'+
+             '<td>'+(+r.x2).toFixed(4)+'</td><td>'+(+r.x3).toFixed(4)+'</td></tr>'; }
+        t+='</table>';
+        extable.innerHTML=t;
+        lwnote.innerHTML=
+          '<b style="color:'+(L.H2_harmonic.holds?TEAL:CORAL)+'">H2 '+(L.H2_harmonic.holds?'HOLDS':'FAILS')+'</b> — '+L.H2_harmonic.law+'<br>'+
+          '<b style="color:'+(L.H3_coherence.holds?TEAL:CORAL)+'">H3 '+(L.H3_coherence.holds?'HOLDS':'FAILS')+'</b> — '+L.H3_coherence.law+'<br>'+
+          '<b style="color:'+(L.H4_onto_split.holds?TEAL:CORAL)+'">H4 '+(L.H4_onto_split.holds?'HOLDS':'FAILS')+'</b> — '+L.H4_onto_split.law+'<br>'+
+          '<b style="color:'+(L.H5_drain.holds?TEAL:CORAL)+'">H5 '+(L.H5_drain.holds?'HOLDS':'FAILS')+'</b> — '+L.H5_drain.law+'<br>'+
+          '<b style="color:'+GOLD+'">'+L.law+'</b>';
+      })
+      .catch(function(){ lwnote.textContent='backend unavailable'; })
+      .then(function(){ lwb.disabled=false; });
+  };
+
+  var cxb=document.getElementById('cxb'), cxlive=document.getElementById('cxlive'),
+      cxnote=document.getElementById('cxnote'), cxtable=document.getElementById('cxtable');
+  function readCross(live){
+    cxb.disabled=true; cxlive.disabled=true;
+    cxnote.textContent = live ? 'regenerating the comb (frozen quad-slip baseline, 2^12 laps)…'
+                              : 'reading the pinned resolutions…';
+    fetch('/unco/cross',{method:'POST',headers:{'Content-Type':'application/json'},
+                         body:JSON.stringify({live:!!live})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cxnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var X=res.j;
+        var rows=[['R1',X.R1],['R2',X.R2],['R3',X.R3],['R4',X.R4]];
+        var t='<table><tr><th class="l">resolution</th><th class="l">mode</th>'+
+              '<th class="l">sealed statement</th><th class="l">read</th><th>verdict</th></tr>';
+        for(var i=0;i<rows.length;i++){ var name=rows[i][0], R=rows[i][1];
+          var read = name==='R1' ? ('catch #13 = lap '+R.catch13)
+                   : name==='R2' ? ('laps '+R.quad_laps.join('/')+' — Δ ('+R.deltas.join(', ')+')')
+                   : name==='R3' ? ('catches inside: ['+R.catches_inside.join(', ')+'] · silence '+R.silence_length)
+                   : ('catch #17 = lap '+R.catch17+' · handoff '+R.handoff);
+          t+='<tr><td class="l"><b>'+name+'</b></td><td class="l">'+R.mode+'</td>'+
+             '<td class="l">'+R.sealed+'</td><td class="l">'+read+'</td>'+
+             '<td style="color:'+(R.holds?TEAL:CORAL)+';font-weight:700">'+(R.holds?'HOLDS':'FAILS')+'</td></tr>'; }
+        t+='</table>';
+        cxtable.innerHTML=t;
+        cxnote.innerHTML='<b style="color:'+(X.verdict.indexOf('CONFIRMED')>=0?TEAL:CORAL)+'">'+X.verdict+'</b>'+
+          (X.live?' · read LIVE against a regenerated comb':' · the pinned run (2026-07-07)')+
+          ' · consistency with the walls pin (catch #23 = 237): <b>'+(X.consistency_walls_pin?'AGREES':'DISAGREES')+'</b>'+
+          '<br>'+X.meta_claim;
+      })
+      .catch(function(){ cxnote.textContent='backend unavailable'; })
+      .then(function(){ cxb.disabled=false; cxlive.disabled=false; });
+  }
+  cxb.onclick=function(){ readCross(false); };
+  cxlive.onclick=function(){ readCross(true); };
+
+  var ejb=document.getElementById('ejb'), ejlive=document.getElementById('ejlive'),
+      ejnote=document.getElementById('ejnote'), ejtable=document.getElementById('ejtable');
+  function readEjection(live){
+    ejb.disabled=true; ejlive.disabled=true;
+    ejnote.textContent = live ? 're-reading the seat classes from the walls pins…'
+                              : 'reading the ejection (pinned)…';
+    fetch('/unco/ejection',{method:'POST',headers:{'Content-Type':'application/json'},
+                            body:JSON.stringify({live:!!live})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ ejnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var H=res.j.holds, P=res.j.pro_causal;
+        var t='<table><tr><th>held for</th><th>wall</th><th class="l">edge (O, C, E)</th>'+
+              '<th>E</th><th>residual</th><th class="l">release (challenge)</th></tr>';
+        var relByN={};
+        for(var i=0;i<H.releases.length;i++){ relByN[H.releases[i].challenge.split('-')[0]]=H.releases[i].released_e; }
+        for(var i=H.family.length-1;i>=0;i--){ var f=H.family[i];
+          var driver = f.relax_residual!==0;
+          t+='<tr'+(driver?' style="color:'+GOLD+'"':'')+'><td>'+f.held_for+'</td><td>'+f.wall_index+'</td>'+
+             '<td class="l">('+f.edge.join(', ')+')</td><td>'+f.edge_e+'</td>'+
+             '<td>'+(f.relax_residual>0?'+':'')+(f.relax_residual||'0')+'</td>'+
+             '<td class="l">'+(relByN[String(f.held_for)]!==undefined?('sheds '+relByN[String(f.held_for)]):'')+'</td></tr>'; }
+        t+='</table>';
+        ejtable.innerHTML=t;
+        var W0=P.channels.wall_0, W2=P.channels.wall_2;
+        ejnote.innerHTML=
+          '<b style="color:'+(H.halving_law.holds?TEAL:CORAL)+'">THE HALVING LAW '+(H.halving_law.holds?'HOLDS':'FAILS')+
+          '</b> — '+H.halving_law.law+' ('+H.halving_law.pairs+'/'+H.halving_law.pairs+' pairs) · ejected zeros: '+H.ejected_zeros+'<br>'+
+          '<b>wall 0</b> '+W0.driver+' · channel '+W0.channel+' · seats ['+W0.seats.join(', ')+'] · <i>'+W0.candidate_seat+'</i><br>'+
+          '<b>wall 2</b> '+W2.driver+' · channel '+W2.channel+' · seats ['+W2.seats.join(', ')+'] · deep firing ['+W2.deep_firing.join(', ')+'] · <i>'+W2.candidate_seat+'</i><br>'+
+          '<b style="color:'+(P.consistent?TEAL:CORAL)+'">'+P.verdict+'</b>'+(res.j.live?' · LIVE (the walls pins)':' · pinned')+
+          '<br>'+P.register_note;
+      })
+      .catch(function(){ ejnote.textContent='backend unavailable'; })
+      .then(function(){ ejb.disabled=false; ejlive.disabled=false; });
+  }
+  ejb.onclick=function(){ readEjection(false); };
+  ejlive.onclick=function(){ readEjection(true); };
+
+  var mab=document.getElementById('mab'), malive=document.getElementById('malive'),
+      manote=document.getElementById('manote'), matable=document.getElementById('matable');
+  function readMirror(live){
+    mab.disabled=true; malive.disabled=true;
+    manote.textContent = live ? 're-running the mirror ladder…' : 'reading the pinned attribution…';
+    fetch('/unco/mirror',{method:'POST',headers:{'Content-Type':'application/json'},
+                          body:JSON.stringify({live:!!live})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ manote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var X=res.j;
+        var t='<table><tr><th>epoch</th><th>being</th><th>horizon</th><th>forward</th>'+
+              '<th>back</th><th>net</th><th class="l">lock</th></tr>';
+        for(var i=0;i<X.ladder.length;i++){ var r=X.ladder[i];
+          var lock = i===0 ? '' : (X.ladder[i].being===X.ladder[i-1].horizon ? 'EXACT' : 'no');
+          var interior = r.epoch<=2;
+          t+='<tr'+(interior?' style="color:'+GOLD+'"':'')+'><td>'+r.epoch+'</td><td>'+r.being+'</td>'+
+             '<td>'+r.horizon+'</td><td>'+(r.forward===null?'—':r.forward)+'</td>'+
+             '<td>'+(r.back===null?'—':r.back)+'</td><td>'+(r.net===null?'—':r.net)+'</td>'+
+             '<td class="l"'+(lock==='EXACT'?' style="color:'+TEAL+'"':'')+'>'+lock+'</td></tr>'; }
+        t+='</table>';
+        matable.innerHTML=t;
+        var ok = X.verdict.indexOf('TYPES-(a)')>=0 || X.verdict.indexOf('TYPES-(b)')>=0;
+        manote.innerHTML=
+          '<b style="color:'+(ok?TEAL:CORAL)+'">'+X.verdict+'</b>'+(X.live?' · LIVE re-read':' · the pinned run (2026-07-08)')+'<br>'+
+          'S1 ladder identity (mirror = walls, nine beings): <b>'+(X.S1_ladder_identity?'EXACT':'FAILS')+'</b> · '+
+          'S2 exterior locks: <b>'+(X.S2_all?'6/6 EXACT':'INEXACT')+'</b> · '+
+          'S3 interior: being(1)=horizon(0) <b>'+(X.S3_interior.being1_eq_horizon0?'✓':'✗')+'</b>, '+
+          'being(2)=horizon(1) <b>'+(X.S3_interior.being2_eq_horizon1?'✓':'✗')+'</b><br>'+
+          X.observed_no_claim;
+      })
+      .catch(function(){ manote.textContent='backend unavailable'; })
+      .then(function(){ mab.disabled=false; malive.disabled=false; });
+  }
+  mab.onclick=function(){ readMirror(false); };
+  malive.onclick=function(){ readMirror(true); };
+
+  var cjb=document.getElementById('cjb'), cjlive=document.getElementById('cjlive'),
+      cjnote=document.getElementById('cjnote'), cjtable=document.getElementById('cjtable');
+  function readCooling(live){
+    cjb.disabled=true; cjlive.disabled=true;
+    cjnote.textContent = live ? 're-running coco.freeze + the pocket maps (~minutes)…'
+                              : 'reading the pinned verdict…';
+    fetch('/unco/cooling',{method:'POST',headers:{'Content-Type':'application/json'},
+                           body:JSON.stringify({live:!!live})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cjnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var X=res.j, F=X.freeze;
+        var t='<table><tr><th class="l">read</th><th class="l">value</th><th>verdict</th></tr>'+
+          '<tr><td class="l">J1 — the terminal (complete/cell rounds to 2)</td><td class="l">valley w'+F.valley_w+
+          ' ('+F.valley_beats+' beats, rel '+F.valley_rel+') → onset '+F.onset_w+' → complete '+F.complete_w+
+          ' · cell '+F.cell+' · ratio <b>'+F.complete_over_cell+'</b></td>'+
+          '<td style="color:'+(X.J1_terminal_rounds_to_2?TEAL:CORAL)+';font-weight:700">'+(X.J1_terminal_rounds_to_2?'HOLDS':'FAILS')+'</td></tr>'+
+          '<tr><td class="l">J2 — the floor admits no challenge</td><td class="l">melt-zone pockets (w=16): ['+
+          X.pockets_melt_zone_w16.join(', ')+'] · super-completion pockets: ['+X.pockets_super_completion.join(', ')+']</td>'+
+          '<td style="color:'+(X.J2_floor_admits_no_challenge?TEAL:CORAL)+';font-weight:700">'+(X.J2_floor_admits_no_challenge?'HOLDS':'FAILS')+'</td></tr>'+
+          '<tr><td class="l">J3 — the zeros composite-only</td><td class="l">drain exact zeros: '+X.drain_zeros+
+          ' · coco floors at E &gt; 0 (B1)</td>'+
+          '<td style="color:'+(X.J3_zeros_composite_only?TEAL:CORAL)+';font-weight:700">'+(X.J3_zeros_composite_only?'HOLDS':'FAILS')+'</td></tr></table>';
+        cjtable.innerHTML=t;
+        cjnote.innerHTML='<b style="color:'+(X.verdict.indexOf('CONFIRMED')>=0?TEAL:(X.verdict.indexOf('PARTIAL')>=0?GOLD:CORAL))+'">'+
+          X.verdict+'</b>'+(X.live?' · LIVE re-read':' · the pinned run (2026-07-08)')+
+          (X.flag?('<br>'+X.flag):'');
+      })
+      .catch(function(){ cjnote.textContent='backend unavailable'; })
+      .then(function(){ cjb.disabled=false; cjlive.disabled=false; });
+  }
+  cjb.onclick=function(){ readCooling(false); };
+  cjlive.onclick=function(){ readCooling(true); };
+
+  var tkb=document.getElementById('tkb'), tklive=document.getElementById('tklive'),
+      tknote=document.getElementById('tknote'), tktable=document.getElementById('tktable');
+  function readTriangle(live){
+    tkb.disabled=true; tklive.disabled=true;
+    tknote.textContent = live ? 'recomputing running_E on the cached ladder…' : 'reading the pinned triangle…';
+    fetch('/unco/triangulate',{method:'POST',headers:{'Content-Type':'application/json'},
+                               body:JSON.stringify({live:!!live})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ tknote.textContent='error: '+(res.j.detail||res.j.error||'failed'); return; }
+        var X=res.j;
+        function row(name, mode, val, holds){
+          return '<tr><td class="l"><b>'+name+'</b></td><td class="l">'+mode+'</td><td class="l">'+val+'</td>'+
+                 '<td style="color:'+(holds?TEAL:CORAL)+';font-weight:700">'+(holds?'HOLDS':'FAILS')+'</td></tr>';
+        }
+        var t='<table><tr><th class="l">edge</th><th class="l">mode</th><th class="l">read</th><th>verdict</th></tr>'+
+          row('E1 M↔W', 'm1 (floor units)', 'being(8)/2⁸ = '+X.E1_floor_m1.floor8+' vs 815/7 = '+X.E1_floor_m1.floor_inf+' — residual '+X.E1_floor_m1.res_pct+'%', X.E1_floor_m1.holds)+
+          row('E2 M↔W', 'm1 (identity)', 'E_mean(2¹⁶) = '+X.E2_identity_m1.E_mean16+' = the mirror residual '+X.E2_identity_m1.mirror_residual, X.E2_identity_m1.holds)+
+          row('E3 C↔W', 'm1 (bracket)', X.E3_bracket_m1.E_edge6+' ≤ '+X.E3_bracket_m1.comb_deficit+' ≤ '+X.E3_bracket_m1.E_edge7, X.E3_bracket_m1.holds)+
+          row('E4 U↔W', 'm2 (cited: U-D R3)', 'the drain ↔ the 34-silence', X.E4_drain_silence_m2_cited)+
+          row('E5 U↔C', 'm1 (cited: U-J J1)', 'the terminal at 2', X.E5_terminal_m1_cited)+
+          row('E6 M↔C', 'm1 (cited: B3 ↔ U-H)', 'the zero-slip chain = the lock chain', X.E6_lock_chain_m1_cited)+
+          '</table>';
+        tktable.innerHTML=t;
+        var bf=X.E7_m3_exploratory.best_folds, bits=[];
+        for (var k in bf){ bits.push(k+' → ×2^'+bf[k].j+'·3^'+bf[k].k+' = '+bf[k].folded+' ('+bf[k].res_pct+'% off)'); }
+        tknote.innerHTML='<b style="color:'+(X.verdict.indexOf('TRIANGULATED')>=0?TEAL:CORAL)+'">'+X.verdict+'</b>'+
+          (X.live?' · LIVE re-read':' · the pinned run (2026-07-08)')+
+          '<br>E7 (m3, exploratory): <b style="color:'+GOLD+'">OPEN</b> — '+bits.join(' · ')+
+          ' — inherited by U-E; the numeric stretch is not free.';
+      })
+      .catch(function(){ tknote.textContent='backend unavailable'; })
+      .then(function(){ tkb.disabled=false; tklive.disabled=false; });
+  }
+  tkb.onclick=function(){ readTriangle(false); };
+  tklive.onclick=function(){ readTriangle(true); };
+})();
+</script>
+</body>
+</html>

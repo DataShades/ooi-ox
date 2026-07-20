@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OaOooa</title>
+  <!--
+    CR LDD-Alpha7-004 — OaOooa standard protocol page.
+    The platform's canonical terminal/fallback screen. Any experiment routes a
+    participant here at the end of a path (or when they leave the causal space):
+      /o?state=<state>&experiment_id=<id>&minute=<n>
+    states: complete · duplicate · closed · dilated · terminated · deprecated · notfound
+    Self-contained + CSP-safe (inline styles/script; same-origin fetch + image only).
+    CR LDD-Alpha8-003: palette comes from the shared OOI tokens (/shared/ooi.css).
+  -->
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    /* Local aliases mapped onto the shared OOI tokens (one palette product-wide). */
+    :root {
+      --bg:var(--ooi-bg); --surface:var(--ooi-surface); --border:var(--ooi-border);
+      --text:var(--ooi-text); --muted:var(--ooi-muted); --accent:var(--ooi-accent);
+      --gold:var(--ooi-gold); --success:var(--ooi-success); --warn:var(--ooi-warn);
+      --danger:var(--ooi-danger); --font:var(--ooi-font);
+    }
+    body { font-family:var(--font); background:var(--bg); color:var(--text);
+           min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    #card { width:100%; max-width:460px; text-align:center; }
+    .wordmark { font-size:12px; letter-spacing:3px; color:var(--muted); margin-bottom:18px; }
+    .glyph { font-size:44px; line-height:1; margin-bottom:10px; }
+    h1 { font-size:22px; margin-bottom:8px; color:var(--accent); }
+    .msg { font-size:14px; color:var(--text); line-height:1.6; margin-bottom:22px; }
+
+    .session { background:var(--surface); border:1px solid var(--border);
+               border-radius:12px; padding:14px 16px; text-align:left; margin:0 auto 18px; }
+    .session h2 { font-size:14px; color:var(--gold); margin-bottom:8px; word-break:break-word; }
+    .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0;
+           border-bottom:1px solid rgba(198,172,142,.12); font-size:12px; }
+    .row:last-child { border-bottom:none; }
+    .row .k { color:var(--muted); }
+    .row .v { color:var(--text); font-family:var(--font); text-align:right; word-break:break-all; }
+    .session.hidden { display:none; }
+
+    #shot { width:100%; max-height:46vh; object-fit:contain; border-radius:10px;
+            border:1px solid var(--border); margin-bottom:18px; display:none; }
+
+    .progress-wrap { height:8px; border-radius:4px; background:rgba(198,172,142,.10);
+                     overflow:hidden; margin-top:8px; }
+    .progress-fill { height:100%; width:0%; background:var(--accent); transition:width .4s ease; }
+
+    .close-tab { font-size:13px; color:var(--gold); margin-top:22px; }
+    .foot { font-size:10px; color:var(--muted); margin-top:14px; letter-spacing:.5px; }
+
+    /* state accent tints */
+    body[data-state="complete"]  h1 { color:var(--success); }
+    body[data-state="complete"]  .glyph { color:var(--success); }
+    body[data-state="duplicate"] h1, body[data-state="dilated"] h1 { color:var(--warn); }
+    body[data-state="terminated"] h1, body[data-state="deprecated"] h1 { color:var(--danger); }
+  </style>
+</head>
+<body data-state="notfound">
+  <div id="card">
+    <div class="wordmark">◇ OaOooa · OBJECTIVE OBSERVER INITIATIVE</div>
+    <div class="glyph" id="glyph">◇</div>
+    <h1 id="title">—</h1>
+    <div class="msg" id="msg">—</div>
+
+    <img id="shot" alt="Your sealed observation">
+
+    <div class="session hidden" id="session">
+      <h2 id="s-title">—</h2>
+      <div class="row"><span class="k">Experiment</span><span class="v" id="s-id">—</span></div>
+      <div class="row"><span class="k">Type</span><span class="v" id="s-slug">—</span></div>
+      <div class="row"><span class="k">Engine</span><span class="v" id="s-engine">—</span></div>
+      <div class="row" id="s-progress-row" style="display:none">
+        <span class="k">Reconstructed</span><span class="v" id="s-progress">—</span>
+      </div>
+      <div class="progress-wrap" id="s-progress-wrap" style="display:none">
+        <div class="progress-fill" id="s-progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="close-tab" class="close-tab" style="display:none">You can now close this tab.</div>
+    <div class="foot">OOI · standard protocol surface</div>
+  </div>
+
+  <script>
+    const STATES = {
+      complete:   { glyph:'✓', title:'Observation sealed',
+                    msg:'Your minute is preserved in the reconstructed day. Thank you for observing.' },
+      duplicate:  { glyph:'⊘', title:'Minute already observed',
+                    msg:'Another observer reached this moment first — nothing was overwritten.' },
+      closed:     { glyph:'◾', title:'This experiment has closed',
+                    msg:'The Experimenter sealed the causal space. Thank you for taking part.' },
+      dilated:    { glyph:'◴', title:'You drifted past the horizon',
+                    msg:'Topological dilation pushed you out of the causal space. Re-scan to re-enter if it is still open.' },
+      terminated: { glyph:'■', title:'Released from the channel',
+                    msg:'Your session was ended by the Experimenter.' },
+      deprecated: { glyph:'⚠', title:'Start of Authority lost',
+                    msg:"This channel's Start of Authority is no longer valid; the space cannot be re-entered." },
+      notfound:   { glyph:'◇', title:'Nothing resolves here',
+                    msg:'This link is not bound to an active experiment. Ask the host for a fresh QR code.' },
+    };
+
+    const p = new URLSearchParams(location.search);
+    const stateKey = (p.get('state') || 'notfound').toLowerCase();
+    const state = STATES[stateKey] ? stateKey : 'notfound';
+    const eid = p.get('experiment_id') || '';
+    const minute = p.get('minute');
+
+    const def = STATES[state];
+    document.body.setAttribute('data-state', state);
+    document.getElementById('glyph').textContent = def.glyph;
+    document.getElementById('title').textContent = def.title;
+    document.getElementById('msg').textContent = def.msg;
+    document.title = `OaOooa · ${def.title}`;
+
+    // CR LDD-Alpha8-004: terminal end-of-journey states are reached in a tab opened
+    // from the launcher/QR — invite the participant to close it. (Not for `dilated`,
+    // which says re-scan, nor `notfound`, which has no journey.)
+    const CLOSE_TAB = new Set(['complete', 'duplicate', 'closed', 'terminated', 'deprecated']);
+    if (CLOSE_TAB.has(state)) {
+      document.getElementById('close-tab').style.display = 'block';
+    }
+
+    function pad4(n) { return String(parseInt(n, 10)).padStart(4, '0'); }
+
+    // Completion shows the just-sealed image (served same-origin from /captures).
+    if (state === 'complete' && eid && minute !== null && minute !== '' && !Number.isNaN(parseInt(minute, 10))) {
+      const img = document.getElementById('shot');
+      img.src = `/captures/${encodeURIComponent(eid)}/${pad4(minute)}.jpg`;
+      img.onload = () => { img.style.display = 'block'; };
+      img.onerror = () => { img.style.display = 'none'; };
+    }
+
+    // Session detail card — populated from the existing /experiment-info proxy.
+    if (eid) {
+      fetch(`/experiment-info?experiment_id=${encodeURIComponent(eid)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(info => {
+          if (!info) return;
+          document.getElementById('session').classList.remove('hidden');
+          document.getElementById('s-title').textContent = info.title || info.slug || eid;
+          document.getElementById('s-id').textContent = info.experiment_id || eid;
+          document.getElementById('s-slug').textContent = info.slug || '—';
+          document.getElementById('s-engine').textContent = info.physics_engine || '—';
+          if (info.total_slots) {
+            const filled = info.filled || 0;
+            document.getElementById('s-progress-row').style.display = 'flex';
+            document.getElementById('s-progress-wrap').style.display = 'block';
+            document.getElementById('s-progress').textContent =
+              `${filled} / ${info.total_slots}` + (info.cycle_complete ? '  ✓' : '');
+            document.getElementById('s-progress-fill').style.width =
+              Math.min(100, (filled / info.total_slots) * 100).toFixed(1) + '%';
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>

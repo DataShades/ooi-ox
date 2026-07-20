@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SX Atlas | opendata.ly</title>
+<meta name="description" content="Atlas — being: the map of personas and statements of intent, toward done in the public space.">
+<style>
+:root { --bg:#0f1115; --card:#171a21; --ink:#e8e8e8; --dim:#9aa3ad; --line:#2a2f3a; --acc:#5ec8b7; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 Georgia,serif; padding:0 16px 64px; }
+header { display:flex; align-items:baseline; gap:12px; max-width:1080px; margin:24px auto 8px; font-family:'Courier New',monospace; }
+header .sx { color:var(--acc); font-weight:bold; letter-spacing:2px; }
+header nav { margin-left:auto; font-size:14px; }
+header nav a { color:var(--dim); text-decoration:none; margin-left:14px; }
+header nav a.here { color:var(--acc); }
+main { max-width:1080px; margin:0 auto; }
+h1 { font-size:26px; margin:14px 0 2px; }
+.dyn { color:var(--dim); font-size:12.5px; font-family:'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; }
+.area { background:var(--card); border:1px solid var(--line); padding:16px 18px; margin:14px 0; }
+.area h2 { font-family:'Courier New',monospace; font-size:17px; color:var(--acc); }
+.area .meta { color:var(--dim); font-size:13px; margin-bottom:8px; }
+.ver { display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px dashed var(--line); padding:8px 0; font-size:14px; }
+.ver .vid { font-family:'Courier New',monospace; color:var(--acc); }
+.ver .range { color:var(--dim); font-size:13px; }
+.ver .st { font-family:'Courier New',monospace; font-size:12px; padding:1px 8px; border:1px solid var(--line); color:var(--dim); }
+.ver .st.active { color:var(--bg); background:var(--acc); border-color:var(--acc); }
+.ver a { color:var(--acc); font-size:13px; margin-left:auto; }
+.ver a.load { cursor:pointer; text-decoration:underline; }
+.embed { margin:18px 0; }
+.embed iframe { width:100%; height:70vh; border:1px solid var(--line); background:#fff; }
+.embed .cap { font-family:'Courier New',monospace; font-size:13px; color:var(--dim); margin-bottom:6px; }
+.cnote { color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<header><span class="sx">OOI · SX</span><span>Atlas</span>
+<nav><a href="/sx">SX</a><a class="here" href="/sx/atlas">Atlas</a><a href="/sx/observatory">Observatory</a><a href="/sx/domicile">Domicile</a></nav></header>
+<main>
+  <div class="dyn">being</div>
+  <h1>The map of personas and statements of intent</h1>
+  <p class="cnote">Major areas of work, formed <i>from</i> the substance of what is
+  <b>being</b> toward <b>done</b> in the public space — each area a persona&rsquo;s branch of
+  intent, each version dated, each construct an embodiment the intent covers.</p>
+  <div id="areas">loading…</div>
+  <div class="embed" id="embed" hidden>
+    <div class="cap" id="embedcap"></div>
+    <iframe id="embedframe" title="the statement of intent"></iframe>
+  </div>
+</main>
+<script>
+function fmt(d){ return d || '…'; }
+fetch('/sx/registry').then(r=>r.json()).then(reg=>{
+  const root = document.getElementById('areas'); root.innerHTML='';
+  const areas = reg.atlas.areas;
+  Object.keys(areas).sort().forEach(key=>{
+    const a = areas[key];
+    const div = document.createElement('div'); div.className='area';
+    const sois = a.sois.slice().sort((x,y)=> (y.date_published||'').localeCompare(x.date_published||''));
+    let html = '<h2>' + a.persona_id + ' / ' + a.branch + '</h2>' +
+      '<div class="meta">' + sois.length + ' statement version' + (sois.length!==1?'s':'') +
+      ' · ' + a.constructs.length + ' construct' + (a.constructs.length!==1?'s':'') + ' (being → done)</div>';
+    sois.forEach(s=>{
+      html += '<div class="ver"><span class="vid">' + s.version + '</span>' +
+        '<span>' + s.title + '</span>' +
+        '<span class="range">' + fmt(s.date_published) + ' — ' + (s.end_date || 'present') + '</span>' +
+        '<span class="st ' + s.status + '">' + s.status + '</span>' +
+        '<span class="st">' + s.witness + '</span>' +
+        '<a class="load" data-doc="' + s.doc_url + '" data-cap="' + s.soi_id + '">load</a>' +
+        '<a href="' + s.edit_url + '" target="_blank" rel="noopener">Google&nbsp;Docs</a></div>';
+    });
+    div.innerHTML = html; root.appendChild(div);
+  });
+  root.addEventListener('click', ev=>{
+    const t = ev.target;
+    if (t.classList && t.classList.contains('load')) {
+      document.getElementById('embed').hidden = false;
+      document.getElementById('embedcap').textContent = 'Statement of Intent — ' + t.dataset.cap;
+      document.getElementById('embedframe').src = t.dataset.doc;
+      document.getElementById('embed').scrollIntoView({behavior:'smooth'});
+    }
+  });
+}).catch(()=>{ document.getElementById('areas').textContent = 'registry unavailable'; });
+</script>
+</body>
+</html>

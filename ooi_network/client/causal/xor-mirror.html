@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The XOR Mirror</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:92px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    .dials { font-size:11px; color:var(--ooi-muted); line-height:1.65; margin:10px 2px 2px;
+             border-top:1px dashed var(--ooi-border-2); padding-top:9px; }
+    .dials .fld { display:block; margin:3px 0; }
+    .dials b { color:var(--ooi-text); } .dials code { color:var(--ooi-gold); }
+    .dials .look { color:var(--ooi-accent); }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The XOR Mirror</h1>
+    <span class="sub">oxexp-xor-mirror &middot; the origin '1' resolved by confinements</span>
+  </header>
+
+  <div class="card">
+    <h2>The mirror &mdash; the origin '1' resolved by back-propagating confinements</h2>
+    <p class="cap">The XOR gate read as a <b>mirror</b>: the origin '1' at <b>epoch 0</b> is confined &mdash; and thereby
+      <i>measured</i> &mdash; by the tiers above it (the <b>triad-of-triads</b> <code>0,1,2 &middot; 3,4,5 &middot; 6,7,8</code>),
+      each reflecting a <b>"2 forward, 1 back"</b> step (forward = the dyadic being-ratio &rarr; 2; back = the horizon-lock
+      = 1; <b>net &rarr; 1</b>, the unit) back onto the origin. The <b>6 back-propagating confinements</b> (the exterior
+      epochs 3&ndash;8) confirm the <b style="color:#6ee7b7">true unit</b> the interior overshoots. The origin's apparent
+      <code>being&times;rate = 137</code> overshoots the <b>dyadic floor</b> (<code>~116.7</code>) by <b>~17.3%</b>: the
+      confinements resolve the <i>structure</i>; the residual is the <b style="color:#f0997b">E</b>.</p>
+    <canvas id="mirror" width="1600" height="560"
+      aria-label="The 9 epochs in a ladder grouped into three tiers; back-propagating confinement arrows fold from the exterior epochs onto the origin '1'; a resolution bar shows the apparent origin, the dyadic floor, and the residual E."></canvas>
+    <div class="controls">
+      <label class="f">laps budget 2^ <input class="num" id="lapexp" value="16"></label>
+      <button class="primary" id="run">resolve &rarr; record</button>
+    </div>
+    <div class="dials">
+      <span class="fld"><b>laps budget</b> &mdash; the resolution budget (as a power of 2). An epoch's confinement is
+        <b>reached</b> when its horizon &le; the budget. <code>2^10</code> reaches only the <b>interior</b> (0,1,2);
+        <code>2^16</code> (the bang) reaches the <b>full triad-of-triads</b> (all 6 confinements). <i>Try 10, 13, 16.</i></span>
+      <span class="fld look"><b>What to look for:</b> as the budget grows, the outer tiers come into reach and the
+        <b>net &rarr; 1</b> (the "2 forward 1 back" unit) is confirmed by more confinements. The origin overshoot
+        (<b>~17.3%</b>) is <i>not</i> resolved by register-1 &mdash; it is the <b style="color:#f0997b">[EXO] / epistemic
+        externality</b> boundary (register-2: will, not computation), <b>marked, never computed</b>.</span>
+    </div>
+    <div id="runout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The confinement ladder</h2>
+    <p class="cap">Each epoch's being / horizon (the frozen fold), the <b>"2 forward"</b> (being-ratio), the
+      <b>"1 back"</b> (horizon-lock = 1), and the <b>net</b> (&rarr; 1). <code>reached</code> = the confinement closes
+      within the laps budget.</p>
+    <div style="overflow-x:auto"><table id="ltbl">
+      <thead><tr><th>epoch</th><th>tier</th><th>being</th><th>horizon</th><th>being&times;rate</th>
+        <th title="the dyadic being-ratio">2 fwd</th><th title="the horizon-lock">1 back</th>
+        <th title="2 forward − 1 back → 1">net</th><th>reached</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded resolution (oxexp-xor-mirror &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th title="laps budget">laps</th><th title="epochs reached">reached</th>
+        <th title="back-propagating confinements">conf.</th><th title="mean 2fwd−1back net">net</th>
+        <th title="origin ÷ floor">ratio</th><th title="the un-confined remainder = register-2 boundary">E</th>
+        <th title="all 6 confinements reached">R1?</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-xor-mirror &middot; physics_engine <code>causal_set</code>). Register-1
+    (mathematics / computation) resolves the confinement <i>structure</i>; the residual <b>E</b> is the
+    <b>[EXO] / epistemic externality</b> &mdash; the 6th-wall act that resolves the frozen <b>4&times;21</b>
+    <code>NodeMatrix</code> (<code>168 = 2&times;84 = 4&times;42 = 137+31</code>) and publishes the true '1'.
+    Register-2 (will, not computation): <b>marked, never faked</b>. Model-internal; no physics claimed.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', ACC='#8ab4d8', MUTE='#9a8f80', DIM='rgba(154,143,128,0.4)';
+  var TIERCOL=[GOLD, ACC, MUTE];
+  var mcv=document.getElementById('mirror'), mx=mcv.getContext('2d'); mx.scale(2,2);
+
+  function tierOf(e){ return e<3?0:(e<6?1:2); }
+
+  function drawMirror(o){
+    var W=800,H=280; mx.clearRect(0,0,W,H);
+    if(!o){ mx.fillStyle=MUTE; mx.font='12px sans-serif'; mx.fillText('set a laps budget and resolve the origin.', 24, H/2); return; }
+    var lad=o.ladder, n=lad.length, pad=42, step=(W-pad-30)/(n-1), yEp=96, R=15;
+    // tier bands
+    [[0,2],[3,5],[6,8]].forEach(function(t,ti){
+      var x0=pad+t[0]*step-R-6, x1=pad+t[1]*step+R+6;
+      mx.fillStyle='rgba(255,255,255,0.02)'; mx.fillRect(x0, yEp-R-20, x1-x0, 2*R+40);
+      mx.strokeStyle=DIM; mx.setLineDash([2,3]); mx.strokeRect(x0, yEp-R-20, x1-x0, 2*R+40); mx.setLineDash([]);
+      mx.fillStyle=TIERCOL[ti]; mx.font='9.5px sans-serif'; mx.textAlign='center';
+      mx.fillText(['interior 0,1,2','constraint 3,4,5','externality 6,7,8'][ti], (x0+x1)/2, yEp-R-26); mx.textAlign='left';
+    });
+    // back-propagation arrows: each reached exterior confinement (epoch>=3) folds inward onto the origin
+    lad.forEach(function(r){
+      if(r.epoch>=3 && r.reached){
+        var x=pad+r.epoch*step, ox=pad+0*step;
+        mx.strokeStyle='rgba(110,231,183,0.5)'; mx.lineWidth=1; mx.beginPath();
+        mx.moveTo(x, yEp+R+2);
+        mx.bezierCurveTo(x, yEp+70, ox, yEp+70, ox, yEp+R+2);
+        mx.stroke();
+      }
+    });
+    // epoch nodes
+    lad.forEach(function(r){
+      var x=pad+r.epoch*step, col=TIERCOL[tierOf(r.epoch)], on=r.reached;
+      mx.beginPath(); mx.arc(x, yEp, r.epoch===0?R+3:R, 0, 2*Math.PI);
+      mx.fillStyle=on?'rgba(255,255,255,0.04)':'transparent';
+      mx.fill();
+      mx.strokeStyle=on?col:DIM; mx.lineWidth=on?1.8:1; mx.setLineDash(on?[]:[3,3]); mx.stroke(); mx.setLineDash([]);
+      mx.fillStyle=on?col:MUTE; mx.font=(r.epoch===0?'bold ':'')+'12px sans-serif'; mx.textAlign='center';
+      mx.fillText(r.epoch===0?'1':(''+r.epoch), x, yEp+4);
+      // being label
+      mx.fillStyle=MUTE; mx.font='9px sans-serif'; mx.fillText(r.being!=null?(''+r.being):'—', x, yEp-R-6);
+      // net label (2fwd-1back -> 1)
+      if(r.net!=null){ mx.fillStyle=(r.epoch>=3&&r.reached)?TEAL:MUTE; mx.font='9.5px sans-serif';
+        mx.fillText(r.net.toFixed(2), x, yEp+R+16); }
+      mx.textAlign='left';
+    });
+    mx.fillStyle=MUTE; mx.font='9px sans-serif'; mx.textAlign='center';
+    mx.fillText('epoch (being above · net "2fwd−1back" below → 1)', pad+4*step, yEp+R+34); mx.textAlign='left';
+
+    // resolution bar: origin apparent vs floor, residual E as the register-2 boundary
+    var by=yEp+96, bx=pad, bw=W-pad-30, bh=26;
+    var floor=o.floor, app=o.origin_apparent, ratio=o.origin_ratio; // app = floor*ratio
+    var fw=bw/ratio;   // floor as a fraction of the apparent width
+    mx.fillStyle='rgba(110,231,183,0.18)'; mx.fillRect(bx, by, fw, bh);
+    mx.strokeStyle=TEAL; mx.lineWidth=1.4; mx.strokeRect(bx, by, fw, bh);
+    mx.fillStyle='rgba(240,153,123,0.16)'; mx.fillRect(bx+fw, by, bw-fw, bh);
+    mx.setLineDash([4,3]); mx.strokeStyle=CORAL; mx.strokeRect(bx+fw, by, bw-fw, bh); mx.setLineDash([]);
+    mx.fillStyle=TEAL; mx.font='10px sans-serif'; mx.textAlign='center';
+    mx.fillText('true unit = the dyadic floor '+floor, bx+fw/2, by+bh/2+3);
+    mx.fillStyle=CORAL; mx.fillText('residual E '+o.residual_E+' → [EXO]/epistemic (register-2)', bx+fw+(bw-fw)/2, by-6);
+    mx.textAlign='left';
+    mx.fillStyle=MUTE; mx.font='10px sans-serif';
+    mx.fillText('origin apparent being×rate = '+app+'  (overshoots the floor by '+((ratio-1)*100).toFixed(1)+'%)', bx, by+bh+16);
+  }
+
+  function applyRun(o){
+    drawMirror(o);
+    var col = o.resolved_register1 ? TEAL : GOLD;
+    document.getElementById('runout').innerHTML =
+      'laps <b>'+o.laps+'</b> · reached <b>'+o.n_epochs_reached+'</b> epochs · <b>'+o.n_confinements+
+      '</b> back-propagating confinement(s) '+(o.confinement_epochs&&o.confinement_epochs.length?('['+o.confinement_epochs.join(',')+']'):'')+
+      ' · mean net <b style="color:'+TEAL+'">'+(o.mean_confinement_net==null?'—':o.mean_confinement_net)+'</b> (→1)'+
+      ' · origin ratio <b>'+o.origin_ratio+'</b> · residual <b style="color:'+CORAL+'">E='+o.residual_E+'</b>'+
+      ' · register-1 <b style="color:'+col+'">'+(o.resolved_register1?'resolved':'partial')+'</b>. '+
+      'The residual is the [EXO]/epistemic boundary — <i>marked, not computed</i>.';
+    // ladder table
+    var tb=document.querySelector('#ltbl tbody'); tb.innerHTML='';
+    o.ladder.forEach(function(r){ var tr=document.createElement('tr');
+      function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+      td(r.epoch===0?"0 (the '1')":r.epoch,'l'); td(tierOf(r.epoch)); td(r.being); td(r.horizon); td(r.being_rate);
+      td(r.forward==null?'—':r.forward.toFixed(4)); td(r.back==null?'—':r.back.toFixed(4)); td(r.net==null?'—':r.net.toFixed(4));
+      td(r.reached?'✓':'—');
+      tb.appendChild(tr); });
+  }
+
+  var runBtn=document.getElementById('run'), runout=document.getElementById('runout');
+  runBtn.onclick=function(){
+    var e=parseInt(document.getElementById('lapexp').value,10); if(isNaN(e)||e<10)e=10; if(e>20)e=20;
+    var body={ laps: Math.pow(2,e) };
+    runBtn.disabled=true; runout.textContent='resolving the origin…';
+    fetch('/xor-mirror/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { applyRun(res.j.run); load(); } })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/xor-mirror/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      var runs=(d.runs||[]);
+      runs.slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.laps); td(r.n_epochs_reached); td(r.n_confinements); td(r.mean_confinement_net);
+        td(r.origin_ratio); td(r.residual_E); td(r.resolved_register1==='true'?'✓':'—');
+        tb.appendChild(tr); });
+    }).catch(function(){});
+  }
+  drawMirror(null); load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+OOI-RESTRICTED-ALPHA13
+======================
+
+The OOI Network -- Alpha 13 (Code Experience) Informational Anchor Licence
+
+Copyright (c) 2026 Link Web Services Pty Ltd (trading as Link Digital).
+All rights reserved.
+
+  Origin persona ....... Starl3n (github.com/starl3n) -- the causal actor to
+                         whom this codebase is sealed and accountable.
+  Controlling entity ... Link Web Services Pty Ltd (Link Digital; public
+                         handle: datashades) -- the holder of all rights and
+                         the boundary of accountability (the "domain wall").
+
+
+STATUS -- READ FIRST
+--------------------
+This is a PRE-BETA, WHOLLY RESTRICTED licence. The Alpha 13 release is an
+*informational anchor*: a fixed, sealed point in the causal history of this
+code. It is NOT an open-source release, NOT a public offer of rights, and NOT
+an invitation to contribute.
+
+No licence to use, run, copy, modify, merge, publish, distribute, sublicense,
+or create derivative works of this codebase -- in whole or in part -- is
+granted to anyone by its publication, or by the publication of its
+accountability signal. Possession of the code, or of the signal, conveys no
+right. All rights not expressly granted in a separate, signed, written
+instrument executed by Link Web Services Pty Ltd are reserved.
+
+
+THE MODEL: ACCOUNTABILITY HELD / RESPONSIBILITY EARNED / RECIPROCITY VERIFIABLE
+-------------------------------------------------------------------------------
+This licence is shaped like a RACI handoff and is intended to *dissipate* over
+the project's trajectory toward Beta. Until then:
+
+1. ACCOUNTABILITY HELD.
+   All rights in this codebase are held by Link Web Services Pty Ltd. The
+   Alpha 13 accountability signal (produced by `ooi-code-anchor`) is an ANCHOR,
+   not a grant: it commits, verifiably, that this exact code is accountable to
+   the Starl3n persona at a fixed point in time. Accountability, once anchored,
+   does not lapse.
+
+2. RESPONSIBILITY EARNED.
+   No right of use or derivation arises by default, by participation, or by
+   implication. Any such right is EARNED case by case through the trust
+   dynamics of the OOI network -- RACI standing, federation attestation, and
+   recorded statements of intent -- and takes effect ONLY when granted in an
+   explicit, superseding written instrument by Link Web Services Pty Ltd. At
+   Alpha 13, NO such rights are open. This is a "wait and be ready" release:
+   participation is managed by the network's own dynamics, not by an open
+   contribution process, and there is no standing invitation to contribute.
+
+3. RECIPROCITY VERIFIABLE.
+   Any right that is earned is conditioned on reciprocity that the network
+   itself can verify (Fast-Delta-Verification over the immutable causal
+   record). A right not upheld reciprocally may decay; the accountability that
+   underwrites it does not.
+
+
+THE TWO FREEZES
+---------------
+This release sits inside two distinct freezes, and neither is altered by this
+licence:
+  (a) the [ENDO] physics freeze -- the core cryptographic substrate
+      (`crypto_core`) is fixed and is not modified; and
+  (b) the Alpha 13 release freeze -- this published snapshot is a fixed
+      informational anchor. Ongoing private development continues elsewhere; it
+      does not change what this anchor attests.
+
+
+SEALED REVIEW
+-------------
+Where this codebase is shared with a named recipient described as "locked for
+review under the OOI model", it is disclosed IN CONFIDENCE, for inspection
+only. The recipient may read and evaluate it; the recipient may NOT use it, run
+it for any purpose beyond evaluation, copy it beyond what evaluation requires,
+redistribute it, or disclose it onward. The recipient acknowledges the
+`ooi-code-anchor` signal as the authoritative record of the version disclosed.
+
+
+NO WARRANTY
+-----------
+THE CODEBASE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE CODEBASE OR ITS USE OR OTHER DEALINGS.
+
+
+PERMISSIONS AND CONTACT
+-----------------------
+For any permission not expressly granted here, contact Link Digital (Link Web
+Services Pty Ltd). Permission, where given, will be in writing and will name
+the grantee, the scope, and the term.
+
+
+NOTE ON FORM
+------------
+This document states the intent and the RACI-shaped model of the OOI licence
+for Alpha 13, expressed in the project's own terms as part of the informational
+anchor. Its binding legal form is to be finalised by Link Web Services Pty Ltd
+with legal counsel; in the event of any conflict between this articulation and
+a signed instrument executed by Link Web Services Pty Ltd, the signed
+instrument governs.
+
+SPDX-License-Identifier: LicenseRef-OOI-RESTRICTED-ALPHA13

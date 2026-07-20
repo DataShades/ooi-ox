@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OoiCoreModule"]
+  },
+  "android": {
+    "modules": ["ai.opendata.oaooa.ooicore.OoiCoreModule"]
+  }
+}

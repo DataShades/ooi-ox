@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>OOI Ephemeral Chat</title>
+  <!--
+    CR LDD-Alpha7-003 — Experiment 02: Ephemeral Encrypted Chat (scope-locked).
+    A single-tunnel derivative of client/index.html: no channel discovery, no
+    create/join modal, no DM/phase-lock. The participant is injected strictly
+    into the experiment_id from the QR. The Causal Telemetry Panel is retained so
+    they can watch the metabolic cost of their presence (drag / H_d / matrix).
+    CR LDD-Alpha8-001/003: responsive (telemetry drawer on mobile) + the shared
+    OOI Earthen Night palette (client/shared/ooi.css).
+  -->
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Local aliases mapped onto the shared OOI tokens (one palette product-wide). */
+    :root {
+      --bg: var(--ooi-bg); --surface: var(--ooi-surface); --border: var(--ooi-border);
+      --accent: var(--ooi-accent); --accent2: var(--ooi-gold);
+      --text: var(--ooi-text); --muted: var(--ooi-muted); --own-msg: var(--ooi-surface-2);
+      --sys-msg: rgba(34,197,94,0.08); --danger: var(--ooi-danger);
+      --success: var(--ooi-success); --dm-color: var(--ooi-warn);
+      --font: var(--ooi-font);
+    }
+    /* 100dvh (dynamic viewport) — on iOS Safari plain 100vh is the LARGE viewport
+       (it ignores the address/tool bars), which renders the page taller than the
+       visible area and pushes the input bar off-screen (the pinch-to-reach bug).
+       dvh tracks the actually-visible height so the input is on-screen at load.
+       The 100vh line is the fallback for browsers without dvh (iOS < 15.4). */
+    body { font-family:var(--font); background:var(--bg); color:var(--text);
+           height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+
+    /* Top bar */
+    #topbar { display:flex; align-items:center; gap:12px; padding:10px 16px;
+              background:var(--surface); border-bottom:1px solid var(--border); flex-shrink:0; }
+    #topbar h1 { font-size:15px; font-weight:600; color:var(--accent); letter-spacing:.5px; white-space:nowrap; }
+    #chat-title { font-size:12px; color:var(--muted); white-space:nowrap;
+                  overflow:hidden; text-overflow:ellipsis; max-width:30vw; }
+    #topbar .spacer { flex:1; }
+    #node-badge { font-size:11px; font-family:monospace; color:var(--accent2);
+                  background:rgba(253,230,138,.1); border:1px solid rgba(253,230,138,.25);
+                  border-radius:6px; padding:3px 8px; white-space:nowrap; }
+    #name-row { display:flex; align-items:center; gap:6px; font-size:12px; }
+    /* font-size:16px — iOS Safari auto-zooms any focused input < 16px and does not
+       restore on blur (the "over-expanded, Send obscured" bug); 16px prevents it. */
+    #name-row input { background:var(--bg); border:1px solid var(--border); color:var(--text);
+                      border-radius:6px; padding:3px 8px; font-size:16px; width:130px; }
+    #name-row button { background:var(--accent); border:none; color:#fff; padding:3px 10px;
+                       border-radius:5px; font-size:12px; cursor:pointer; }
+    #conn-status { font-size:12px; padding:3px 10px; border-radius:12px;
+                   background:rgba(100,116,139,.15); color:var(--muted); white-space:nowrap; }
+    #conn-status.ok { background:rgba(34,197,94,.1); color:var(--success); }
+    #conn-status.warn { background:rgba(245,158,11,.12); color:var(--dm-color); }
+    #conn-status.err { background:rgba(239,68,68,.1); color:var(--danger); }
+
+    #main { display:flex; flex:1; overflow:hidden; }
+
+    /* Chat area */
+    #chat-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+    #chat-header { padding:12px 18px; border-bottom:1px solid var(--border);
+                   display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    #chat-header h2 { font-size:14px; font-weight:600; }
+    #chat-peers { font-size:11px; color:var(--muted); margin-left:4px; }
+    .peer-dot { display:inline-block; width:7px; height:7px; border-radius:50%;
+                background:var(--success); margin-right:3px; }
+    #chat-engine-badge { font-size:10px; color:var(--accent);
+                         background:rgba(226,114,91,.08); border:1px solid rgba(226,114,91,.25);
+                         border-radius:8px; padding:2px 9px; display:none; white-space:nowrap; }
+
+    #messages { flex:1; overflow-y:auto; padding:12px 18px; display:flex; flex-direction:column; gap:4px; }
+    .msg-row { display:flex; flex-direction:column; max-width:72%; }
+    .msg-row.own { align-self:flex-end; align-items:flex-end; }
+    .msg-row.other { align-self:flex-start; }
+    .msg-row.system { align-self:center; max-width:100%; }
+    .msg-meta { font-size:10px; color:var(--muted); margin-bottom:2px; padding:0 4px; }
+    .msg-bubble { padding:8px 12px; border-radius:12px; font-size:13px; line-height:1.5; word-break:break-word; }
+    .own .msg-bubble { background:var(--own-msg); border-bottom-right-radius:4px; }
+    .other .msg-bubble { background:var(--surface); border:1px solid var(--border); border-bottom-left-radius:4px; }
+    .system .msg-bubble { background:var(--sys-msg); border:1px solid var(--border);
+                          color:var(--muted); font-size:11px; border-radius:8px; padding:4px 12px; }
+    .sender-sig { color:var(--accent2); font-family:monospace; font-size:11px; }
+
+    #input-bar { padding:12px 18px; border-top:1px solid var(--border); display:flex; gap:8px; flex-shrink:0; }
+    #msg-input { flex:1; min-width:0; background:var(--surface); border:1px solid var(--border); color:var(--text);
+                 border-radius:8px; padding:9px 14px; font-size:16px; outline:none; font-family:var(--font); resize:none; }
+    #msg-input:focus { border-color:var(--accent); }
+    #btn-send { background:var(--accent); color:#fff; border:none; border-radius:8px;
+                padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer; }
+    #btn-send:hover { opacity:.9; }
+    #btn-send:disabled { opacity:.4; cursor:default; }
+
+    /* Ontological Echoes — emoji initiation bar (CR LDD-Alpha7-005) */
+    #echo-bar { display:none; gap:6px; padding:6px 18px 0; align-items:center; }
+    #echo-bar .lbl { font-size:10px; color:var(--muted); margin-right:2px; }
+    .echo-btn { background:var(--surface); border:1px solid var(--border); border-radius:8px;
+                font-size:18px; line-height:1; padding:4px 10px; cursor:pointer; }
+    .echo-btn:hover { border-color:var(--accent2); }
+    #echo-toast { position:fixed; left:50%; bottom:84px; transform:translateX(-50%);
+                  background:rgba(26,29,39,.97); border:1px solid var(--border);
+                  color:var(--text); font-size:12px; padding:8px 14px; border-radius:8px;
+                  opacity:0; pointer-events:none; transition:opacity .25s ease;
+                  max-width:80vw; text-align:center; z-index:50; }
+    #echo-toast.show { opacity:1; }
+
+    /* Status / locked screens */
+    #status-screen { flex:1; display:flex; flex-direction:column; align-items:center;
+                     justify-content:center; color:var(--muted); gap:10px; text-align:center; padding:24px; }
+    #status-screen h3 { font-size:16px; color:var(--text); }
+    #status-screen p { font-size:13px; max-width:320px; }
+
+    /* Drag flash banner */
+    @keyframes drag-banner-anim {
+      0%{opacity:0;transform:translateY(-5px);} 12%{opacity:1;transform:translateY(0);}
+      75%{opacity:1;} 100%{opacity:0;}
+    }
+    #drag-flash-banner { flex-shrink:0; display:flex; align-items:center; justify-content:center; height:26px; overflow:hidden; }
+    #drag-flash-text { font-family:monospace; font-size:11px; color:var(--accent);
+                       background:rgba(226,114,91,.09); border:1px solid rgba(226,114,91,.25);
+                       border-radius:4px; padding:2px 12px; opacity:0; }
+    #drag-flash-text.flash { animation:drag-banner-anim .42s ease-out forwards; }
+
+    /* Causal Telemetry Panel */
+    #causal-panel { width:210px; background:var(--surface); border-left:1px solid var(--border);
+                    display:flex; flex-direction:column; flex-shrink:0; overflow-y:auto; }
+    #causal-panel-header { padding:11px 14px 9px; font-size:11px; font-weight:700;
+                           text-transform:uppercase; letter-spacing:.8px; color:var(--accent);
+                           border-bottom:1px solid var(--border); flex-shrink:0; }
+    .causal-section { padding:10px 14px; border-bottom:1px solid rgba(42,45,58,.7); }
+    .causal-label { font-size:9px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:5px; }
+    .causal-coord { font-family:monospace; font-size:16px; font-weight:700; color:var(--accent); line-height:1.5; }
+    .causal-engine-badge { font-size:10px; color:var(--accent2); background:rgba(253,230,138,.08);
+                           border:1px solid rgba(253,230,138,.2); border-radius:6px; padding:4px 8px;
+                           display:inline-block; font-family:monospace; line-height:1.4; word-break:break-word; }
+    @keyframes cage-lock {
+      0%{background:rgba(226,114,91,.45);color:#fff;box-shadow:0 0 10px rgba(226,114,91,.6);border-color:rgba(226,114,91,.8);}
+      100%{background:rgba(226,114,91,.04);color:var(--accent2);box-shadow:none;border-color:rgba(226,114,91,.15);}
+    }
+    #cp-matrix-hash { font-family:monospace; font-size:10px; word-break:break-all; color:var(--accent2);
+                      background:rgba(226,114,91,.04); border:1px solid rgba(226,114,91,.15);
+                      border-radius:4px; padding:5px 7px; line-height:1.7; }
+    #cp-matrix-hash.ratchet { animation:cage-lock .65s ease-out forwards; }
+    #cp-drag-val { font-family:monospace; font-size:22px; font-weight:700; color:var(--accent);
+                   text-align:center; padding:4px 0; letter-spacing:2px; }
+    #cp-topo { font-size:10px; color:var(--muted); font-family:monospace; }
+    #cp-hd-bar { position:relative; height:8px; border-radius:4px; margin-bottom:6px;
+                 background:rgba(226,114,91,.06); border:1px solid rgba(226,114,91,.15); overflow:hidden; }
+    #cp-hd-fill { position:absolute; left:0; top:0; bottom:0; width:0%;
+                  background:var(--success); transition:width .4s ease, background .4s ease; }
+    #cp-hd-val { font-family:monospace; font-size:11px; color:var(--success); }
+    #cp-hd-val.elevated { color:var(--dm-color); }
+    #cp-hd-val.critical { color:var(--danger); }
+    #cp-hd-note { font-size:9px; color:var(--muted); margin-top:3px; }
+    #cp-passport { font-size:9px; color:var(--muted); margin-top:3px; word-break:break-all; }
+
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+    /* Telemetry drawer toggle (CR LDD-Alpha8-001) — hidden on desktop */
+    #tele-toggle { display:none; background:var(--surface); border:1px solid var(--border);
+                   color:var(--accent); border-radius:8px; font-size:14px; line-height:1;
+                   padding:5px 9px; cursor:pointer; }
+    #tele-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:55; }
+
+    /* ── Mobile (≤768px): single-column; telemetry becomes an off-canvas drawer ── */
+    @media (max-width:768px) {
+      #topbar { flex-wrap:wrap; gap:8px; padding:8px 12px; }
+      #chat-title { max-width:42vw; overflow:hidden; text-overflow:ellipsis; }
+      #name-row input { width:96px; }
+      #tele-toggle { display:inline-block; }
+      #causal-panel {
+        position:fixed; top:0; right:0; height:100%; width:84%; max-width:320px;
+        border-left:1px solid var(--border); transform:translateX(100%);
+        transition:transform .25s ease; z-index:60;
+      }
+      #causal-panel.open { transform:translateX(0); }
+      #tele-backdrop.open { display:block; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>⬡ OOI Ephemeral Chat</h1>
+  <span id="chat-title">—</span>
+  <span id="node-badge">connecting…</span>
+  <div class="spacer"></div>
+  <div id="name-row">
+    <span style="color:var(--muted)">Name:</span>
+    <input id="display-name-input" placeholder="Your display name" />
+    <button onclick="setDisplayName()">Set</button>
+  </div>
+  <div id="conn-status" role="status" aria-live="polite">● Connecting…</div>
+  <button id="tele-toggle" title="Toggle Causal Telemetry"
+          aria-label="Toggle Causal Telemetry" onclick="toggleTelemetry()">⬡</button>
+</div>
+
+<div id="tele-backdrop" onclick="toggleTelemetry(false)"></div>
+
+<div id="main">
+  <div id="chat-area">
+    <!-- Pre-join / locked / closed screen -->
+    <div id="status-screen">
+      <h3 id="status-title">Joining causal space…</h3>
+      <p id="status-msg">Resolving the experiment tunnel.</p>
+    </div>
+
+    <div id="chat-header" style="display:none;">
+      <h2 id="chat-group-name"></h2>
+      <span id="chat-engine-badge"></span>
+      <span id="chat-peers"></span>
+    </div>
+    <div id="drag-flash-banner"><span id="drag-flash-text"></span></div>
+    <div id="messages" style="display:none;" role="log" aria-live="polite"
+         aria-relevant="additions" aria-label="Message history"></div>
+    <div id="echo-bar"><span class="lbl">echo:</span></div>
+    <div id="input-bar" style="display:none;">
+      <textarea id="msg-input" rows="1" placeholder="Message…"></textarea>
+      <button id="btn-send" onclick="sendMessage()" disabled>Send</button>
+    </div>
+  </div>
+
+  <!-- Causal Telemetry Panel -->
+  <div id="causal-panel">
+    <div id="causal-panel-header">⬡ Causal Telemetry</div>
+    <div class="causal-section">
+      <div class="causal-label">Onto-Epistemic Coordinates</div>
+      <div id="cp-n-coord" class="causal-coord">N = —</div>
+      <div id="cp-e-coord" class="causal-coord">E = —</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Synthetic Agreement</div>
+      <div id="cp-engine-badge" class="causal-engine-badge">—</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Confinement Cage</div>
+      <div id="cp-matrix-hash">genesis</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Topological Drag</div>
+      <div id="cp-drag-val">—</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Holographic Density</div>
+      <div id="cp-hd-bar"><div id="cp-hd-fill"></div></div>
+      <div id="cp-hd-val">H_d = — · Δ = —</div>
+      <div id="cp-hd-note">re-orient if drag dilates toward the horizon</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Topology</div>
+      <div id="cp-topo">—</div>
+    </div>
+    <div class="causal-section">
+      <div class="causal-label">Topological Passport</div>
+      <div id="cp-passport">sealed to this device on exit</div>
+    </div>
+  </div>
+</div>
+
+<div id="echo-toast"></div>
+
+<script>
+  // ── Config ────────────────────────────────────────────────────────────────
+  const params = new URLSearchParams(location.search);
+  const EXPERIMENT_ID = params.get('experiment_id') || '';
+  // Gateway WS: through the nginx /ws perimeter over https (prod), else direct
+  // to the dev gateway port. The [ENDO] node physics is identical either way.
+  const GATEWAY_WS = location.protocol === 'https:'
+    ? `wss://${location.host}/ws`
+    : `ws://${location.hostname}:8765`;
+  const PROTOCOL_VERSION = 1;
+
+  const ENGINE_LABELS = {
+    'pi_spigot':{label:'Pi Spigot',short:'π'}, 'game_of_life':{label:'Game of Life',short:'⊞'},
+    'chaos_map':{label:'Chaos Map',short:'≈'}, 'prime_sieve':{label:'Prime Sieve',short:'℗'},
+  };
+
+  // ── State ──────────────────────────────────────────────────────────────────
+  let ws = null, myNodeId = null, myDisplayName = '';
+  let EXP = null, CHANNEL = null;          // resolved experiment + its channel
+  let joined = false, hasConnected = false;
+  let lastDrag = null, lastMatrixHash = null;
+  const group = { peers: [], matrix: '—', messages: [], engine: null, n: 0, e_value: 0, depth: 0 };
+
+  // ── identity_shaping (Alpha 9) — deterministic pseudonymous identity ────────
+  // Setting #6: derive a stable abstract identity from the sender's ontological
+  // arrival index N (a local coordinate), so voice stays continuous through the
+  // window without exposing any real-world identifier.  Pure presentation — no
+  // [ENDO] change.  Resolved from the experiment's participant-visible settings.
+  let IDENTITY_SHAPING = 'off';
+  const _GEOM = ['◆','▲','●','◼','⬢','★','◐','✦','⬟','❖'];
+  const _SYLA = ['ka','ve','lo','sy','mi','ra','no','tu','el','za'];
+  const _SYLB = ['ron','lia','dus','mer','vyn','tas','quo','nix','bel','dar'];
+  const _hashN = n => (((Number(n) || 0) * 2654435761) >>> 0);
+  function shapeIdentity(senderN, sender) {
+    if (senderN) {
+      const n = Number(senderN), h = _hashN(n);
+      if (IDENTITY_SHAPING === 'geometric')
+        return `<span style="color:hsl(${h % 360},70%,66%)">${_GEOM[h % _GEOM.length]} N:${n}</span>`;
+      if (IDENTITY_SHAPING === 'structural') {
+        const nm = _SYLA[h % _SYLA.length] + _SYLB[(h >>> 8) % _SYLB.length];
+        return escHtml(nm.charAt(0).toUpperCase() + nm.slice(1) + `·${n}`);
+      }
+      return `Node N:${n}`;            // 'off' — n is numeric, safe to inline
+    }
+    return escHtml(sender || 'Unknown');
+  }
+
+  // ── Boot: resolve the experiment, then connect ─────────────────────────────
+  (async function boot() {
+    if (!EXPERIMENT_ID) {
+      // No experiment → the OaOooa not-found protocol page.
+      return void (location.href = '/o?state=notfound');
+    }
+    try {
+      const r = await fetch(`/experiment-info?experiment_id=${encodeURIComponent(EXPERIMENT_ID)}`);
+      if (!r.ok) throw new Error('not found');
+      EXP = await r.json();
+      if (EXP.slug !== 'encrypted_chat') throw new Error('wrong type');
+    } catch (_) {
+      // Retired / unknown / wrong type → the OaOooa "closed" protocol page.
+      return void (location.href =
+        `/o?experiment_id=${encodeURIComponent(EXPERIMENT_ID)}&state=closed`);
+    }
+    CHANNEL = EXP.channel;
+    group.engine = EXP.physics_engine || null;
+    IDENTITY_SHAPING = (EXP.settings && EXP.settings.identity_shaping) || 'off';  // Alpha 9
+    document.getElementById('chat-title').textContent = EXP.title || 'Ephemeral Chat';
+    document.title = `OOI · ${EXP.title || 'Ephemeral Chat'}`;
+    connect();
+  })();
+
+  // ── WebSocket ──────────────────────────────────────────────────────────────
+  function connect() {
+    ws = new WebSocket(GATEWAY_WS);
+    ws.onopen = () => {
+      setStatus('ok', '● Connected');
+      // Scope-locked: only ever join the experiment's own channel.
+      group.messages = [];
+      ws.send(JSON.stringify({ type: 'join_group', group: CHANNEL }));
+      hasConnected = true;
+    };
+    ws.onclose = () => {
+      savePassport();
+      setStatus('warn', '● Reconnecting…');
+      document.getElementById('node-badge').textContent = 'reconnecting…';
+      setTimeout(connect, 3000);
+    };
+    ws.onerror = () => setStatus('err', '● Connection error');
+    ws.onmessage = ev => handleMessage(JSON.parse(ev.data));
+  }
+
+  function handleMessage(msg) {
+    switch (msg.type) {
+      case 'init':
+        myNodeId = msg.node_id;
+        myDisplayName = msg.display_name || msg.node_id;
+        if (msg.protocol_version && msg.protocol_version !== PROTOCOL_VERSION) {
+          console.warn(`[OOI] protocol mismatch — gateway v${msg.protocol_version}, client v${PROTOCOL_VERSION}`);
+        }
+        document.getElementById('node-badge').textContent = myNodeId;
+        document.getElementById('display-name-input').value = myDisplayName;
+        break;
+
+      case 'group_joined':
+        if (msg.group !== CHANNEL) break;
+        group.peers = msg.peers || [];
+        if (msg.matrix) group.matrix = msg.matrix;
+        if (msg.physics_engine) group.engine = msg.physics_engine;
+        group.n = msg.n || group.n;
+        group.e_value = (msg.e_value !== undefined) ? msg.e_value : group.e_value;
+        group.depth = (msg.depth !== undefined) ? msg.depth : group.depth;
+        joined = true;
+        renderChat();
+        break;
+
+      case 'message': {
+        if (msg.group !== CHANNEL) break;
+        const isOwn = msg.node_id === myNodeId;
+        const isHistory = msg.is_history || false;
+        const data = { kind: isOwn ? 'own' : 'other', sender: msg.sender,
+                       senderN: msg.sender_n || 0, text: msg.text,
+                       timestamp: msg.timestamp, matrix: msg.matrix, isHistory };
+        if (!isOwn && !isHistory) { showDragFlash(lastDrag); setTimeout(() => pushMessage(data), 400); }
+        else pushMessage(data);
+        break;
+      }
+
+      case 'system':
+        if (msg.group !== CHANNEL) break;
+        if (msg.peers) group.peers = msg.peers;
+        pushMessage({ kind: 'system', text: msg.text });
+        renderChatHeader();
+        updateTopo();
+        break;
+
+      case 'display_name_set':
+        myDisplayName = msg.name;
+        break;
+
+      case 'telemetry_tick':
+        if (msg.group !== CHANNEL) break;
+        if (msg.drag) lastDrag = msg.drag;
+        if (msg.local_N_index) { group.n = msg.local_N_index; group.e_value = msg.local_E_address; }
+        document.getElementById('cp-drag-val').textContent =
+          msg.drag ? `0x${String(msg.drag).toUpperCase()}` : '—';
+        if (msg.matrix_hash) {
+          lastMatrixHash = msg.matrix_hash;
+          const cp = document.getElementById('cp-matrix-hash');
+          cp.textContent = msg.matrix_hash;
+          cp.classList.remove('ratchet'); void cp.offsetWidth; cp.classList.add('ratchet');
+        }
+        if (msg.local_N_index) {
+          document.getElementById('cp-n-coord').textContent = `N = ${msg.local_N_index}`;
+          document.getElementById('cp-e-coord').textContent = `E = ${msg.local_E_address ?? '—'}`;
+        }
+        updateHdDisplay(msg.hd, msg.delta);
+        break;
+
+      case 'telemetry_update':
+        if (msg.group !== CHANNEL) break;
+        if (msg.local_N_index) {
+          group.n = msg.local_N_index;
+          group.e_value = msg.local_E_address;
+          document.getElementById('cp-n-coord').textContent = `N = ${msg.local_N_index}`;
+          document.getElementById('cp-e-coord').textContent = `E = ${msg.local_E_address ?? '—'}`;
+        }
+        if (msg.current_matrix_hash) {
+          lastMatrixHash = msg.current_matrix_hash;
+          document.getElementById('cp-matrix-hash').textContent = msg.current_matrix_hash;
+        }
+        if (msg.active_physics_engine) group.engine = msg.active_physics_engine;
+        updateCausalPanel();
+        break;
+
+      case 'error':
+        console.error('[gateway error]', msg.text);
+        break;
+    }
+  }
+
+  // ── Rendering ───────────────────────────────────────────────────────────────
+  function pushMessage(m) {
+    group.messages.push(m);
+    if (m.matrix) { group.matrix = m.matrix; lastMatrixHash = m.matrix; }
+    appendMessageDOM(m);
+    scrollToBottom();
+  }
+
+  function renderChat() {
+    document.getElementById('status-screen').style.display = 'none';
+    document.getElementById('chat-header').style.display = 'flex';
+    document.getElementById('messages').style.display = 'flex';
+    document.getElementById('input-bar').style.display = 'flex';
+    document.getElementById('btn-send').disabled = false;
+    renderChatHeader();
+    const el = document.getElementById('messages');
+    el.innerHTML = '';
+    group.messages.forEach(appendMessageDOM);
+    scrollToBottom();
+    document.getElementById('cp-matrix-hash').textContent = group.matrix || 'genesis';
+    updateCausalPanel();
+    updateTopo();
+    renderEchoBar();
+  }
+
+  // ── Ontological Echoes — emoji initiation (CR LDD-Alpha7-005) ───────────────
+  const ECHO_EMOJIS = [['smile', '😊'], ['spark', '⚡'], ['calm', '🌿']];
+
+  function renderEchoBar() {
+    const bar = document.getElementById('echo-bar');
+    bar.style.display = 'flex';
+    bar.querySelectorAll('.echo-btn').forEach(b => b.remove());
+    ECHO_EMOJIS.forEach(([slug, glyph]) => {
+      const b = document.createElement('button');
+      b.className = 'echo-btn';
+      b.textContent = glyph;
+      b.title = `Project intent (${slug})`;
+      b.onclick = () => summonEcho(slug);
+      bar.appendChild(b);
+    });
+  }
+
+  async function summonEcho(emoji) {
+    if (!ws || !joined) return;
+    try {
+      const r = await fetch('/echo', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ experiment_id: EXPERIMENT_ID,
+                               author_node_id: myNodeId, emoji }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (d.granted) echoToast(`Echoes summoned ×${d.echoes}  ·  voice ${d.voice}`);
+      else echoToast('No effectual voice yet — earn network centrality');
+    } catch (_) {
+      echoToast('Echo initiation failed');
+    }
+  }
+
+  function echoToast(msg) {
+    const t = document.getElementById('echo-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ── Telemetry drawer (mobile) — CR LDD-Alpha8-001 ──────────────────────────
+  function toggleTelemetry(force) {
+    const panel = document.getElementById('causal-panel');
+    const back = document.getElementById('tele-backdrop');
+    const open = (force === undefined) ? !panel.classList.contains('open') : force;
+    panel.classList.toggle('open', open);
+    back.classList.toggle('open', open);
+  }
+
+  function renderChatHeader() {
+    document.getElementById('chat-group-name').textContent = EXP?.title || 'Ephemeral Chat';
+    const badge = document.getElementById('chat-engine-badge');
+    if (group.engine) {
+      badge.textContent = `⚙ ${ENGINE_LABELS[group.engine]?.label ?? group.engine}`;
+      badge.style.display = '';
+    } else badge.style.display = 'none';
+    const peers = (group.peers || []).filter(p => p !== myNodeId);
+    document.getElementById('chat-peers').innerHTML = peers.length
+      ? `<span class="peer-dot"></span>${peers.length} peer${peers.length>1?'s':''} present`
+      : '<span style="color:var(--muted)">No other peers yet</span>';
+  }
+
+  function appendMessageDOM(m) {
+    const el = document.getElementById('messages');
+    const row = document.createElement('div');
+    row.className = `msg-row ${m.kind}`;
+    if (m.kind === 'system') {
+      row.innerHTML = `<div class="msg-bubble">${escHtml(m.text)}</div>`;
+    } else {
+      const time = m.timestamp
+        ? new Date(m.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
+      const historyTag = m.isHistory
+        ? `<span style="font-size:9px;color:var(--muted);margin-left:4px;opacity:.7">history</span>` : '';
+      const opacity = m.isHistory ? 'opacity:.55;' : '';
+      const identity = m.kind === 'own'
+        ? `<span style="color:var(--accent)">You</span>`
+        : `<span class="sender-sig">${shapeIdentity(m.senderN, m.sender)}</span>`;
+      row.innerHTML = `
+        <div class="msg-meta" style="${opacity}">${identity}
+          <span style="color:var(--muted);font-size:10px;margin-left:4px">${time}</span>${historyTag}</div>
+        <div class="msg-bubble" style="${opacity}">${escHtml(m.text)}</div>`;
+    }
+    el.appendChild(row);
+  }
+
+  function updateCausalPanel() {
+    document.getElementById('cp-n-coord').textContent = group.n ? `N = ${group.n}` : 'N = —';
+    document.getElementById('cp-e-coord').textContent =
+      group.e_value !== undefined ? `E = ${group.e_value}` : 'E = —';
+    const info = ENGINE_LABELS[group.engine];
+    document.getElementById('cp-engine-badge').textContent =
+      info ? `Engine: ${info.label} VDF` : (group.engine ? `Engine: ${group.engine}` : '—');
+  }
+
+  function updateTopo() {
+    const peers = (group.peers || []).filter(p => p !== myNodeId);
+    const d = peers.length, max = 3;
+    document.getElementById('cp-topo').textContent =
+      `${d}/${max} edges · ${d===0?'isolated':d<max?'partial mesh':'full degree'}`;
+  }
+
+  function updateHdDisplay(hd, delta) {
+    if (hd === undefined || hd === null) return;
+    const SAT = 1.5;
+    const fill = document.getElementById('cp-hd-fill');
+    const val = document.getElementById('cp-hd-val');
+    fill.style.width = (Math.max(0, Math.min(1, hd / SAT)) * 100).toFixed(1) + '%';
+    let color = 'var(--success)', tier = '';
+    if (hd >= 1.0) { color = 'var(--danger)'; tier = 'critical'; }
+    else if (hd >= 0.5) { color = 'var(--dm-color)'; tier = 'elevated'; }
+    fill.style.background = color; val.className = tier;
+    const d = (delta === undefined || delta === null) ? '—' : (delta > 0 ? '+' : '') + Number(delta).toFixed(1);
+    val.textContent = `H_d = ${Number(hd).toFixed(3)} · Δ = ${d}`;
+  }
+
+  function showDragFlash(drag) {
+    const el = document.getElementById('drag-flash-text');
+    el.textContent = `[ Applying Topological Drag: ${drag ? `0x${String(drag).toUpperCase()}` : '—'} ]`;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+
+  // ── Topological passport — sealed to this device on exit ────────────────────
+  function savePassport() {
+    if (!EXPERIMENT_ID) return;
+    try {
+      localStorage.setItem('ooi_passport_' + EXPERIMENT_ID, JSON.stringify({
+        experiment_id: EXPERIMENT_ID, channel: CHANNEL,
+        matrix_hash: lastMatrixHash || null, node_id: myNodeId || null, sealed_at: Date.now(),
+      }));
+      const p = document.getElementById('cp-passport');
+      if (p && lastMatrixHash) p.textContent = `sealed ${lastMatrixHash}`;
+    } catch (_) {}
+  }
+  window.addEventListener('beforeunload', savePassport);
+
+  // ── Actions ─────────────────────────────────────────────────────────────────
+  function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const text = input.value.trim();
+    if (!text || !ws || !joined) return;
+    ws.send(JSON.stringify({ type: 'send_message', group: CHANNEL, text }));
+    input.value = ''; input.style.height = 'auto';
+  }
+  function setDisplayName() {
+    const name = document.getElementById('display-name-input').value.trim();
+    if (!name || !ws) return;
+    ws.send(JSON.stringify({ type: 'set_display_name', name }));
+  }
+
+  function scrollToBottom() { const el = document.getElementById('messages'); el.scrollTop = el.scrollHeight; }
+  function setStatus(cls, text) { const el = document.getElementById('conn-status'); el.className = cls; el.textContent = text; }
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('msg-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+  document.getElementById('msg-input').addEventListener('input', function () {
+    this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+</script>
+</body>
+</html>

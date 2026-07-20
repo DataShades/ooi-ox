@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CONTRIB · The Effect Variant — the Fourth-Wall Test</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 860px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:14px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:#d06ac0; }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    .cap b { color:var(--ooi-text); }
+    canvas { width:100%; max-width:800px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:#d06ac0; }
+    button.primary { background:#d06ac0; color:#1a1410; border-color:#d06ac0; font-weight:700; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.denied { color:#d06ac0; font-weight:700; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.55; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; } code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="contrib-banner">
+    <span class="k">Contributed experiment</span>
+    <span class="who">starl3n</span>
+    <span class="note">not part of OOI canon &middot; design: <code>starl3n-effect-variant-design.md</code>
+      (hypotheses stated before measurement; the physical readings are the contributor's held
+      register-2 conjectures)</span>
+  </div>
+
+  <header>
+    <h1>The Effect Variant &mdash; the Fourth-Wall Test</h1>
+    <span class="sub">contrib &middot; effect-variant &middot; W0 + W1</span>
+  </header>
+
+  <div class="card">
+    <h2>W0 &mdash; the effect primitive (both given configurations, exact)</h2>
+    <p class="cap">The <b>(0,1,1)</b>-initiated variant of the conjecture, drawn as its two given
+      constructions. Both <b>invert the origin's regime</b> (T &gt; D &rarr; P &lt; 0): the effect figure
+      at <b>P = &minus;6.5432</b>, the compact one at <b>P = &radic;5 &minus; &radic;10 = &minus;0.9262</b>
+      (closed form). The 2/3 ray meets the effect orthogonal at exactly <b>99/100</b> of its &radic;13 run;
+      the compact perpendicular closes <b>on its own dyadic endpoint</b> (1.5, 0.5) and lands at
+      <b>x = 5/3</b>. The weight-2 necklace (011 &rarr; 110 &rarr; 101) and the conversion identity
+      <b>(1/3)&middot;(3/4) = 1/4</b> print below.</p>
+    <canvas id="w0" width="1600" height="420"
+      aria-label="The two effect constructions: the walled-at-04 figure with its orthogonal and 2/3 ray on the left; the compact walled-at-03 figure closing on its dyadic endpoint on the right."></canvas>
+    <div class="controls">
+      <button class="primary" id="primb">read the primitive (W0)</button>
+    </div>
+    <div id="primnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>W1 &mdash; the walled cascades (recorded)</h2>
+    <p class="cap">Each given cascade against its own recurrence (<code>O' = C' = E</code>,
+      <code>E' = 1 &minus; O' &minus; C'</code>). <b>The 4th wall (effect):</b> the O/C propagation holds
+      at every state; the E-book deviations are <b>+1, +1, &minus;2, 0, 0 &mdash; net zero</b>; the sums
+      settle to 1 from state 03; from 03 the given cascade <b>is</b> the free one delayed one state; the
+      denied state is <b style="color:#d06ac0">(&minus;5, &minus;5, 11) &mdash; the origin's 05</b>.
+      <b>The 3rd wall (compact &mdash; part of the thick present; the cascade that renders the second
+      figure):</b> conservation is <b>exact at every state</b> (sums 1,1,1,1 &mdash; no boot anomaly;
+      every state at the conjecture's own weight 1); the O-propagation is exact; the single anomaly is
+      <b>C held at state 01</b> (<i>the held bit moves with the wall: C at the 3rd, E at the 4th &mdash;
+      flagged, held</i>); the denied state is <b style="color:#d06ac0">(&minus;1, &minus;1, 3) &mdash; the
+      origin's 03</b>.</p>
+    <div style="overflow-x:auto"><table id="ctbl">
+      <thead><tr><th>state</th><th>given O,C,E</th><th>free O,C,E</th><th title="E − (1−O−C)">E dev</th><th>row sum</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="controls">
+      <label>wall
+        <select id="cfgsel">
+          <option value="effect">the 4th wall (effect)</option>
+          <option value="compact">the 3rd wall (compact / thick present)</option>
+        </select>
+      </label>
+      <button class="primary" id="cascb">run the walled cascade (W1) &mdash; recorded</button>
+      <button id="pubb">publish the dataset (contrib_dataset)</button>
+    </div>
+    <div id="cascnote" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Recorded cascade runs (contrib &middot; local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th title="effect = the 4th wall; compact = the 3rd">config</th><th>settle</th><th>net E dev</th><th title="-1 = n/a">lag from</th>
+        <th>denied next</th><th title="which origin row the wall withholds">origin row</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    CONTRIBUTED EXPERIMENT (starl3n &middot; RACI A) via the contrib pathway
+    (<code>docs/contrib-experiments-design.md</code>) &mdash; the folder is self-contained
+    (<code>experiments/contrib-effect-variant/</code>, engine inside), reads no core state, and is
+    <b>not part of OOI canon</b>. W2&ndash;W9 follow the same pattern. Model-internal; no physics
+    claimed &mdash; the photon/electron reading stays a held conjecture of the contributor.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TEAL='#6ee7b7', CORAL='#f0997b', GOLD='#d9b36a', GREEN='#86efac', MAG='#d06ac0',
+      MUTE='#9a8f80', DIM='rgba(154,143,128,0.4)';
+  var cv=document.getElementById('w0'), cx=cv.getContext('2d'); cx.scale(2,2);
+
+  function drawIdle(){
+    var W=800,H=210; cx.clearRect(0,0,W,H);
+    cx.fillStyle=MUTE; cx.font='12px sans-serif';
+    cx.fillText('read the primitive — both given constructions render exactly.', 40, H/2);
+  }
+  function drawW0(p){
+    var W=800,H=210; cx.clearRect(0,0,W,H);
+    // panel A — the effect figure (x -6..7.2, y -0.8..3.4)
+    function Xa(x){ return 16 + (x+6)*28; }
+    function Ya(y){ return 178 - y*44; }
+    // panel B — the compact figure (x -5.6..2.6)
+    function Xb(x){ return 425 + (x+5.6)*44; }
+    var Yb=Ya;
+    function axis(X0,X1,Y){ cx.strokeStyle=DIM; cx.lineWidth=1; cx.beginPath(); cx.moveTo(X0,Y(0)); cx.lineTo(X1,Y(0)); cx.stroke(); }
+    function loop(tri,X,Y,col){ cx.strokeStyle=col; cx.lineWidth=1.9; cx.beginPath();
+      tri.concat([tri[0]]).forEach(function(pt,i){ var x=X(pt[0]),y=Y(pt[1]); if(i===0)cx.moveTo(x,y); else cx.lineTo(x,y); });
+      cx.stroke(); tri.forEach(function(pt){ cx.fillStyle=col; cx.beginPath(); cx.arc(X(pt[0]),Y(pt[1]),2.6,0,6.29); cx.fill(); }); }
+    function seg(a,b,X,Y,col,w){ cx.strokeStyle=col; cx.lineWidth=w||1.7; cx.beginPath();
+      cx.moveTo(X(a[0]),Y(a[1])); cx.lineTo(X(b[0]),Y(b[1])); cx.stroke(); }
+    function ring(pt,X,Y,col){ cx.strokeStyle=col; cx.lineWidth=1.5; cx.beginPath(); cx.arc(X(pt[0]),Y(pt[1]),4.2,0,6.29); cx.stroke(); }
+
+    var e=p.effect, c=p.compact;
+    cx.fillStyle=MAG; cx.font='11px sans-serif';
+    cx.fillText('the effect figure — P = '+e.P, 16, 14);
+    cx.fillText('the compact figure — P = '+c.P_closed_value+' (= √5−√10)', 425, 14);
+    axis(Xa(-6),Xa(7),Ya); axis(Xb(-5.5),Xb(2.5),Yb);
+    // effect: triad, dyadic, orthogonal, ray
+    loop(e.triad,Xa,Ya,TEAL);
+    seg([0,0],e.dyadic,Xa,Ya,GOLD,1.9);
+    seg(e.orthogonal.foot,[e.orthogonal.y3_end_x,3],Xa,Ya,CORAL,1.7);
+    ring(e.orthogonal.crossing,Xa,Ya,CORAL);
+    seg([0,0],e.ray.end,Xa,Ya,GREEN,1.7);
+    ring(e.ray.intersection,Xa,Ya,'#e8dcc8');
+    cx.fillStyle=MUTE; cx.font='9px sans-serif';
+    cx.fillText('∩ (2.97, 1.98) = 99/100', Xa(2.9), Ya(2.25));
+    // compact: triad, dyadic, perpendicular to landing
+    loop(c.triad,Xb,Yb,TEAL);
+    seg([0,0],c.dyadic,Xb,Yb,GOLD,1.9);
+    seg(c.orthogonal.from_point,[c.orthogonal.landing_x,0],Xb,Yb,CORAL,1.7);
+    ring(c.orthogonal.crossing,Xb,Yb,CORAL);
+    cx.fillStyle=MUTE;
+    cx.fillText('⊥ crossing = the endpoint (1.5, 0.5)', Xb(-2.2), Yb(0.85));
+    cx.fillText('lands x = 5/3', Xb(1.75), Yb(0)-6);
+  }
+
+  var primBtn=document.getElementById('primb'), primnote=document.getElementById('primnote');
+  primBtn.onclick=function(){
+    primBtn.disabled=true; primnote.textContent='reading the primitive…';
+    fetch('/contrib/effect-variant/primitive',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ primnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var p=res.j.primitive; drawW0(p);
+          var e=p.effect, c=p.compact, n=p.necklace, ci=p.conversion_identity;
+          primnote.innerHTML='effect: legs² '+e.legs_squared.join(' · ')+' (the first = |E| sum <b>'+e.abs_E_sum+'</b>; origin '+e.abs_E_sum_origin+') · T '+e.T+' &gt; D '+e.D+' → <b style="color:#d06ac0">P '+e.P+'</b> · crossing ('+e.orthogonal.crossing.join(', ')+') · ray t = <b>'+e.ray.t_exact+'</b>.<br>'+
+            'compact: legs² '+c.legs_squared.join(' · ')+' · D = √10 = the first leg: <b>'+c.D_equals_first_leg+'</b> · landing <b>x = '+c.orthogonal.landing_exact+'</b> · ⊥ = the dyadic length: '+c.orthogonal.perp_equals_dyadic_length+'.<br>'+
+            'necklace '+n.rotations.map(function(r){return r.join('');}).join(' → ')+' (weights '+n.weights.join(',')+') · identity '+ci.lhs+' = <b>'+ci.exact+'</b> ('+ci.equals_quarter+').'; } })
+      .catch(function(){ primnote.textContent='backend unavailable'; })
+      .then(function(){ primBtn.disabled=false; });
+  };
+
+  var cascBtn=document.getElementById('cascb'), pubBtn=document.getElementById('pubb'), cascnote=document.getElementById('cascnote'), cfgSel=document.getElementById('cfgsel');
+  function renderCascade(cd){
+    var tb=document.querySelector('#ctbl tbody'); tb.innerHTML='';
+    cd.given.forEach(function(g,k){ var tr=document.createElement('tr');
+      function td(v,cls){ var c=document.createElement('td'); c.innerHTML=v; if(cls)c.className=cls; tr.appendChild(c); }
+      td('0'+k); td(g.join(', '));
+      td(cd.free ? cd.free[k].join(', ') : '—');
+      td(String(cd.e_deviations[k])); td(String(cd.row_sums[k]));
+      tb.appendChild(tr); });
+    var tr=document.createElement('tr');
+    var nIdx = cd.given.length;
+    tr.innerHTML='<td>0'+nIdx+'</td><td class="denied">'+cd.denied_next.join(', ')+' — DENIED (the origin’s 0'+cd.denied_origin_row+')</td><td>'+(cd.free?cd.free[cd.free.length-1].join(', ')+' →':'—')+'</td><td>—</td><td>—</td>';
+    tb.appendChild(tr);
+  }
+  cascBtn.onclick=function(){
+    var cfg=cfgSel.value;
+    cascBtn.disabled=true; cascnote.textContent='running the walled cascade ('+cfg+', recorded)…';
+    fetch('/contrib/effect-variant/cascade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({config:cfg})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cascnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var cd=res.j.cascade; renderCascade(cd);
+          if(cd.config==='effect'){
+            cascnote.innerHTML='<b>the 4th wall</b> — O/C propagation exact: <b>'+cd.oc_propagation_exact+'</b> · E devs <b>'+cd.e_deviations.join(', ')+'</b> (net <b>'+cd.net_e_deviation+'</b>) · settle at <b>0'+cd.settle_state+'</b> · lag from <b>0'+cd.lag_from_state+'</b> ('+cd.lag_holds+') · denied <b style="color:#d06ac0">'+cd.denied_next.join(', ')+'</b> = the origin’s <b>0'+cd.denied_origin_row+'</b>.<br>necklace walk: 00=dark '+cd.necklace_walk.state_00_is_dark_011+' · 01=visible '+cd.necklace_walk.state_01_is_visible_110+' · 101 present: '+cd.necklace_walk.third_rotation_101_present+' ('+cd.necklace_walk.w6_status+').'+(res.j.record?' · <b>recorded #'+res.j.record.seq+'</b>':'');
+          } else {
+            cascnote.innerHTML='<b>the 3rd wall (thick present)</b> — conservation exact everywhere: <b>'+cd.conservation_exact_everywhere+'</b> (sums '+cd.row_sums.join(', ')+' — every state at weight 1) · O-propagation exact: <b>'+cd.o_propagation_exact+'</b> · <b>C held at 01</b>: '+cd.c_held_at_01+' · E devs '+cd.e_deviations.join(', ')+' · denied <b style="color:#d06ac0">'+cd.denied_next.join(', ')+'</b> = the origin’s <b>0'+cd.denied_origin_row+'</b> · renders the figure: '+cd.renders_figure+'.<br>'+cd.held_bit_flag+(res.j.record?' · <b>recorded #'+res.j.record.seq+'</b>':'');
+          }
+          load(); } })
+      .catch(function(){ cascnote.textContent='backend unavailable'; })
+      .then(function(){ cascBtn.disabled=false; });
+  };
+  pubBtn.onclick=function(){
+    pubBtn.disabled=true; cascnote.textContent='publishing (contrib_dataset, attributed)…';
+    fetch('/contrib/effect-variant/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(!res.ok){ cascnote.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var s=res.j.publish; cascnote.innerHTML='published <b>'+res.j.count+'</b> row(s) — '+(s.dataset_url?('<a href="'+s.dataset_url+'" target="_blank">'+s.dataset_url+'</a>'):(s.ckan||'dummy node'))+'.'; } })
+      .catch(function(){ cascnote.textContent='backend unavailable'; })
+      .then(function(){ pubBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/contrib/effect-variant/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      (d.runs||[]).slice().reverse().forEach(function(r){ var tr=document.createElement('tr');
+        function td(v){ var c=document.createElement('td'); c.textContent=(v==null?'—':v); tr.appendChild(c); }
+        td(r.seq); td(r.config); td(r.settle_state); td(r.net_e_deviation); td(r.lag_from_state); td(r.denied_next);
+        td(r.denied_origin_row!=null ? ('0'+r.denied_origin_row) : (r.denied_is_origin_05==='true'?'05':'—'));
+        tb.appendChild(tr); });
+    }).catch(function(){});
+  }
+  drawIdle(); load();
+})();
+</script>
+</body>
+</html>

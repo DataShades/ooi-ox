@@ -1,0 +1,5 @@
+/target
+/pkg
+/pkg-node
+/bindings
+/jniLibs

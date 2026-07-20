@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOI · The Double Slip</title>
+  <link rel="stylesheet" href="/shared/ooi.css">
+  <style>
+    .wrap { max-width: 820px; margin:0 auto; padding:18px 16px 48px; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+             border-bottom:1px solid var(--ooi-border-2); padding-bottom:10px; margin-bottom:18px; }
+    h1 { font-size:19px; margin:0; color:var(--ooi-text); }
+    .sub { font-size:11px; color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.07em; }
+    .card { background:var(--ooi-surface); border:1px solid var(--ooi-border-2); border-radius:10px;
+            padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:15px; margin:0 0 4px; color:var(--ooi-gold); }
+    .cap { font-size:12px; color:var(--ooi-muted); margin:0 0 12px; line-height:1.5; }
+    canvas { width:100%; max-width:760px; height:auto; display:block; }
+    .controls { display:flex; align-items:center; gap:12px; margin:12px 2px; font-size:12px;
+                color:var(--ooi-muted); flex-wrap:wrap; }
+    .controls input[type=range]{ accent-color:var(--ooi-accent); width:120px; }
+    button { background:var(--ooi-surface-2); color:var(--ooi-text); border:1px solid var(--ooi-border);
+             border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--ooi-accent); }
+    button.primary { background:var(--ooi-gold); color:var(--ooi-bg); border-color:var(--ooi-gold); font-weight:700; }
+    button:disabled { opacity:.5; cursor:default; }
+    .legend { display:flex; flex-wrap:wrap; gap:13px; font-size:11px; color:var(--ooi-muted); margin:6px 0 4px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .ln { width:15px; border-top:3px solid; display:inline-block; }
+    .ld { width:15px; border-top:3px dashed; display:inline-block; }
+    .dt { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .rg { width:9px; height:9px; border-radius:50%; display:inline-block; box-sizing:border-box; background:transparent; }
+    .stat { display:inline-block; } .stat b { color:var(--ooi-gold); font-weight:700; }
+    label.f { display:flex; align-items:center; gap:5px; }
+    input.num { width:40px; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                border-radius:5px; padding:4px 5px; font-size:12px; }
+    select.num { width:auto; background:var(--ooi-bg); color:var(--ooi-text); border:1px solid var(--ooi-border);
+                 border-radius:5px; padding:4px 5px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    th, td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--ooi-border-2); color:var(--ooi-text); }
+    th { color:var(--ooi-muted); text-transform:uppercase; letter-spacing:.04em; font-size:10px; }
+    td.l, th.l { text-align:left; }
+    .note { font-size:11px; color:var(--ooi-muted); line-height:1.5; }
+    footer { font-size:11px; color:var(--ooi-muted); border-top:1px solid var(--ooi-border-2);
+             padding-top:12px; line-height:1.6; }
+    code { color:var(--ooi-text); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Double Slip</h1>
+    <div class="sub">oxexp-double-slip · two slips, one gap</div>
+  </header>
+
+  <div class="card">
+    <h2>Slip 1 (base) &nbsp;·&nbsp; Slip 2 (mirrored over y, origin at 25,0)</h2>
+    <p class="cap">Two independent slips run in lockstep. Slip 2 is Slip 1 inverted over the y-axis with its
+      origin at <code>(25,0)</code>, so it opens <i>left</i>, facing Slip 1 — and <code>B2 = (25 &minus; x<sub>B1</sub>)</code>,
+      a mirror about the midpoint <code>x = 12.5</code>. At each catch the projected gap <code>x<sub>B2</sub> &minus; x<sub>B1</sub></code>
+      is plotted as a height on the gauge at the midpoint, coloured by direction — <b>receding</b> plots larger,
+      <b>approaching</b> on top, with an <b>inside/outside</b> double-arrow flashing beside each catch as it lands.</p>
+    <div class="legend">
+      <span><span class="ln" style="border-color:#6ee7b7"></span>A · triadic (real)</span>
+      <span><span class="ld" style="border-color:#c8a96a"></span>B · dyadic bus</span>
+      <span><span class="ln" style="border-color:#7F77DD"></span>prime mask</span>
+      <span><span class="dt" style="background:#6ee7b7;width:8px;height:8px"></span>approaching (on top)</span>
+      <span><span class="dt" style="background:#f0997b;width:12px;height:12px"></span>receding (larger)</span>
+      <span><span class="rg" style="border:1.5px solid #9a8f80"></span>Slip 2 catch</span>
+      <span><span style="color:#6ee7b7">&rarr;&larr;</span> inside / <span style="color:#f0997b">&larr;&rarr;</span> outside</span>
+    </div>
+    <canvas id="cv" width="1520" height="680"
+      aria-label="Animation of two slips: Slip 1 opening right from the origin and Slip 2 mirrored, opening left from (25,0); a gauge at the midpoint plots the gap at each catch."></canvas>
+    <div class="controls">
+      <button id="pp">pause</button>
+      <label class="f">speed <input type="range" id="spd" min="0.5" max="6" step="0.5" value="2.5"></label>
+      <span id="spdt">2.5&times;</span>
+      <span style="flex:1"></span>
+      <span class="stat">laps <b id="laps">0</b></span>
+      <span class="stat">catches <b id="ncatch">0</b></span>
+      <span class="stat">gap <b id="curgap">—</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Run &rarr; record</h2>
+    <p class="cap">Each run computes both slips server-side (each its own figure-2 pass — independent, even where
+      they currently coincide) and records the gap at every catch. <code>origin&#8322;</code> is a parameter: move
+      it away to model slip-differential relativity over loops.</p>
+    <div class="controls">
+      <label class="f">origin&#8322; <input class="num" id="ox" value="25"><input class="num" id="oy" value="0"></label>
+      <label class="f">mask
+        <input class="num" id="m0" value="2"><input class="num" id="m1" value="0">
+        <input class="num" id="m2" value="3"><input class="num" id="m3" value="1"></label>
+      <label class="f">yellow
+        <select class="num" id="yellow"><option>construct</option><option>origin</option>
+          <option>apex</option><option>node</option></select></label>
+      <label class="f">laps <input class="num" id="runlaps" placeholder="beat"></label>
+      <button class="primary" id="run">run &rarr; record</button>
+    </div>
+    <div id="runout" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>The dataset</h2>
+    <p class="cap">Every recorded run (oxexp-double-slip · local-first). <span id="count"></span></p>
+    <div style="overflow-x:auto"><table id="tbl">
+      <thead><tr><th>seq</th><th class="l">origin&#8322;</th><th class="l">mask</th><th>laps</th>
+        <th>slip</th><th>S1</th><th>S2</th><th>appr</th><th>rec</th><th>gap min</th><th>gap max</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>origin&#8322; sweep &middot; the differential &nbsp;<span class="tag">experiment-led</span></h2>
+    <p class="cap">Move Slip 2's origin and the catches don't move — only the gap does. This sweeps
+      <code>origin&#8322;</code> and reads the gap band at each (the catches are origin-invariant, so one run projects
+      the exact <code>gap = origin&#8322; &minus; 2&middot;x<sub>B1</sub></code>, quantised to the readout). <b>Factual:</b>
+      the swept band, its zero-crossing, the readout staircase. <b>Conjecture (interpretive):</b> the dynamics are
+      invariant, the gap is relative — it locks onto the NodeMatrix numbers, with a determinism floor.</p>
+    <div class="legend">
+      <span><span class="dt" style="background:#6ee7b7"></span>gap &gt; 0 · facing</span>
+      <span><span class="dt" style="background:#f0997b"></span>gap &lt; 0 · crossed</span>
+      <span><span class="ln" style="border-color:#e8e2d6"></span>gap 0 · crossing</span>
+      <span><span class="ld" style="border-color:#7F77DD"></span>4&times;21 NodeMatrix</span>
+      <span><span class="dt" style="background:#c8a96a;width:7px;height:7px"></span>your recorded runs</span>
+    </div>
+    <canvas id="sw" width="1520" height="660"
+      aria-label="The inter-slip gap versus Slip 2's origin: a linear band crossing zero near origin2 = 5, NodeMatrix gridlines, and the readout staircase under the fine probe."></canvas>
+    <div class="controls">
+      <button class="primary" id="swmacro">sweep 0&ndash;26</button>
+      <button id="swfine">fine probe @ 21</button>
+      <label class="f">readout dp <input class="num" id="swdp" value="4"></label>
+      <span id="swout" class="note"></span>
+    </div>
+    <p class="note"><b>Literal:</b> the gap shifts <code>+1</code> per <code>+1</code> of origin&#8322; (band width fixed),
+      crosses zero over <code>origin&#8322; &isin; [2&middot;x<sub>B1,min</sub>, 2&middot;x<sub>B1,max</sub>]</code>, and the readout
+      resolves it to a staircase — sub-quantum changes don't register; the catch count is invariant throughout.
+      <b>Interpretive:</b> proper dynamics are frame-invariant, the gap is the relative observable
+      (slip-differential relativity); it locks onto the <code>4&times;21</code> numbers over a quantum of separation
+      — a determinism floor the data evidences.</p>
+  </div>
+
+  <footer>
+    A readout over the frozen geometry (oxexp-double-slip · physics_engine <code>causal_set</code>). Each slip
+    reuses <code>figure2_coincidence.py</code> independently; the dataset is local-first. The gauge plots the
+    inter-slip gap at each catch — the kernel for slip-differential relativity as <code>origin&#8322;</code> recedes.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  ctx.scale(2,2);
+  var TEAL='#6ee7b7', GOLDB='#c8a96a', PURP='#7F77DD', GOLD='#fde68a', MUTE='#9a8f80',
+      APPR='#6ee7b7', RECE='#f0997b';
+  var CW=760, CH=340, PADX=40, BASE=300, TOP=34;
+
+  // base loops (Slip 1, origin (0,0), opening right)
+  var A1=[[0,0],[5,2],[11,1],[0,0]], B1=[[0,0],[11.5,0.5],[0,0]];
+  function segs(loop){var o=[],tot=0;for(var i=0;i<loop.length-1;i++){var p=loop[i],q=loop[i+1];
+    var L=Math.hypot(q[0]-p[0],q[1]-p[1]);o.push({p:p,q:q,L:L,s0:tot});tot+=L;}return {segs:o,len:tot};}
+  function ptAt(L,s){s=((s%L.len)+L.len)%L.len;for(var i=0;i<L.segs.length;i++){var g=L.segs[i];
+    if(s<=g.s0+g.L){var f=g.L?(s-g.s0)/g.L:0;return [g.p[0]+(g.q[0]-g.p[0])*f, g.p[1]+(g.q[1]-g.p[1])*f];}}
+    return L.segs[L.segs.length-1].q;}
+
+  // Slip 2 = Slip 1 inverted over y (x -> -x) then translated to (ox,oy). GEO + the derived loops/scales.
+  var GEO={ox:25,oy:0}, A2,B2,LA1,LB1,LA2,LB2,T,Dd,SX,GS,maxX;
+  function xf(p){return [GEO.ox-p[0], GEO.oy+p[1]];}
+  function rebuild(){
+    A2=A1.map(xf); B2=B1.map(xf);
+    LA1=segs(A1); LB1=segs(B1); LA2=segs(A2); LB2=segs(B2); T=LA1.len; Dd=LB1.len;
+    maxX=Math.max(26, GEO.ox+2); SX=(CW-2*PADX)/maxX; GS=(BASE-TOP)/Math.max(GEO.ox,16);
+  }
+  rebuild();
+  function sx(x){return PADX + x*SX;}
+  function ly(y){return BASE - y*SX;}            // loops: equal aspect (honest shapes)
+  function gy(gap){return BASE - gap*GS;}        // gauge: gap -> height
+  function C(x,y){return [sx(x),ly(y)];}
+
+  function loopD(L,color,dash){ctx.beginPath();ctx.setLineDash(dash||[]);
+    for(var i=0;i<L.segs.length;i++){var g=L.segs[i];var a=C(g.p[0],g.p[1]),b=C(g.q[0],g.q[1]);
+      if(i===0)ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
+  function lineC(a,b,color,w,dash){ctx.beginPath();ctx.setLineDash(dash||[]);
+    ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);}
+  function dot(px,py,r,color,fill){ctx.beginPath();ctx.arc(px,py,r,0,7);
+    if(fill===false){ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();}else{ctx.fillStyle=color;ctx.fill();}}
+  function maskBox(m,color){var a=C(m[0],m[3]),b=C(m[2],m[1]);
+    ctx.fillStyle='rgba(127,119,221,0.10)';ctx.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+    ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);ctx.setLineDash([]);}
+
+  function drawFlash(cx,cy,dir,a){            // a temporary in/out double-arrow as a catch lands
+    var off=26, len=13, head=4, ax=cx+off, col=(dir==='approaching')?APPR:RECE;
+    ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,a)); ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2;
+    function ar(x1,x2){ ctx.beginPath(); ctx.moveTo(x1,cy); ctx.lineTo(x2,cy); ctx.stroke();
+      var d=(x2>x1)?1:-1; ctx.beginPath(); ctx.moveTo(x2,cy); ctx.lineTo(x2-d*head,cy-head);
+      ctx.lineTo(x2-d*head,cy+head); ctx.closePath(); ctx.fill(); }
+    if(dir==='approaching'){ ar(ax-len,ax-2); ar(ax+len,ax+2); }   // inside: → ←
+    else { ar(ax-2,ax-len); ar(ax+2,ax+len); }                      // outside: ← →
+    ctx.restore();
+  }
+
+  var run=null;        // last run: {origin2,midpoint,laps,beat,points:[{lap,source,gap,direction}]}
+  var t=0, playing=true, speed=2.5, last=0, UPS=10;
+  var flashes=[], lastLap=0, clk=0, FLASH_MS=700, R_APP=4, R_REC=6;
+  function curMask(){return ['m0','m1','m2','m3'].map(function(id){return parseFloat(document.getElementById(id).value);});}
+
+  function frame(now){
+    if(!last)last=now; var dt=(now-last)/1000; last=now;
+    var animLaps = run? run.laps : Math.round(Dd/Math.abs(Dd-T));
+    if(playing){ t+=speed*UPS*dt; clk+=dt*1000; }   // clk = playing-time ms (freezes flashes on pause)
+    if(t > animLaps*T) t=0;                       // loop one run (dots re-accumulate)
+    ctx.clearRect(0,0,CW,CH);
+
+    // baseline + the midpoint gauge axis
+    var mid = run? run.midpoint : GEO.ox/2;
+    lineC([sx(0),BASE],[sx(GEO.ox),BASE],MUTE,1,[]);
+    var gxp=sx(mid);
+    lineC([gxp,BASE],[gxp,TOP],'rgba(154,143,128,0.5)',1,[3,4]);
+    ctx.fillStyle=MUTE; ctx.font='10px sans-serif';
+    [10,20].forEach(function(gv){ if(gv<=GEO.ox){ var yy=gy(gv);
+      lineC([gxp-4,yy],[gxp+4,yy],MUTE,1,[]); ctx.fillText(gv, gxp+7, yy+3); }});
+    ctx.fillText('gap', gxp-9, TOP-6);
+
+    // both masks + both loops
+    var m=curMask(), m2=[GEO.ox-m[2],m[1],GEO.ox-m[0],m[3]];
+    maskBox(m,PURP); maskBox(m2,PURP);
+    loopD(LA1,TEAL,[]); loopD(LB1,GOLDB,[7,5]);
+    loopD(LA2,TEAL,[]); loopD(LB2,GOLDB,[7,5]);
+
+    // moving points (lockstep on absolute time t)
+    var pA1=ptAt(LA1,t%T), pB1=ptAt(LB1,t%Dd), pA2=ptAt(LA2,t%T), pB2=ptAt(LB2,t%Dd);
+    var ca1=C(pA1[0],pA1[1]), cb1=C(pB1[0],pB1[1]), ca2=C(pA2[0],pA2[1]), cb2=C(pB2[0],pB2[1]);
+    lineC(cb1,cb2,MUTE,1,[2,3]);                   // the live gap (B1 — B2)
+    dot(ca1[0],ca1[1],4.5,TEAL); dot(cb1[0],cb1[1],4.5,GOLDB);
+    dot(ca2[0],ca2[1],4.5,TEAL); dot(cb2[0],cb2[1],4.5,GOLDB);
+    ctx.fillStyle=MUTE; ctx.font='11px sans-serif';
+    ctx.fillText('A1',ca1[0]-14,ca1[1]); ctx.fillText('B1',cb1[0]+5,cb1[1]-4);
+    ctx.fillText('A2',ca2[0]+6,ca2[1]); ctx.fillText('B2',cb2[0]-18,cb2[1]-4);
+
+    // the live gap, ticked on the gauge
+    var curGap=pB2[0]-pB1[0];
+    lineC([gxp-6,gy(curGap)],[gxp+6,gy(curGap)],'rgba(232,226,214,0.45)',1.5,[]);
+    document.getElementById('curgap').textContent=curGap.toFixed(2);
+
+    // --- catches accumulated to the current lap ----------------------------------------------
+    var lap=Math.floor(t/T), nlit=0;
+    if(lap < lastLap){ flashes=[]; lastLap=0; }            // animation looped -> clear flashes
+    if(run){
+      run.points.forEach(function(p){ if(p.source==='slip1' && p.lap>lastLap && p.lap<=lap){
+        flashes.push({gap:p.gap, dir:p.direction, born:clk}); }});   // flash as each catch lands
+      var plot=function(dir,r){ run.points.forEach(function(p){ if(p.lap<=lap && p.direction===dir){
+        dot(gxp, gy(p.gap), r, (dir==='approaching')?APPR:RECE, p.source!=='slip2'); }}); };
+      plot('receding', R_REC); plot('approaching', R_APP);  // receding under (larger), approaching on top
+      nlit = run.points.filter(function(p){return p.lap<=lap && p.source==='slip1';}).length;
+    }
+    lastLap=lap;
+    flashes = flashes.filter(function(f){ return (clk-f.born) < FLASH_MS; });   // fading; frozen when paused
+    flashes.forEach(function(f){ drawFlash(gxp, gy(f.gap), f.dir, 1-(clk-f.born)/FLASH_MS); });
+    document.getElementById('laps').textContent=lap;
+    document.getElementById('ncatch').textContent=nlit;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?'pause':'play';};
+  document.getElementById('spd').oninput=function(){speed=parseFloat(this.value);document.getElementById('spdt').textContent=this.value+'×';};
+
+  function applyRun(o){ run={origin2:o.origin2, midpoint:o.midpoint, laps:o.laps, beat:o.beat, points:o.gap_points};
+    GEO={ox:o.origin2[0], oy:o.origin2[1]}; rebuild(); t=0; }
+
+  var runBtn=document.getElementById('run'), runout=document.getElementById('runout');
+  runBtn.onclick=function(){
+    var body={origin2:[parseFloat(document.getElementById('ox').value),parseFloat(document.getElementById('oy').value)],
+              mask:curMask(), yellow:document.getElementById('yellow').value};
+    var lp=document.getElementById('runlaps').value; if(lp!=='') body.laps=parseInt(lp,10);
+    runBtn.disabled=true; runout.textContent='running…';
+    fetch('/double-slip/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(!res.ok){ runout.textContent='error: '+(res.j.detail||res.j.error||'failed'); }
+        else { var o=res.j.run; applyRun(o);
+          runout.innerHTML='recorded seq '+res.j.seq+' — origin&#8322; '+o.origin2.join(',')+
+            ', slip='+o.slip+', S1 '+o.s1_catches+' / S2 '+o.s2_catches+' catches, gap '+o.gap_min+'–'+o.gap_max+
+            ' (<b>'+o.approaching+' approaching</b>, '+o.receding+' receding).';
+          load(); }
+      })
+      .catch(function(){ runout.textContent='backend unavailable'; })
+      .then(function(){ runBtn.disabled=false; });
+  };
+
+  function load(){
+    fetch('/double-slip/data').then(function(r){return r.json();}).then(function(d){
+      document.getElementById('count').textContent=(d.filled||0)+' run(s).';
+      var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+      var runs=(d.runs||[]);
+      runs.slice().reverse().forEach(function(r){
+        var tr=document.createElement('tr');
+        function td(v,cls){var c=document.createElement('td'); if(cls)c.className=cls; c.textContent=(v==null?'—':v); tr.appendChild(c);}
+        td(r.seq); td(r.origin2,'l'); td(r.mask,'l'); td(r.laps); td(r.slip);
+        td(r.s1_catches); td(r.s2_catches); td(r.approaching); td(r.receding); td(r.gap_min); td(r.gap_max);
+        tb.appendChild(tr);
+      });
+      if(!run && runs.length){ var last=runs[runs.length-1];
+        if(last.gap_points){ try{ applyRun({origin2:last.origin2.split(',').map(parseFloat),
+          midpoint:parseFloat(last.midpoint), laps:last.laps, beat:parseFloat(last.beat),
+          gap_points:JSON.parse(last.gap_points)}); }catch(e){} } }
+    }).catch(function(){});
+  }
+  // --- origin2 sweep · the differential ----------------------------------------------------------
+  var swcv=document.getElementById('sw'), swx=swcv.getContext('2d'); swx.scale(2,2);
+  var SWW=760, SWH=330, sPL=46, sPR=16, sPT=16, sPB=26, swRec=[];
+  function swDraw(d, fine){
+    var P=d.points||[]; if(!P.length) return;
+    var xs=P.map(function(p){return p.origin2;}), x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+    var ylo, yhi;
+    if(fine){ var gm=P.map(function(p){return p.gap_max;}); ylo=Math.min.apply(null,gm); yhi=Math.max.apply(null,gm); }
+    else { ylo=Math.min(0,Math.min.apply(null,P.map(function(p){return p.gap_min;})));
+           yhi=Math.max(21.5,Math.max.apply(null,P.map(function(p){return p.gap_max;}))); }
+    var pd=(yhi-ylo)*0.12||0.001; ylo-=pd; yhi+=pd;
+    function SX(x){return sPL+(x-x0)/((x1-x0)||1)*(SWW-sPL-sPR);}
+    function SY(y){return SWH-sPB-(y-ylo)/((yhi-ylo)||1)*(SWH-sPT-sPB);}
+    swx.clearRect(0,0,SWW,SWH); swx.font='10px sans-serif';
+    [21,42,84].forEach(function(g){ if(g>=ylo&&g<=yhi){ var y=SY(g);
+      swx.strokeStyle='rgba(127,119,221,.7)'; swx.setLineDash([4,3]); swx.beginPath(); swx.moveTo(sPL,y); swx.lineTo(SWW-sPR,y); swx.stroke(); swx.setLineDash([]);
+      swx.fillStyle='#7F77DD'; swx.fillText(g+' · NodeMatrix', SWW-sPR-92, y-3); }});
+    if(0>=ylo&&0<=yhi){ var yz=SY(0); swx.strokeStyle='rgba(232,226,214,.55)'; swx.lineWidth=1.4; swx.beginPath(); swx.moveTo(sPL,yz); swx.lineTo(SWW-sPR,yz); swx.stroke(); swx.fillStyle='#e8e2d6'; swx.fillText('gap 0 · crossing', sPL+2, yz-3); }
+    if(!fine && d.crossing_hi>=x0 && d.crossing_lo<=x1){ var a=SX(Math.max(d.crossing_lo,x0)), b=SX(Math.min(d.crossing_hi,x1));
+      swx.fillStyle='rgba(232,226,214,.07)'; swx.fillRect(a,sPT,Math.max(1.5,b-a),SWH-sPT-sPB); }
+    if(fine){ swx.strokeStyle='#6ee7b7'; swx.lineWidth=1.7; swx.beginPath();
+      P.forEach(function(p,i){ var x=SX(p.origin2), y=SY(p.gap_max); if(i) swx.lineTo(x,y); else swx.moveTo(x,y); }); swx.stroke();
+    } else { var w=Math.max(1,(SWW-sPL-sPR)/P.length*0.95);
+      P.forEach(function(p){ var x=SX(p.origin2); swx.strokeStyle=p.gap_min>=0?'#6ee7b7':(p.gap_max<=0?'#f0997b':'#c8a96a'); swx.lineWidth=w;
+        swx.beginPath(); swx.moveTo(x,SY(p.gap_max)); swx.lineTo(x,SY(p.gap_min)+0.5); swx.stroke(); }); }
+    swRec.forEach(function(r){ if(r.x>=x0&&r.x<=x1){ var x=SX(r.x); swx.fillStyle='#c8a96a';
+      swx.beginPath(); swx.arc(x,SY(r.gmax),2.4,0,7); swx.fill(); if(!fine){ swx.beginPath(); swx.arc(x,SY(r.gmin),2.4,0,7); swx.fill(); } }});
+    swx.fillStyle='#9a8f80';
+    swx.fillText('origin₂ '+x0.toFixed(fine?4:0)+' → '+x1.toFixed(fine?4:0)+(fine?' · gap_max (zoom)':''), sPL, SWH-4);
+    swx.save(); swx.translate(11,sPT+34); swx.rotate(-Math.PI/2); swx.fillText('gap',0,0); swx.restore();
+  }
+  function swRun(fine){
+    var dp=parseInt(document.getElementById('swdp').value,10); if(isNaN(dp)||dp<0) dp=4;
+    var mask=['m0','m1','m2','m3'].map(function(id){return parseFloat(document.getElementById(id).value);});
+    var body = fine ? {x_start:25.5107,x_end:25.5117,steps:220,readout:dp,mask:mask,laps:21}
+                    : {x_start:0,x_end:26,steps:170,readout:dp,mask:mask,laps:21};
+    document.getElementById('swout').textContent='sweeping…';
+    Promise.all([
+      fetch('/double-slip/sweep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}),
+      fetch('/double-slip/data').then(function(r){return r.json();}).catch(function(){return {runs:[]};})
+    ]).then(function(res){ var d=res[0];
+      swRec=(((res[1]||{}).runs)||[]).map(function(r){return {x:parseFloat((r.origin2||'').split(',')[0]), gmin:parseFloat(r.gap_min), gmax:parseFloat(r.gap_max)};}).filter(function(r){return !isNaN(r.x)&&!isNaN(r.gmax);});
+      if(d&&d.points){ swDraw(d,fine);
+        document.getElementById('swout').innerHTML = fine
+          ? 'the readout <b>staircase</b> (floor 10<sup>&minus;'+dp+'</sup>) — sub-quantum origin₂ changes don’t register; gap_max lands on <b>21</b> near origin₂ 25.511.'
+          : 'gap = origin₂ &minus; 2&middot;x<sub>B1</sub> · crosses 0 over ['+d.crossing_lo+', '+d.crossing_hi+'] · catches <b>'+d.catches+'</b> invariant.';
+      } else document.getElementById('swout').textContent='error'; })
+      .catch(function(){ document.getElementById('swout').textContent='backend unavailable'; });
+  }
+  document.getElementById('swmacro').onclick=function(){ swRun(false); };
+  document.getElementById('swfine').onclick=function(){ swRun(true); };
+  document.getElementById('swout').textContent='sweep origin₂ to see the differential.';
+
+  load();
+})();
+</script>
+</body>
+</html>

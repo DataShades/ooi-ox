@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OOI Atlas · OOI</title>
+<link rel="stylesheet" href="/shared/ooi.css">
+<style>
+  :root { --bg:#1a1410; --panel:#241c16; --edge:#3a2e24; --ink:#e8dcc8; --dim:#988b7e;
+          --amber:#fde68a; --teal:#5dcaa5; --purple:#b3a4f0; --coral:#f0997b; --gray:#b4b2a9; --green:#86efac; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.6 -apple-system,Segoe UI,Roboto,sans-serif; padding:24px 16px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:21px; color:var(--amber); margin:0 0 2px; font-weight:600; }
+  .sub { color:var(--dim); font-size:12px; margin:0 0 4px; }
+  .phase { color:#7a6f60; font-size:11px; margin:0 0 20px; }
+  .phase #live-status { color:var(--green); }
+  .phase #live-status.off { color:#7a6f60; }
+  .depth { color:var(--dim); font-size:11px; text-align:right; margin:0 0 6px; letter-spacing:.04em; }
+  .idea { border:1px dashed var(--edge); border-radius:14px; padding:16px 16px 18px; background:rgba(255,255,255,.012); }
+  .idea-head { color:var(--amber); font-size:15px; font-weight:600; }
+  .idea-sub { color:var(--dim); font-size:12px; margin:2px 0 14px; }
+  .idea-sub b, .initiative-sub b { color:var(--ink); font-weight:500; }
+  .initiative { display:flex; gap:14px; align-items:center; background:rgba(253,230,138,.05);
+                border:1px solid var(--edge); border-radius:10px; padding:12px 14px; margin:0 0 16px; }
+  .initiative svg { flex:0 0 auto; }
+  .initiative-head { color:var(--amber); font-size:13px; font-weight:600; }
+  .initiative-sub { color:var(--dim); font-size:12px; margin:2px 0 5px; line-height:1.5; }
+  .initiative-link { font-size:12px; color:var(--ink); }
+  .self-ref { margin-top:12px; background:rgba(110,231,183,.05); border:1px solid var(--edge);
+              border-left:2px solid var(--green); border-radius:8px; padding:10px 12px; }
+  .self-ref-head { color:var(--green); font-size:11px; font-weight:600; letter-spacing:.04em;
+                   text-transform:uppercase; margin-bottom:4px; }
+  .self-ref-body { color:var(--dim); font-size:12px; line-height:1.55; }
+  .self-ref-body b { color:var(--ink); font-weight:600; }
+  .pillars { display:flex; gap:12px; flex-wrap:wrap; }
+  .pillar { flex:1 1 220px; background:var(--panel); border:1px solid var(--edge);
+            border-top:2px solid var(--edge); border-radius:10px; padding:12px 14px; }
+  .pillar.cx { border-top-color:var(--teal); }
+  .pillar.ox { border-top-color:var(--purple); }
+  .pillar.sx { border-top-color:var(--coral); }
+  .pillar h2 { font-size:13px; margin:0; font-weight:600; }
+  .pillar.cx h2 { color:var(--teal); }
+  .pillar.ox h2 { color:var(--purple); }
+  .pillar.sx h2 { color:var(--coral); }
+  .dyn { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.06em; margin:1px 0 9px; }
+  .state { font-size:12px; margin:5px 0; color:var(--ink); }
+  .state .lab { color:#6b5d4f; font-size:10px; text-transform:uppercase; letter-spacing:.05em; margin-right:5px; }
+  .built .lab { color:var(--green); }
+  .planned { color:var(--dim); }
+  .live { font-size:11px; color:var(--green); margin-top:9px; border-top:1px solid var(--edge); padding-top:7px; letter-spacing:.02em; }
+  .live.off { color:#6b5d4f; }
+  .arrows { text-align:center; color:#5a5048; font-size:11px; margin:10px 0 8px; letter-spacing:.3em; }
+  .foundation { background:rgba(180,178,169,.07); border:1px solid var(--edge); border-radius:10px;
+                padding:12px 14px; margin-top:2px; }
+  .foundation h2 { font-size:13px; color:var(--gray); margin:0; font-weight:600; }
+  .foundation .fsub { color:var(--dim); font-size:12px; margin-top:3px; }
+  .explainer-callout { margin-top:9px; background:rgba(253,230,138,.07); border:1px solid var(--edge);
+                       border-left:2px solid var(--amber); border-radius:8px; padding:9px 12px;
+                       font-size:12px; color:var(--ink); line-height:1.6; }
+  .explainer-callout b { color:var(--amber); }
+  .foundation a { color:var(--amber); text-decoration:none; border-bottom:1px solid rgba(253,230,138,.35); }
+  #live-root { color:var(--green); }
+  .onto-toggle { background:none; border:1px solid var(--edge); color:var(--amber); border-radius:6px;
+                 padding:4px 10px; cursor:pointer; font-size:11px; margin-top:10px; }
+  .onto-toggle:hover { border-color:var(--amber); }
+  .onto-frame { width:100%; height:430px; border:1px solid var(--edge); border-radius:8px; margin-top:10px; background:#15100c; }
+  .onto-frame[hidden] { display:none; }
+  h3 { font-size:13px; color:var(--amber); margin:26px 0 8px; font-weight:600; }
+  table.map { width:100%; border-collapse:collapse; font-size:12px; }
+  table.map th,table.map td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--edge); vertical-align:top; }
+  table.map th { color:var(--dim); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  td.layer { color:var(--ink); white-space:nowrap; }
+  code { color:var(--amber); font-family:ui-monospace,monospace; font-size:11px; }
+  .doc-link { cursor:pointer; border-bottom:1px dotted rgba(253,230,138,.45); }
+  .doc-link:hover { color:#fff; border-bottom-color:var(--amber); }
+  .note { color:var(--dim); font-size:11.5px; margin-top:22px; border-top:1px solid var(--edge); padding-top:12px; }
+  .note b { color:var(--ink); font-weight:600; }
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.62); display:flex; align-items:flex-start;
+             justify-content:center; padding:40px 16px; overflow:auto; z-index:50; }
+  .overlay[hidden] { display:none; }
+  .doc-modal { background:var(--panel); border:1px solid var(--edge); border-radius:12px; max-width:820px;
+               width:100%; max-height:86vh; display:flex; flex-direction:column; }
+  .doc-bar { display:flex; justify-content:space-between; align-items:center; padding:11px 16px;
+             border-bottom:1px solid var(--edge); }
+  #doc-title { color:var(--amber); font-size:12px; font-family:ui-monospace,monospace; }
+  #doc-close { background:none; border:none; color:var(--dim); font-size:18px; cursor:pointer; line-height:1; }
+  #doc-close:hover { color:var(--ink); }
+  .doc-body { padding:14px 22px 24px; overflow:auto; }
+  .doc-body h1 { font-size:18px; color:var(--amber); }
+  .doc-body h2 { font-size:15px; color:var(--amber); }
+  .doc-body h3 { font-size:13px; color:var(--ink); }
+  .doc-body p,.doc-body li { font-size:13px; line-height:1.6; }
+  .doc-body code { color:var(--amber); background:rgba(253,230,138,.08); padding:1px 4px; border-radius:3px; }
+  .doc-body pre { background:#15100c; border:1px solid var(--edge); border-radius:6px; padding:10px; overflow:auto; }
+  .doc-body pre code { background:none; color:var(--ink); }
+  .doc-body table { width:100%; border-collapse:collapse; margin:10px 0; font-size:12px; }
+  .doc-body th,.doc-body td { border:1px solid var(--edge); padding:5px 8px; text-align:left; }
+  .doc-body a { color:var(--amber); }
+  .doc-body img.doc-img { max-width:100%; display:block; margin:12px auto; border-radius:6px; background:#fff; padding:5px; }
+  .doc-body blockquote { border-left:2px solid var(--edge); margin:8px 0; padding:2px 12px; color:var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The OOI Atlas</h1>
+  <p class="sub">Three depths of one system — the Idea Model encapsulates the three logical models (CX / OX / SX), built upon the LDD Complex Theory. Click any <span class="doc-link">doc</span> to read it in place.</p>
+  <p class="phase">Phase 2 · <span id="live-status">connecting to this node…</span> — the as-built state below is read live from this node's registries; the diagram presents the codebase's own docs. The contextual coherence codemap (Phase 3) follows.</p>
+
+  <p class="depth">depth · [EXO] surface → [ENDO] core ↓</p>
+  <div class="idea">
+    <div class="idea-head">Idea Model — co-constructive optimization → mutually assured collaboration</div>
+    <div class="idea-sub">the OOI is established and maintained by the <b>initiative of its participants</b> — who declare objectives and gain an observer to maintain their effectual agreements. The [EXO] membrane encapsulates the three pillars. The substrate of the Idea Model is <b>participation = effect</b>: the pillars render the act <b>observable</b> (OX — the witness), <b>communicable</b> (SX — the accord; CX — the code claim), and the participant's act itself is the <b>E</b> — the three <b>orient honestly on the zero of the conjecture</b> and, in that zero-calibrated accord, provide the <b>co-constructive '1' of the entire OOI</b>: made effectual so participants can form up and orient themselves in co-constructive optimization. <span class="doc-link" data-doc="ooi_network/docs/linked-digital-dynamics.md">the formal statement →</span></div>
+
+    <div class="initiative">
+      <svg viewBox="0 0 84 84" width="70" height="70" role="img" aria-label="QR — the act of participation">
+        <rect width="84" height="84" rx="6" fill="#15100c" stroke="var(--edge)"/>
+        <g fill="none" stroke="var(--amber)" stroke-width="3">
+          <rect x="10" y="10" width="18" height="18" rx="2"/>
+          <rect x="56" y="10" width="18" height="18" rx="2"/>
+          <rect x="10" y="56" width="18" height="18" rx="2"/>
+        </g>
+        <g fill="var(--amber)">
+          <rect x="15" y="15" width="8" height="8"/><rect x="61" y="15" width="8" height="8"/><rect x="15" y="61" width="8" height="8"/>
+        </g>
+        <g fill="var(--ink)">
+          <rect x="40" y="12" width="5" height="5"/><rect x="48" y="20" width="5" height="5"/><rect x="40" y="28" width="5" height="5"/>
+          <rect x="34" y="40" width="5" height="5"/><rect x="44" y="44" width="5" height="5"/><rect x="56" y="40" width="5" height="5"/>
+          <rect x="64" y="48" width="5" height="5"/><rect x="40" y="56" width="5" height="5"/><rect x="52" y="60" width="5" height="5"/>
+          <rect x="62" y="64" width="5" height="5"/><rect x="12" y="40" width="5" height="5"/><rect x="20" y="48" width="5" height="5"/>
+        </g>
+      </svg>
+      <div>
+        <div class="initiative-head">the causal initiative</div>
+        <div class="initiative-sub">the [EXO] holographic boundary of the public infrastructure awaits only the <b>act of participation</b> — a participant scans, declares an objective, and the observer maintains the effectual agreement.</div>
+        <div class="initiative-link">the participant client: <span class="doc-link" data-doc="ooi_oaooa/DESIGN.md">OaOooa →</span></div>
+        <div class="state built"><span class="lab">built</span>the conformance-matched core (29/29) · the Expo app · the node <b>anchors on-device</b> (present → attest → confirm)</div>
+        <div class="state planned"><span class="lab">planned</span>the causal-todo (self-agreement dynamics) · client plugins · P2P</div>
+        <div class="self-ref">
+          <div class="self-ref-head">for personal use — a private, self-referential node</div>
+          <div class="self-ref-body">a <b>self</b> of three projections: <b>ideal</b> (the agreement terms you set — an a-priori that <i>confines</i> what's possible), <b>aught</b> (the slips, habits &amp; interventions between intent and reality), and <b>actual</b> (your witnessed record of fitness). <b>Private &amp; anonymous by default</b> — the node is only <i>physics-verified</i> against the root; running your own todos needs no shared memory. Becoming <b>observable / communicable</b> to other nodes (a domicile · tribe · community) is <b>opt-in</b> — accepting that responsibility is what unlocks the OOI's social physics (reciprocity, social contracts). <span class="doc-link" data-doc="ooi_network/docs/oaooa-self-agreement-design.md">self-agreement dynamics →</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar cx">
+        <h2>CX — Code Experience</h2>
+        <div class="dyn">compute</div>
+        <div class="state built"><span class="lab">built</span>code anchor · CX experiment · confinement · release ceremony</div>
+        <div class="state planned"><span class="lab">planned</span>the grant × verification × RACI wiring</div>
+        <div class="live" id="live-cx">grounding…</div>
+      </div>
+      <div class="pillar ox">
+        <h2>OX — Observer Experience</h2>
+        <div class="dyn">network + storage</div>
+        <div class="state built"><span class="lab">built</span>the live node · federation root handshake · CKAN export</div>
+        <div class="state planned"><span class="lab">planned</span>the federation peer mesh · node-to-node transport</div>
+        <div class="live" id="live-ox">grounding…</div>
+      </div>
+      <div class="pillar sx">
+        <h2>SX — Social Experience</h2>
+        <div class="dyn">governance</div>
+        <div class="state built"><span class="lab">built</span>the accord registry (2/7/36) · the three orientations · the understanding experiments (sxexp-)</div>
+        <div class="state planned"><span class="lab">planned</span>H_intent at publish · the node join · the accord (1 locks 2)</div>
+        <div class="live off">live on dev.opendata.ly (LM-2 BUILD 1; the node mode ox|sx)</div>
+      </div>
+    </div>
+
+    <div class="arrows">↓ built upon ↓</div>
+
+    <div class="foundation">
+      <h2>Complex Theory — Linked Digital Dynamics (LDD)</h2>
+      <div class="explainer-callout"><b>Start here — the plain-words explainer:</b>
+        <a href="/explainer">The Universe That Refused to Close</a> — why these experiments exist
+        for participants (<i>it&rsquo;s bicycle science, not rocket science</i>), the
+        seal-before-run method, what was found, what was honestly killed, and the external record
+        that closes it. The whole Complex Theory with no equations required — then everything
+        below is the machinery behind it.</div>
+      <div class="fsub" style="margin-top:8px"><b>De Costa's Conjecture: reality is 1, and 1 = O + C + E</b> (Observable + Communicable + Effectual), applied through the <b>synthetic agreement</b> — the conjecture parametrised per experiment, over the digital ontology, by the causal apparatus. State 0 is the conjecture <i>confined</i> (1 = (0,0,0)); the stress of bifurcation releases the cascade (E = 1, −1, 3, −5, 11, … = signed Jacobsthal) which <i>derives</i> the frozen geometry and, from it, every recorded constant — the comb period <code>P = D/(D−T)</code>, the fundamental <code>137 = ⌈1+3P⌉</code>, the floor <code>815/7 = 18D/(7(D−T))</code>, the residual <code>E∞ = 144/815</code>, closing the 0–11 pro-causal run at <code>±1</code>. <span class="doc-link" data-doc="ooi_network/docs/linked-digital-dynamics.md">read the formal statement →</span> · <b>the theory is COMPLETE in the two characteristics the Idea Model requires</b> — the crypto core's refutable grounding (the 8×21 two-digit counting numbers; the '1' matrix confining 2 events) and participation dynamics canonically defined: <span class="doc-link" data-doc="ooi_network/docs/complex-theory-completion.md">read the completion statement →</span></div>
+      <div class="fsub" style="margin-top:8px"><b>the series of ten</b> — observable (live) and communicable (docs), grounded to this Atlas: <span class="doc-link" data-doc="ooi_network/docs/oxexp-slip-design.md">the slip</span> (<a href="/slip">/slip</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-double-slip-design.md">the double slip</span> (<a href="/double-slip">/double-slip</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-quad-slip-design.md">the quad slip</span> (<a href="/quad-slip">/quad-slip</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-hinge-design.md">the hinge</span> (<a href="/hinge">/hinge</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-double-hinge-design.md">the double hinge</span> (<a href="/double-hinge">/double-hinge</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-quad-hinge-design.md">the quad hinge</span> (<a href="/quad-hinge">/quad-hinge</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-xor-design.md">the XOR gate</span> (<a href="/xor">/xor</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-xor-mirror-design.md">the XOR mirror</span> (<a href="/xor-mirror">/xor-mirror</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-channel-design.md">the being channel</span> (<a href="/channel">/channel</a>) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-coco-design.md">co-constructive optimism</span> (<a href="/coco">/coco</a>)<span id="live-root"></span> — and the sealed follow-on campaigns — <b>&lsquo;applied&rsquo; Linked Digital Dynamics</b>, the a-priori states considered through the course of experimentation, applying the particular format of the synthetic agreements conjectured to exist in time, space or the further modalities described by <i>being, knowing and computing</i>: <span class="doc-link" data-doc="ooi_network/docs/oxexp-walls-design.md">the Wall Ladder</span> (<a href="/walls">/walls</a> — the walls, the triads, the officers, the specificity control; externally anchored) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-unco-design.md">The Difference 1 Makes</span> (<a href="/unco">/unco</a> — the big-bang fabric, the ejection campaign, the triangulation) · <span class="doc-link" data-doc="ooi_network/docs/oxexp-horizon-design.md">The Horizon Hypothesis</span> (<a href="/horizon">/horizon</a> — the relativistic engine&rsquo;s first dedicated instrument: seven sealed campaigns over being/knowing/computing, the mathematician, the inverted origin, the diode closed, the resolution; externally anchored)</div>
+      <div class="fsub" style="margin-top:8px">the arc: <b>1–3</b> build the instrument (the 'is') · <b>4–6</b> build the epistemics (actors, folds, assurance) · <b>7–8</b> close the interior (the gate, the mirror, the marked <b>E</b>) · <b>9–10</b> read it as channel &amp; thermodynamics (capacity, cooling, the derivation of the constants from the conjecture) — then the follow-on campaigns apply the dynamics as a-priori states: the walls (space), the big-bang fabric (time), and the horizon (being · knowing · computing)</div>
+      <button class="onto-toggle" id="onto-toggle" aria-expanded="false">show the onto-epistemic charts ↓</button>
+      <iframe class="onto-frame" id="onto-frame" title="onto-epistemic charts" hidden></iframe>
+    </div>
+  </div>
+
+  <h3>What each layer presents</h3>
+  <table class="map">
+    <thead><tr><th>Layer</th><th>Presents (click to read)</th></tr></thead>
+    <tbody>
+      <tr><td class="layer">Idea Model</td><td><code class="doc-link" data-doc="README.md">README.md</code> · <code class="doc-link" data-doc="ooi_network/docs/triad-participation-review.md">triad-participation-review.md</code> (<b>the review &amp; the forward plan</b> — the LM campaigns: OaOooa C2 → SX1 → the RACI wiring) · <code class="doc-link" data-doc="ooi_network/docs/grants-verification-raci-design.md">grants-verification-raci-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/roadmap-alpha-to-beta.md">roadmap-alpha-to-beta.md</code></td></tr>
+      <tr><td class="layer">CX</td><td><code class="doc-link" data-doc="ooi_network/docs/cx-experiment-design.md">cx-experiment-design.md</code> · <code class="doc-link" data-doc="ooi_network/experiments/oxexp-cx/README.md">oxexp-cx/README.md</code> · <code class="doc-link" data-doc="ooi_network/deploy/code-anchor-infrastructure.md">code-anchor-infrastructure.md</code> · <code class="doc-link" data-doc="ooi_network/docs/alpha-12-13-public-edition-design.md">alpha-12-13-public-edition-design.md</code> (<b>the public edition</b> — Alpha 12: the code goes clear to github.com/starl3n, the accountability stays sealed; the SX matters diode 'good for contribution'; Alpha 13: the witnessed intent — the covering statement of intent on the code act)</td></tr>
+      <tr><td class="layer">OX</td><td><code class="doc-link" data-doc="ooi_network/README.md">ooi_network/README.md</code> · <code class="doc-link" data-doc="ooi_network/docs/federation-root-handshake-design.md">federation-root-handshake-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/federation-clustering-design.md">federation-clustering-design.md</code></td></tr>
+      <tr><td class="layer">SX</td><td><code>ooi_social/</code> · <code class="doc-link" data-doc="ooi_network/docs/ooi-social-sx-design.md">ooi-social-sx-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/sx-prior-art-and-port-design.md">sx-prior-art-and-port-design.md</code> (<b>LM-2</b> — the opendata.ly prior art recognized; the dev.opendata.ly port + the trust-network node join) · <code class="doc-link" data-doc="ooi_network/docs/sx-understanding-experiments-design.md">sx-understanding-experiments-design.md</code> (<b>the SX understanding experiments</b> — <code>sxexp-</code>: the explanation on trial, never the visitor; E-only deliberate acts; Experiment #1: the Curious Skeptic at <code>/sx/explainer</code>) · <code class="doc-link" data-doc="ooi_network/docs/causal-actor-iam-design.md">causal-actor-iam-design.md</code></td></tr>
+      <tr><td class="layer">Complex Theory</td><td><b><a href="/explainer">/explainer — The Universe That Refused to Close</a></b> (the plain-words account: <i>bicycle science, not rocket science</i> — start here) · <code class="doc-link" data-doc="ooi_network/docs/linked-digital-dynamics.md">linked-digital-dynamics.md</code> (the formal statement) · <code class="doc-link" data-doc="ooi_network/docs/complex-theory-completion.md">complex-theory-completion.md</code> (<b>the completion statement</b> — the two characteristics) · <code class="doc-link" data-doc="ooi_network/docs/onto-epistemic-number.md">onto-epistemic-number.md</code> · <code class="doc-link" data-doc="ooi_network/docs/axiom-of-ontological-coherence.md">axiom-of-ontological-coherence.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-slip-design.md">oxexp-slip-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-double-slip-design.md">oxexp-double-slip-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-quad-slip-design.md">oxexp-quad-slip-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-hinge-design.md">oxexp-hinge-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-double-hinge-design.md">oxexp-double-hinge-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-quad-hinge-design.md">oxexp-quad-hinge-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-xor-design.md">oxexp-xor-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-xor-mirror-design.md">oxexp-xor-mirror-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-channel-design.md">oxexp-channel-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-coco-design.md">oxexp-coco-design.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oxexp-walls-design.md">oxexp-walls-design.md</code> (<a href="/walls">/walls</a> — externally anchored to <a href="https://mldata.opendata.ai/dataset/walls-exp_19be23b1">mldata</a>) · <code class="doc-link" data-doc="ooi_network/docs/oxexp-unco-design.md">oxexp-unco-design.md</code> (<a href="/unco">/unco</a> — the ejection campaign + the triangulation) · <code class="doc-link" data-doc="ooi_network/docs/oxexp-horizon-design.md">oxexp-horizon-design.md</code> (<a href="/horizon">/horizon</a> — seven sealed campaigns; externally anchored to <a href="https://mldata.opendata.ai/dataset/horizon-exp_6ec1e777">mldata</a>) · the live <a href="/onto">/onto</a> charts · the <a href="/slip">/slip</a>, <a href="/double-slip">/double-slip</a>, <a href="/quad-slip">/quad-slip</a>, <a href="/hinge">/hinge</a>, <a href="/double-hinge">/double-hinge</a>, <a href="/quad-hinge">/quad-hinge</a>, <a href="/xor">/xor</a>, <a href="/xor-mirror">/xor-mirror</a>, <a href="/channel">/channel</a> &amp; <a href="/coco">/coco</a> experiments — <b>the series of ten</b> · the <b>Holographic Relativity series</b>: <code class="doc-link" data-doc="ooi_network/docs/oxexp-holographic-relativity-design.md">I &amp; II</code> (live: <a href="/relativity">/relativity</a>) · <code class="doc-link" data-doc="ooi_network/docs/oxexp-holographic-relativity-3-design.md">III — the Rule Space</code> (live: <a href="/rule-space">/rule-space</a> — the 256 agreements; the 110 family {110, 124, <b>137</b>, 193} measured at the top of the band)</td></tr>
+      <tr><td class="layer">Participant · OaOooa</td><td><code class="doc-link" data-doc="ooi_oaooa/DESIGN.md">ooi_oaooa/DESIGN.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oaooa-jurisdiction-sync-and-modules-design.md">oaooa-jurisdiction-sync-and-modules-design.md</code> (<b>LM-1</b> — the jurisdiction sync; modules as constructs) · <code class="doc-link" data-doc="ooi_network/docs/solid-domicile-fit-design.md">solid-domicile-fit-design.md</code> (<b>the Solid-pod domicile fit</b> — prospective; pod-holds × OOI-witnesses; the SolidPodKV custody spike) · <code class="doc-link" data-doc="ooi_network/docs/pareto-observatory-fit-design.md">pareto-observatory-fit-design.md</code> (<b>the Pareto observatory fit</b> — prospective; the record ranks × the persona acts; the bounded-lens spike, measured never asserted) · <code class="doc-link" data-doc="ooi_network/docs/oaooa-self-agreement-design.md">self-agreement-design.md</code> · <code class="doc-link" data-doc="ooi_oaooa/docs/status-and-follow-on.md">status-and-follow-on.md</code> · <code class="doc-link" data-doc="ooi_oaooa/TOOLCHAIN.md">TOOLCHAIN.md</code> · <code class="doc-link" data-doc="ooi_oaooa/core/README.md">core/README.md</code> · <code class="doc-link" data-doc="ooi_network/docs/oaooa-loop-and-scale-invariance.md">oaooa-loop-and-scale-invariance.md</code> · <code class="doc-link" data-doc="ooi_oaooa/README.md">ooi_oaooa/README.md</code></td></tr>
+    </tbody>
+  </table>
+
+  <p class="note"><b>This is Phase 2 — live registry grounding + docs-as-content.</b> The as-built figures are read from this node's registries (<code>/cx/registry</code>, <code>/experiments</code>, <code>/federation/nodes</code>), the docs render from the whitelisted <code>/atlas/doc</code> route, and the Theory core embeds the live <code>/onto</code> charts. Phase 3 goes deeper into a contextual codemap — how each emergent node's <b>computational</b>, <b>network</b>, and <b>memory</b> coherence fit.</p>
+</div>
+
+<div id="doc-overlay" class="overlay" hidden>
+  <div class="doc-modal">
+    <div class="doc-bar"><span id="doc-title"></span><button id="doc-close" aria-label="close">&#10005;</button></div>
+    <div id="doc-body" class="doc-body"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function fill(id, txt, off) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = txt;
+    el.classList.toggle('off', !!off);
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+
+  var cxP = getJSON('/cx/registry').then(function (cx) {
+    var p = (cx && cx.personas) || {};
+    var np = Object.keys(p).length;
+    var nc = Object.keys(p).reduce(function (a, k) { return a + (p[k] || 0); }, 0);
+    fill('live-cx', 'live · ' + plural(np, 'persona') + ' · ' + plural(nc, 'code claim'));
+    return true;
+  }).catch(function () { fill('live-cx', 'live data offline', true); return false; });
+
+  var oxP = Promise.all([getJSON('/experiments'), getJSON('/federation/nodes')]).then(function (r) {
+    var ne = Array.isArray(r[0]) ? r[0].length : 0;
+    var f = r[1] || {};
+    var s = 'live · ' + plural(ne, 'experiment') + ' · ' + plural(f.count || 0, 'federation node');
+    if (f.revoked) { s += ' · ' + f.revoked + ' bricked'; }
+    fill('live-ox', s);
+    if (f.root_id) { fill('live-root', '  ·  root ' + String(f.root_id).slice(0, 12)); }
+    return true;
+  }).catch(function () { fill('live-ox', 'live data offline', true); return false; });
+
+  Promise.all([cxP, oxP]).then(function (res) {
+    var any = res.indexOf(true) !== -1;
+    fill('live-status', any ? 'live · grounded on this node' : 'offline — showing the static map', !any);
+  });
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var docDir = '';
+  function isImg(u) { return /\.(png|jpe?g|gif|svg)(\?|#|$)/i.test(u); }
+  function asset(src) {
+    if (/^(https?:)?\/\//.test(src) || src.charAt(0) === '/') return src;     // external / absolute
+    var parts = (docDir + src).split('/'), out = [];                          // resolve against the doc's dir
+    parts.forEach(function (x) { if (x === '..') out.pop(); else if (x && x !== '.') out.push(x); });
+    return '/atlas/asset?path=' + encodeURIComponent(out.join('/'));
+  }
+  function img(alt, src) { return '<img class="doc-img" alt="' + alt + '" src="' + asset(src) + '">'; }
+  function inl(s) {
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, a, src) { return img(a, src); });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, src) {
+      return isImg(src) ? img(t, src) : '<a href="' + src + '" target="_blank" rel="noopener">' + t + '</a>';
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return s;
+  }
+  function row(ln) { return ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); }); }
+  function md(src) {
+    var L = src.replace(/\r\n/g, '\n').split('\n'), o = [], i = 0;
+    while (i < L.length) {
+      var ln = L[i];
+      if (/^```/.test(ln)) { var c = []; i++; while (i < L.length && !/^```/.test(L[i])) { c.push(esc(L[i])); i++; } i++; o.push('<pre><code>' + c.join('\n') + '</code></pre>'); continue; }
+      var h = ln.match(/^(#{1,6})\s+(.*)$/); if (h) { var lv = Math.min(h[1].length, 3); o.push('<h' + lv + '>' + inl(esc(h[2])) + '</h' + lv + '>'); i++; continue; }
+      if (/^(-{3,}|\*{3,})\s*$/.test(ln)) { o.push('<hr>'); i++; continue; }
+      if (/\|/.test(ln) && i + 1 < L.length && /^\s*\|?[\s:|-]*-[\s:|-]*\|/.test(L[i + 1])) {
+        var hd = row(ln); i += 2; var rs = [];
+        while (i < L.length && /\|/.test(L[i]) && L[i].trim() !== '') { rs.push(row(L[i])); i++; }
+        var t = '<table><thead><tr>' + hd.map(function (x) { return '<th>' + inl(esc(x)) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        t += rs.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + inl(esc(x)) + '</td>'; }).join('') + '</tr>'; }).join('');
+        o.push(t + '</tbody></table>'); continue;
+      }
+      if (/^>\s?/.test(ln)) { var q = []; while (i < L.length && /^>\s?/.test(L[i])) { q.push(inl(esc(L[i].replace(/^>\s?/, '')))); i++; } o.push('<blockquote>' + q.join('<br>') + '</blockquote>'); continue; }
+      if (/^\s*[-*]\s+/.test(ln)) { var u = []; while (i < L.length && /^\s*[-*]\s+/.test(L[i])) { u.push('<li>' + inl(esc(L[i].replace(/^\s*[-*]\s+/, ''))) + '</li>'); i++; } o.push('<ul>' + u.join('') + '</ul>'); continue; }
+      if (/^\s*\d+\.\s+/.test(ln)) { var ol = []; while (i < L.length && /^\s*\d+\.\s+/.test(L[i])) { ol.push('<li>' + inl(esc(L[i].replace(/^\s*\d+\.\s+/, ''))) + '</li>'); i++; } o.push('<ol>' + ol.join('') + '</ol>'); continue; }
+      if (ln.trim() === '') { i++; continue; }
+      var pa = [ln]; i++;
+      while (i < L.length && L[i].trim() !== '' && !/^(#{1,6}\s|```|>|\s*[-*]\s|\s*\d+\.\s|-{3,}\s*$)/.test(L[i]) && !/\|/.test(L[i])) { pa.push(L[i]); i++; }
+      o.push('<p>' + inl(esc(pa.join(' '))) + '</p>');
+    }
+    return o.join('\n');
+  }
+
+  var overlay = document.getElementById('doc-overlay');
+  var bodyEl = document.getElementById('doc-body');
+  var titleEl = document.getElementById('doc-title');
+  function closeDoc() { overlay.hidden = true; bodyEl.innerHTML = ''; }
+  function openDoc(path) {
+    titleEl.textContent = path;
+    docDir = path.substring(0, path.lastIndexOf('/') + 1);   // for resolving relative image src
+    bodyEl.innerHTML = '<p style="color:var(--dim)">loading…</p>';
+    overlay.hidden = false;
+    fetch('/atlas/doc?path=' + encodeURIComponent(path))
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) { bodyEl.innerHTML = md(t); bodyEl.scrollTop = 0; })
+      .catch(function () { bodyEl.innerHTML = '<p style="color:var(--dim)">this doc is not available on this node.</p>'; });
+  }
+  document.querySelectorAll('[data-doc]').forEach(function (el) {
+    el.addEventListener('click', function () { openDoc(el.getAttribute('data-doc')); });
+  });
+  document.getElementById('doc-close').addEventListener('click', closeDoc);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDoc(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeDoc(); });
+
+  var ot = document.getElementById('onto-toggle'), of = document.getElementById('onto-frame');
+  ot.addEventListener('click', function () {
+    if (of.hidden) { if (!of.src) of.src = '/onto'; of.hidden = false; ot.textContent = 'hide the onto-epistemic charts ↑'; ot.setAttribute('aria-expanded', 'true'); }
+    else { of.hidden = true; ot.textContent = 'show the onto-epistemic charts ↓'; ot.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
+</body>
+</html>
